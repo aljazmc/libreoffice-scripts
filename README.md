@@ -455,18 +455,32 @@ checks that their PDFs embed the fonts of their designs.
 
 ## Releases
 
-Every release is a tag `v<major>.<minor>.<patch>`. Pushing one runs
-[.github/workflows/release.yml](.github/workflows/release.yml): it builds
-the documents of `gallery/` from the tagged commit, checks that each PDF
-has the pages its name promises, and publishes a GitHub release with
-those PDFs attached, and with `gallery-<tag>.zip` holding them and the
-previews. A PDF from a release therefore tells you which version of the
-typesetters made it.
+Every release is a tag `v<major>.<minor>.<patch>`, and CI makes the
+tags. Once CI passes on a push to `main`,
+[.github/workflows/tag.yml](.github/workflows/tag.yml) asks
+[.github/next_version.sh](.github/next_version.sh) for the next version,
+from the [Conventional Commits](https://www.conventionalcommits.org/)
+since the last tag:
 
-```sh
-git tag -a v1.0.0 -m "v1.0.0"
-git push origin v1.0.0
-```
+| Commits since the last tag | Next version |
+| --- | --- |
+| none, there is no tag yet | `v0.1.0` |
+| a `BREAKING CHANGE:` footer or a `type!:` | next major, or next minor before `v1.0.0` |
+| a `feat:` | next minor |
+| a `fix:` or `perf:` | next patch |
+| only `chore:`, `docs:`, `ci:`, `refactor:`, `test:`... | no release |
+
+It tags the commit and runs
+[.github/workflows/release.yml](.github/workflows/release.yml), which
+builds the documents of `gallery/` from the tagged commit, checks that
+each PDF has the pages its name promises, and publishes a GitHub release
+with those PDFs attached, and with `gallery-<tag>.zip` holding them and
+the previews. A PDF from a release therefore tells you which version of
+the typesetters made it. A tag pushed by hand, such as `v1.0.0` when the
+typesetters are stable, is released the same way.
+
+`tests/sh/test_next_version.sh` checks the rules of the table in a
+throwaway git repository.
 
 ## License
 

@@ -20,7 +20,7 @@ jobs:
       # and with aljazmc/actions-debian for self-hosted
       # testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/test_project.sh tests/sh/pdf_pages.sh
+      - run: shellcheck project.sh tests/sh/test_project.sh tests/sh/pdf_pages.sh .github/next_version.sh tests/sh/test_next_version.sh
 
   lint-ruff:
     runs-on: ubuntu-latest
@@ -42,7 +42,7 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - run: |
-          for test in tests/sh/test_project.sh; do bash "$test"; done
+          for test in tests/sh/test_project.sh tests/sh/test_next_version.sh; do bash "$test"; done
 
   test-python:
     runs-on: ubuntu-latest
