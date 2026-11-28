@@ -20,7 +20,7 @@ jobs:
       # and with aljazmc/actions-debian for self-hosted
       # testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/test_project.sh tests/sh/pdf_pages.sh .github/next_version.sh tests/sh/test_next_version.sh
+      - run: shellcheck project.sh tests/sh/*.sh .github/next_version.sh
 
   lint-ruff:
     runs-on: ubuntu-latest
@@ -82,3 +82,19 @@ jobs:
         run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts
       - name: Calibrate the page simulation against Writer
         run: python3 -m unittest discover tests/py -p test_spacing.py
+
+  test-readme:
+    # runs the commands of README.md as a reader would and compares what
+    # they print with the README (see tests/py/readme_commands.py)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # the quick start clones this checkout, history and all
+          fetch-depth: 0
+          show-progress: false
+      - uses: ./.github/actions/setup-libreoffice
+      # shellcheck comes with the runner; ruff in the version of lint-ruff.
+      # No setup-python: the README shows python3 at /usr/bin/python3.
+      - run: pipx install ruff==0.17.6
+      - run: python3 tests/py/readme_commands.py

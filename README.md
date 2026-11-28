@@ -101,6 +101,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 
 ## Usage
 
+<!-- readme: skip -->
 ```sh
 ./project.sh <project> <format>        # build one format
 ./project.sh <project> all             # build every format
@@ -451,7 +452,12 @@ GitHub Actions runs the linters and the tests on every push and pull
 request, see [.github/workflows/ci.yml](.github/workflows/ci.yml). Its
 `test-pdf-pages` job installs LibreOffice and the fonts, runs
 `pdf_pages.sh` on the documents the push or pull request changed, and
-checks that their PDFs embed the fonts of their designs.
+checks that their PDFs embed the fonts of their designs. Its
+`test-readme` job runs the commands of this README with
+`tests/py/readme_commands.py`: every `sh` block must succeed, and every
+`console` block must print what it shows. A block after
+`<!-- readme: skip -->`, like the one under Usage, is not run, and the
+quick start clones the commit under test instead of GitHub.
 
 ## Releases
 
