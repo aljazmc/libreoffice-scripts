@@ -95,7 +95,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 
 | Requirement | Notes |
 | --- | --- |
-| LibreOffice | `soffice` on the `PATH`; it runs headless |
+| LibreOffice | `soffice` on the `PATH`; it runs headless. Version 25.2.3.2 (Debian 13) or later; CI fails on an older one and builds with the version of Ubuntu 26.04 (`ubuntu-latest`), 26.2.7.3 on 28 November 2026 |
 | Python 3 | standard library only |
 | Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/test_fonts.py` finds them. |
 

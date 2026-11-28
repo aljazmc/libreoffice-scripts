@@ -1,8 +1,17 @@
 name: Set up LibreOffice
 description: >
   Install LibreOffice Writer, poppler and every font the designs name, and
-  fail when a font is missing, so the PDFs keep the pages their names
-  promise.
+  fail when a font is missing or LibreOffice is older than the minimum, so
+  the PDFs keep the pages their names promise.
+
+inputs:
+  libreoffice-minimum:
+    description: >
+      The oldest LibreOffice the PDFs may be built with: 25.2.3.2, the
+      version of Debian 13, which the documents are built with locally.
+      ubuntu-latest (Ubuntu 26.04) installs 26.2.7.3 or later. Raise it
+      when the documents are calibrated against a newer Writer.
+    default: "25.2.3.2"
 
 runs:
   using: composite
@@ -22,7 +31,22 @@ runs:
           fc-list "${font%%:*}" | grep -q . ||
             sudo apt-get install -y --no-install-recommends "${font#*:}"
         done
-        soffice --version
+    - name: Check that LibreOffice is the minimum version or later
+      shell: bash
+      env:
+        MINIMUM: ${{ inputs.libreoffice-minimum }}
+      run: |
+        # "LibreOffice 26.2.7.3 520(Build:3)"
+        version=$(soffice --version | awk '/^LibreOffice/ {print $2}')
+        if [ -z "$version" ]; then
+          echo "::error::soffice --version printed no version"
+          exit 1
+        fi
+        if ! printf '%s\n%s\n' "$MINIMUM" "$version" | sort -V -C; then
+          echo "::error::LibreOffice $version is older than $MINIMUM"
+          exit 1
+        fi
+        echo "LibreOffice $version (minimum $MINIMUM)" | tee -a "$GITHUB_STEP_SUMMARY"
     - name: Check that every font the designs name is installed
       shell: bash
       run: |
