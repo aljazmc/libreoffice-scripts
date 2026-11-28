@@ -23,7 +23,7 @@ four.
 
 ## Features
 
-- **390 example projects** in three families, accounting, job hunting and
+- **117 example projects** in three families, accounting, job hunting and
   project management, each with a design of its own.
 - **Exact page counts.** Fonts are never shrunk to fit: content has
   priorities, and a typesetter keeps the most important part that fits
@@ -40,17 +40,12 @@ four.
 
 ## Gallery
 
-Ten of the one-page documents. Click a page to open its PDF.
+Eight of the one-page documents. Click a page to open its PDF.
 
 <p align="center">
-  <a href="gallery/project-management-offshore-wind-farm-renewable-energy-hse-dashboard-onepage.pdf"><img src="gallery/project-management-offshore-wind-farm-renewable-energy-hse-dashboard-onepage.png" width="48%" alt="HSE dashboard of an offshore wind farm"></a>
   <a href="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.pdf"><img src="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.png" width="48%" alt="Ticket sales dashboard of a music festival"></a>
-  <br><sub><b>HSE dashboard</b> · offshore wind farm &nbsp;&nbsp;|&nbsp;&nbsp; <b>Ticket sales dashboard</b> · music festival</sub>
-</p>
-<p align="center">
-  <a href="gallery/project-management-harbour-bridge-retrofit-civil-infrastructure-risk-register-onepage.pdf"><img src="gallery/project-management-harbour-bridge-retrofit-civil-infrastructure-risk-register-onepage.png" width="48%" alt="Risk register of a bridge retrofit"></a>
   <a href="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.pdf"><img src="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.png" width="48%" alt="Capital investment appraisal of a bicycle maker"></a>
-  <br><sub><b>Risk register</b> · bridge retrofit &nbsp;&nbsp;|&nbsp;&nbsp; <b>Capital investment appraisal</b> · bicycle maker</sub>
+  <br><sub><b>Ticket sales dashboard</b> · music festival &nbsp;&nbsp;|&nbsp;&nbsp; <b>Capital investment appraisal</b> · bicycle maker</sub>
 </p>
 <p align="center">
   <a href="gallery/accounting-lumen-analytics-saas-software-subscription-cash-flow-statement-onepage.pdf"><img src="gallery/accounting-lumen-analytics-saas-software-subscription-cash-flow-statement-onepage.png" width="48%" alt="Statement of cash flows of a software company"></a>
@@ -64,8 +59,8 @@ Ten of the one-page documents. Click a page to open its PDF.
 </p>
 <p align="center">
   <a href="gallery/job-hunting-ines-ui-artist-cv-onepage.pdf"><img src="gallery/job-hunting-ines-ui-artist-cv-onepage.png" width="48%" alt="CV of a pixel artist"></a>
-  <a href="gallery/job-hunting-zara-medical-animator-cv-onepage.pdf"><img src="gallery/job-hunting-zara-medical-animator-cv-onepage.png" width="48%" alt="CV of a medical animator"></a>
-  <br><sub><b>CV</b> · pixel artist &nbsp;&nbsp;|&nbsp;&nbsp; <b>CV</b> · medical animator</sub>
+  <a href="gallery/job-hunting-kai-visualisation-artist-cv-onepage.pdf"><img src="gallery/job-hunting-kai-visualisation-artist-cv-onepage.png" width="48%" alt="CV of a 3D visualisation artist"></a>
+  <br><sub><b>CV</b> · pixel artist &nbsp;&nbsp;|&nbsp;&nbsp; <b>CV</b> · 3D visualisation artist</sub>
 </p>
 
 ## Quick start
@@ -84,7 +79,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 | --- | --- |
 | LibreOffice | `soffice` on the `PATH`; it runs headless |
 | Python 3 | standard library only |
-| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/test_fonts.py` finds them. |
+| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/test_fonts.py` finds them. |
 
 ## Usage
 
@@ -187,7 +182,7 @@ space between the lines and the size of the title. See `stylesheet()` and `Theme
 `scripts/typesetting/report.py`, or `job_hunting.py` for job hunting, for
 every option.
 
-There are three families of projects, each with ten subjects in three
+There are three families of projects, each with three subjects in three
 lengths.
 
 ### Accounting
@@ -200,19 +195,12 @@ are computed in `content.py`, so statements add up and related documents
 agree.
 
 <details>
-<summary>10 businesses, 50 documents</summary>
+<summary>3 businesses, 15 documents</summary>
 
 | Business | Type | Documents |
 | --- | --- | --- |
-| atelier-nord-architects | architecture-studio | client-invoice, staff-expense-claim, work-in-progress-schedule, utilisation-report, partner-capital-account-statement |
-| bright-smile-dental | dental-practice | monthly-management-accounts, payslip, bank-reconciliation, accounts-receivable-aging, revenue-by-treatment-analysis |
 | copperline-bicycle-works | bicycle-manufacturing | manufacturing-account, sales-order-confirmation, year-end-close-checklist, product-cost-sheet, capital-investment-appraisal |
-| hollow-oak-winery | wine-estate | balance-sheet, purchase-order, excise-duty-return, fixed-asset-register, harvest-cost-allocation |
 | lumen-analytics-saas | software-subscription | cash-flow-statement, order-form, rd-tax-credit-claim, cap-table, burn-and-runway-report |
-| northbound-freight-haulage | road-haulage | trial-balance, remittance-advice, fuel-card-reconciliation, loan-amortisation-schedule, cost-per-mile-report |
-| open-shelf-library-trust | community-charity | statement-of-financial-activities, gift-aid-claim, restricted-funds-register, grant-expenditure-report, donor-receipt |
-| rye-and-crumb-bakery | artisan-bakery | profit-and-loss-statement, wholesale-invoice, daily-till-reconciliation, thirteen-week-cash-flow-forecast, break-even-analysis |
-| salt-and-pine-hotel | boutique-hotel | departmental-profit-and-loss, guest-folio, night-audit-report, annual-operating-budget, revpar-performance-report |
 | tidewear-outdoor-apparel | ecommerce-brand | income-statement-by-channel, credit-note, vat-return, inventory-valuation-report, unit-economics-report |
 
 </details>
@@ -228,23 +216,17 @@ for financial statements: row styles (`section`, `indent`, `subtotal`,
 
 CVs, cover letters and portfolio pieces of fictional people in the digital
 industries, named `job-hunting-<persona>-<job>-<document>-<length>`. Each
-persona has a look of its own, from Swiss brutalist to till receipt.
+persona has a look of its own, from a game's title screen to a shell
+prompt.
 
 <details>
-<summary>10 personas, 30 documents</summary>
+<summary>3 personas, 9 documents</summary>
 
 | Persona | Job | Documents |
 | --- | --- | --- |
-| felix | information-designer | cv, cover-letter, process-book |
 | ines | ui-artist | cv, cover-letter, devlog |
 | kai | visualisation-artist | cv, cover-letter, showreel-breakdown |
-| leo | junior-frontend-developer | cv, cover-letter, learning-log |
-| maks | xr-lead | cv, cover-letter, prototype-log |
 | nika | creative-technologist | cv, cover-letter, code-sketchbook |
-| otto | principal-engineer | cv, cover-letter, open-source-portfolio |
-| ruth | art-director | cv, cover-letter, artist-statement |
-| yuki | sound-designer | cv, cover-letter, sound-portfolio |
-| zara | medical-animator | cv, cover-letter, animation-treatment |
 
 </details>
 
@@ -253,24 +235,17 @@ Section kinds: `text`, `entries`, `bullets`, `tags` and `motto`.
 ### Project management
 
 Plans, reports and registers of fictional projects, named
-`project-management-<project>-<category>-<document>-<length>`. Schedules
-such as the run of show and the cutover runbook are landscape.
+`project-management-<project>-<category>-<document>-<length>`. Wide
+documents such as the run of show are landscape.
 
 <details>
-<summary>10 projects, 50 documents</summary>
+<summary>3 projects, 15 documents</summary>
 
 | Project | Category | Documents |
 | --- | --- | --- |
-| arctic-ice-cubesat-mission | aerospace-engineering | work-breakdown-structure, requirements-verification-matrix, mass-power-budget, launch-campaign-plan, risk-burndown-report |
-| deep-sea-museum-exhibition | cultural-exhibition | creative-brief, object-loan-tracker, design-review-minutes, installation-schedule, visitor-evaluation-report |
-| harbour-bridge-retrofit | civil-infrastructure | project-charter, earned-value-report, risk-register, three-week-lookahead, change-order-log |
-| headquarters-relocation | workplace-change | move-schedule, stack-plan, change-impact-assessment, vendor-evaluation-matrix, communication-plan |
-| hospital-ehr-migration | healthcare-it | cutover-runbook, go-live-readiness, training-plan, data-migration-report, raci-matrix |
 | lighthouse-indie-game-launch | game-development | milestone-plan, playtest-report, bug-triage-report, launch-marketing-calendar, postmortem |
 | mobile-banking-app-relaunch | agile-software | product-roadmap, sprint-review, release-plan, retrospective, okr-scorecard |
-| offshore-wind-farm | renewable-energy | business-case, stage-gate-review, consent-tracker, weather-window-plan, hse-dashboard |
 | summer-music-festival | event-production | run-of-show, production-budget, crew-roster, ticket-sales-dashboard, post-event-report |
-| vaccine-cold-chain-rollout | public-health-ngo | logical-framework, donor-progress-report, monitoring-evaluation-plan, situation-report, procurement-plan |
 
 </details>
 
