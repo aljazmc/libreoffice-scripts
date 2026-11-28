@@ -88,11 +88,16 @@ FOOTER_SPACING = 10
 # title, never the body text
 BODY_SIZE = 10
 
-# the estimate of the lines of text is made this much longer for its
-# errors, and this much of every page is kept free; figures have exact
-# heights
-SAFETY = 0.03
+# Measured against Writer's PDFs (tests/py/test_spacing.py): lines of a
+# fixed height, the space before and after paragraphs, table rows and
+# figures all come out exactly as simulated, so lines get no extra height.
+# What can be wrong is the guess of where a line wraps, about one paragraph
+# in fifty by one line, so text keeps WRAP_RESERVE of every page free for
+# it; a figure, whose height is exact, may use it to end a page. RESERVE
+# is kept free on every page.
+SAFETY = 0.0
 RESERVE = 2
+WRAP_RESERVE = 14
 
 MARKUP = re.compile(r"(\*\*.+?\*\*|\*.+?\*)")
 
@@ -1910,7 +1915,10 @@ class Paragraph:
         border = 0.75 if spec.get("border") else 0
         if spec.get("box"):
             border = 2 * spec["box"][0]
-        self.head = max(spec["before"], 0) + top + border / 2
+        # Writer leaves out the space before a paragraph at the top of a
+        # page, so paginate() takes it off there
+        self.before = max(spec["before"], 0)
+        self.head = self.before + top + border / 2
         self.tail = spec["after"] + bottom + border / 2
         self.line = spec["line"] * (1 + SAFETY)
         self.height = self.head + self.tail + self.count * self.line
@@ -1929,6 +1937,7 @@ class Figure:
 
     def measure(self, sheet):
         spec = sheet["figure"]
+        self.before = max(spec["before"], 0)
         self.total = spec["before"] + spec["after"] + self.height + 1
 
     def minimum(self):
@@ -2010,10 +2019,17 @@ class Table:
         return self.head + (self.heights[0] if self.heights else 0)
 
 
-def paginate(blocks, sheet, room):
+def paginate(blocks, sheet, room, marks=None):
     """The number of pages the blocks fill, each page room points high,
-    and the height used on the last page."""
+    and the height used on the last page. A paragraph or a figure that
+    starts a page has no space before it, as in Writer.
+
+    marks, a list, gets the page and the height above the first line of
+    every block, for the tests that compare the simulation with Writer.
+    Text fills a page up to WRAP_RESERVE from its end, a figure to the
+    end."""
     pages, used = 1, 0.0
+    page, room = room, room - WRAP_RESERVE
 
     def need(index):
         """The height that must go on the page with block index: the block,
@@ -2026,24 +2042,34 @@ def paginate(blocks, sheet, room):
                     block.minimum()
                 i += 1
             else:
-                return total + block.minimum()
+                # a heading kept with a figure may end the page with it
+                return (total + block.minimum()
+                        - (WRAP_RESERVE if isinstance(block, Figure) else 0))
         return total
 
     for index, block in enumerate(blocks):
         if used and used + need(index) > room:
             pages, used = pages + 1, 0.0
         if isinstance(block, Paragraph):
+            # the space before, unless the paragraph starts a page
+            gap = block.before if used else 0.0
+            if marks is not None:
+                fits = used + block.height <= room or block.split
+                marks.append((pages, used + block.head - block.before + gap)
+                             if fits or not used else
+                             (pages + 1, block.head - block.before))
             if used + block.height <= room:
-                used += block.height
+                used += block.height - block.before + gap
                 continue
             if not block.split:
                 if used:
                     pages, used = pages + 1, 0.0
-                used += block.height
+                used += block.height - block.before
                 while used > room:
                     pages, used = pages + 1, used - room
                 continue
-            remaining, head = block.count, block.head
+            remaining = block.count
+            head = block.head - block.before + gap
             while used + head + remaining * block.line + block.tail > room:
                 fit = int((room - used - head) // block.line)
                 if remaining - fit == 1:
@@ -2052,15 +2078,22 @@ def paginate(blocks, sheet, room):
                     fit = 0 if used else max(fit, 1)
                 if fit:
                     remaining, head = remaining - fit, 0
+                else:
+                    # moved whole to the next page, which it starts
+                    head = block.head - block.before
                 pages, used = pages + 1, 0.0
             used += head + remaining * block.line + block.tail
         elif isinstance(block, Figure):
-            if used and used + block.total > room:
+            if used and used + block.total > page:
                 pages, used = pages + 1, 0.0
-            used += block.total
+            if marks is not None:
+                marks.append((pages, used + (block.before if used else 0)))
+            used += block.total - (0.0 if used else block.before)
         else:
             if used and used + block.minimum() > room:
                 pages, used = pages + 1, 0.0
+            if marks is not None:
+                marks.append((pages, used))
             used += block.head
             for height in block.heights:
                 if used + height > room:

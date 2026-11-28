@@ -104,3 +104,5 @@ jobs:
           tests/sh/pdf_pages.sh "$BASE"
       - name: Check that the PDFs embed the fonts of their designs
         run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts
+      - name: Calibrate the page simulation against Writer
+        run: python3 -m unittest discover tests/py -p test_spacing.py

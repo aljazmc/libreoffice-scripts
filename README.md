@@ -321,6 +321,16 @@ Python process (see `tests/py/documents.py`):
   Writer really produced, and is skipped when the PDF is not built or is
   older than its scripts. Pick projects with `-k`, or only one kind with
   `-k estimate` or `-k test_pdf`.
+- `tests/py/test_spacing.py` keeps the page simulation of `report.py`
+  calibrated against Writer. Without LibreOffice it checks the rules of the
+  simulation: a paragraph or figure that starts a page has no space before
+  it, as in Writer, lines have their exact height, and text keeps one line
+  of every page free for a wrong guess of its line breaks, which a figure
+  may use. With LibreOffice and pdftotext it typesets repeated paragraphs,
+  headings, bullets, entries, tags and table rows, and checks that the
+  distances between them in the PDF are the simulated ones, and that a
+  heading starting a page has no space above it. CI runs it in the
+  `test-pdf-pages` job.
 - `tests/py/test_fonts.py` checks the fonts. The typesetters' width tables
   must agree and every font must have a license named in this README;
   every font a project's `DESIGN` names must have a width in its
