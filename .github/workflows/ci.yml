@@ -20,7 +20,7 @@ jobs:
       # and with aljazmc/actions-debian for self-hosted
       # testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/test_project.sh
+      - run: shellcheck project.sh tests/sh/test_project.sh tests/sh/pdf_pages.sh
 
   lint-ruff:
     runs-on: ubuntu-latest
@@ -55,5 +55,52 @@ jobs:
         with:
           cache: "pip"
       - run: |
-            python3 tests/py/test_document.py
+            python3 -m unittest discover tests/py
 
+  test-pdf-pages:
+    # builds the PDFs of the documents a push or pull request changes and
+    # checks that each has the pages its name promises
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          show-progress: false
+      - name: Install LibreOffice, poppler and the fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer poppler-utils fontconfig \
+            fonts-lato fonts-liberation fonts-dejavu-core fonts-texgyre \
+            fonts-urw-base35 fonts-quicksand fonts-noto-mono
+          # Ubuntu packages some fonts elsewhere than Debian
+          for font in "Liberation Sans Narrow:fonts-liberation-sans-narrow" \
+                      "DejaVu Sans Mono:fonts-dejavu-mono" \
+                      "Noto Sans Mono:fonts-noto-core"; do
+            fc-list "${font%%:*}" | grep -q . ||
+              sudo apt-get install -y --no-install-recommends "${font#*:}"
+          done
+          soffice --version
+      - name: Check that every font the designs name is installed
+        run: |
+          missing=0
+          for font in "Lato" "Liberation Sans" "Liberation Sans Narrow" \
+                      "DejaVu Sans" "DejaVu Sans Mono" "TeX Gyre Adventor" \
+                      "TeX Gyre Heros" "C059" "Nimbus Sans" "URW Gothic" \
+                      "Quicksand" "Noto Sans Mono"; do
+            fc-list "$font" | grep -q . || { echo "::error::$font is not installed"; missing=1; }
+          done
+          exit "$missing"
+      - name: Build the changed documents and compare pdfinfo with their names
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # a new branch has no commit before it: compare with the default branch
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)
+          fi
+          echo "Changed since $BASE"
+          tests/sh/pdf_pages.sh "$BASE"
+      - name: Check that the PDFs embed the fonts of their designs
+        run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts

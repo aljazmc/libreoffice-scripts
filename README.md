@@ -365,8 +365,18 @@ shellcheck project.sh tests/sh/*.sh
 ruff check .
 ```
 
+`tests/sh/pdf_pages.sh <commit>` builds the PDFs of the documents changed
+since that commit and checks with `pdfinfo` that each has the pages its
+name promises; without a commit it checks every project. A change to a
+shared typesetter counts as a change to every project that uses it. It
+runs LibreOffice and writes `build/`, so it is not one of the `test_*.sh`
+tests.
+
 GitHub Actions runs the linters and the tests on every push and pull
-request, see [.github/workflows/ci.yml](.github/workflows/ci.yml).
+request, see [.github/workflows/ci.yml](.github/workflows/ci.yml). Its
+`test-pdf-pages` job installs LibreOffice and the fonts, runs
+`pdf_pages.sh` on the documents the push or pull request changed, and
+checks that their PDFs embed the fonts of their designs.
 
 ## License
 
