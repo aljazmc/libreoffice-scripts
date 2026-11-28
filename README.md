@@ -130,6 +130,72 @@ Documents convert best to Writer formats such as `pdf`, `odf`, `docx` and
 `html`. Image and drawing formats go through LibreOffice Draw, which keeps
 only shapes placed on the page, so flowing text comes out blank.
 
+## Troubleshooting
+
+Three runs on the creative technologist's documents,
+`job-hunting-nika-creative-technologist-*`: a CV, a cover letter and a
+code sketchbook, each in one, two and four pages.
+
+**Export one document to PDF.** Give the full name of its folder in
+`scripts/`:
+
+```console
+$ ./project.sh job-hunting-nika-creative-technologist-cv-onepage pdf
+soffice found at: /usr/bin/soffice
+python3 found at: /usr/bin/python3
+$ pdfinfo build/job-hunting-nika-creative-technologist-cv-onepage.pdf | grep Pages
+Pages:           1
+```
+
+A second run prints `Skipping build/job-hunting-nika-creative-technologist-cv-onepage.pdf (already exists)`
+and leaves the old PDF in place, with exit code 0. After you change a
+script, clean the output first:
+
+```sh
+./project.sh job-hunting-nika-creative-technologist-cv-onepage pdf clean
+```
+
+**Export the whole suite to PDF.** `project.sh` takes one project or
+`all`, not a prefix: `./project.sh job-hunting-nika-creative-technologist pdf`
+prints the usage and exits with 1. Loop over the folders instead:
+
+```sh
+for project in scripts/job-hunting-nika-creative-technologist-*/; do
+    ./project.sh "$(basename "$project")" pdf
+done
+```
+
+This writes nine PDFs to `build/` in about 8 seconds. It skips any that
+already exist, so a CV built earlier shows up as `Skipping ...`. Check
+that each one has the pages its name promises:
+
+```console
+$ for f in build/job-hunting-nika-creative-technologist-*.pdf; do echo "$f $(pdfinfo "$f" | awk '/Pages/{print $2}')"; done
+build/job-hunting-nika-creative-technologist-code-sketchbook-fourpages.pdf 4
+build/job-hunting-nika-creative-technologist-code-sketchbook-onepage.pdf 1
+build/job-hunting-nika-creative-technologist-code-sketchbook-twopages.pdf 2
+build/job-hunting-nika-creative-technologist-cover-letter-fourpages.pdf 4
+build/job-hunting-nika-creative-technologist-cover-letter-onepage.pdf 1
+build/job-hunting-nika-creative-technologist-cover-letter-twopages.pdf 2
+build/job-hunting-nika-creative-technologist-cv-fourpages.pdf 4
+build/job-hunting-nika-creative-technologist-cv-onepage.pdf 1
+build/job-hunting-nika-creative-technologist-cv-twopages.pdf 2
+```
+
+A wrong count usually means a missing font: LibreOffice substitutes it,
+and the text wraps differently (see Requirements and
+`tests/py/test_fonts.py`).
+
+**Save the whole suite as ODT.** The same loop with `odf`. The files go
+to `odf/`, not `build/`, and end in `.odt`:
+
+```sh
+for project in scripts/job-hunting-nika-creative-technologist-*/; do
+    ./project.sh "$(basename "$project")" odf
+done
+ls odf/job-hunting-nika-creative-technologist-*.odt
+```
+
 ## How it works
 
 ```
