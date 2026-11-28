@@ -146,10 +146,9 @@ project.sh ──> scripts/export<format>.py ──> scripts/common.py
   (or `scripts/saveodf.py`) with `PROJECT=<project>`.
 - `scripts/typesetting/` holds the typesetters the projects share, one per
   family: `accounting.py`, `job_hunting.py` and `project_management.py`.
-  Accounting and project management both use `report.py`; the project
-  management one passes it the few settings that keep its documents
-  looking as they did. `job_hunting.py` takes only the shared XML and text
-  helpers from `report.py`.
+  Accounting and project management both use `report.py`, in the same
+  way. `job_hunting.py` takes only the shared XML and text helpers from
+  `report.py`.
 - `scripts/common.py` imports the project, calls its function and runs
   LibreOffice with a throwaway profile.
 - Each `scripts/export<format>.py` sets the LibreOffice filter and its

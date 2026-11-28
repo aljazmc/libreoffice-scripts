@@ -66,8 +66,7 @@ FONTS = {
     "URW Bookman": (0.498, 0.532),
 }
 MONOSPACED = {"DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono"}
-# how much wider capitals are than prose, by font, unless the design sets
-# one "capitals" scale for every font
+# how much wider capitals are than prose, by font
 CAPITALS = {"TeX Gyre Schola": 1.29, "C059": 1.29, "Lato": 1.29,
             "Liberation Sans": 1.25, "Nimbus Sans": 1.25,
             "TeX Gyre Heros": 1.25, "TeX Gyre Heros Cn": 1.25,
@@ -1659,11 +1658,6 @@ def stylesheet(design):
     "frame"), the heading ("rule", "bar", "tint", "box", "slab", "center"
     or "plain", in heading_case "upper" or "lower"), the body_align and
     the table style ("lines", "grid", "zebra" or "slab").
-
-    Two keys tell the families apart, and the family's typesetter sets
-    them: capitals, one scale of how much wider capitals are than prose
-    for every font (else CAPITALS, by font); and statements, false for no
-    styles of the rows of financial statements.
     """
     accent = design["accent"]
     muted = design.get("muted", "#5b6470")
@@ -1680,13 +1674,12 @@ def stylesheet(design):
     line = round(size * 1.4 * scale * 2) / 2
     align = "center" if header in ("centered", "frame") else "start"
 
-    capitals = design.get("capitals")
     sheet = {}
 
     def add(role, **spec):
         sheet[role] = {"font": body, "size": size, "line": line,
                        "before": 0, "after": 0, "color": ink,
-                       "width": width, "capitals": capitals, **spec}
+                       "width": width, **spec}
 
     title_size = design.get("title_size", 24) * scale
     eyebrow = dict(font=heading_font, size=size - 1.5, line=line - 2,
@@ -1769,15 +1762,15 @@ def stylesheet(design):
         align="start")
     add("cell-head-plain", **{**sheet["cell-head"], "caps": False,
                               "case": None})
-    if design.get("statements", True):
-        add("cell-bold", size=size - 1, line=line - 2.5, bold=True,
-            align="start")
-        add("cell-muted", size=size - 1, line=line - 2.5, italic=True,
-            color=muted, align="start")
-        add("cell-indent", size=size - 1, line=line - 2.5, left=10,
-            align="start")
-        add("cell-indent2", size=size - 1, line=line - 2.5, left=20,
-            align="start")
+    # the rows of financial statements
+    add("cell-bold", size=size - 1, line=line - 2.5, bold=True,
+        align="start")
+    add("cell-muted", size=size - 1, line=line - 2.5, italic=True,
+        color=muted, align="start")
+    add("cell-indent", size=size - 1, line=line - 2.5, left=10,
+        align="start")
+    add("cell-indent2", size=size - 1, line=line - 2.5, left=20,
+        align="start")
     add("meta-label", size=size - 2.5, line=line - 5, bold=True,
         color=muted, caps=True, align=align if align == "center" else
         "start")
@@ -1881,7 +1874,7 @@ def lines(spec, content, width=None):
     width = ((width or spec["width"]) - spec.get("left", 0) - left - right
              - border)
     upper = spec.get("caps") or spec.get("case") == "upper"
-    scale = (spec.get("capitals") or CAPITALS.get(spec["font"], 1.3)
+    scale = (CAPITALS.get(spec["font"], 1.3)
              if upper and spec["font"] not in MONOSPACED else 1)
     if spec.get("caps"):
         scale += 0.6 / spec["size"] / regular
@@ -1967,8 +1960,7 @@ def head_role(sheet, cells, widths):
     them would not fit its column in capitals and break in the middle."""
     spec = sheet["cell-head"]
     font = spec["font"]
-    scale = (spec.get("capitals") or CAPITALS.get(font, 1.3)
-             if font not in MONOSPACED else 1)
+    scale = CAPITALS.get(font, 1.3) if font not in MONOSPACED else 1
     em = (FONTS[font][1] * spec["size"] * scale + 0.6) * 1.1
     for text, width in zip(cells, widths):
         longest = max(text.split() or [""], key=len)
@@ -2420,9 +2412,8 @@ def table_styles(automatic, design, sheet, name, table, meta=False):
     cell(f"{name}.h", head=True)
     cell(f"{name}.d")
     cell(f"{name}.s", stripe=True)
-    if design.get("statements", True):
-        for style in ("section", "subtotal", "total", "highlight"):
-            cell(f"{name}.{style}", row=style)
+    for style in ("section", "subtotal", "total", "highlight"):
+        cell(f"{name}.{style}", row=style)
     theme = Theme(design)
     for index, (text, tone) in enumerate(table.badges.items()):
         color = theme.color(tone)

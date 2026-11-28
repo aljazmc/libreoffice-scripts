@@ -58,7 +58,7 @@ def design(folder):
         family = sys.modules[script.typeset.__module__]
         fonts = job_hunting.FONTS if family.__name__.endswith(
             "job_hunting") else report.FONTS
-        return {**getattr(family, "FAMILY", {}), **script.DESIGN}, fonts
+        return script.DESIGN, fonts
     finally:
         sys.path.pop(0)
         forget(length)
