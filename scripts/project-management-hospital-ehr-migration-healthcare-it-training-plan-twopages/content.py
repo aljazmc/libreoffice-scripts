@@ -212,5 +212,46 @@ DOCUMENT = {
               "Clerks, receptionists"],
              ["Super user", "3 days", "Workshop", "280 super users"],
          ]},
+        {"heading": "Proficiency check", "kind": "text", "weight": 2.0,
+         "step": 0.1, "paragraphs": [
+             "Every course ends with a short assessment on the training "
+             "system: realistic tasks for the learner's role, such as "
+             "admitting a patient or giving a dose of medicine. Learners "
+             "need 80 % to pass and may retake the assessment once the "
+             "same day. Access to the live system is given only to "
+             "staff who have passed.",
+         ]},
+        {"heading": "Training team", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("Role", 2), ("People", 1, "end"),
+                     ("Does", 3)],
+         "rows": [["Training lead", "1", "plan, budget and reporting"],
+                  ["Trainers", "14", "classroom courses, mostly nurses "
+                   "on secondment"],
+                  ["E-learning designer", "1", "the online modules"],
+                  ["Super users", "320", "ward support and refresher "
+                   "sessions"],
+                  ["Booking coordinator", "1", "rooms, rosters and "
+                   "reminders"]]},
+        {"heading": "After go-live", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Short refresher sessions on the wards in the first month.",
+             "Tip sheets for the ten most asked questions each week.",
+             "New starters trained in their first week from December.",
+             "A full review of the courses after three months.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("Training lead", "Grace Doyle"),
+             ("Bookings", "the training booking coordinator"),
+             ("Trouble logging in", "the IT service desk"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Proficiency check", "the assessment at the end of each "
+                                   "course"),
+             ("Playground", "a practice copy of Meridian with made-up "
+                            "patients"),
+         ]},
     ],
 }

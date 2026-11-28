@@ -199,5 +199,36 @@ DOCUMENT = {
                  "lift vessel for 2028. Without the charter, the 2028 "
                  "foundation season is a hope, not a plan."]},
          ]},
+        {"heading": "What the gate checks", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "The case: the project still serves the group's "
+             "strategy and clears the hurdle rate.",
+             "Readiness: contracts, consents, design and organisation "
+             "are mature enough to execute.",
+             "Confidence: cost and schedule estimates match the risks "
+             "that remain.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Gate 3", "from development to execution"),
+             ("P50, P90", "values with a 50 % and 90 % chance of not "
+                          "being exceeded"),
+             ("Owner's team", "the project's own staff who manage the "
+                              "contractors"),
+         ]},
+        {"heading": "Next gate", "kind": "text", "weight": 3.5,
+         "paragraphs": [
+             "Gate 4, before the first foundation is installed, is "
+             "planned for the first quarter of 2028. The panel will "
+             "check that the four conditions stayed closed.",
+         ]},
+        {"heading": "Documents reviewed", "kind": "bullets",
+         "weight": 4.5, "step": 0.1, "items": [
+             "The business case, version 4.0, and its financial model.",
+             "The integrated schedule and its risk analysis.",
+             "The contract strategy and the three main contracts.",
+             "The consent register and the conditions plan.",
+             "The organisation chart and staffing plan for execution.",
+         ]},
     ],
 }

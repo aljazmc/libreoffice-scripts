@@ -164,5 +164,26 @@ DOCUMENT = {
                       "values": [72, 66, 49, 40, 25]},
                      {"name": "Vehicles", "color": 4,
                       "values": [23, 18, 18, 18, 9]}]}]},
+        {"heading": "Insurance", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Class", 2.2), ("Book value", 1, "end"),
+                     ("Insured for", 1, "end"), ("Basis", 1.6)],
+         "rows": [[cls, eur(CLASSES[cls][2]), insured, basis]
+                  for cls, insured, basis in (
+                      ("Buildings", "€2,300,000", "reinstatement"),
+                      ("Equipment", "€1,050,000", "new for old"),
+                      ("Vehicles", "€140,000", "market value"),
+                      ("Vineyards", "€480,000", "replanting cost"))]},
+        {"heading": "Rules for the register", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Items over €1,000 with a life over a year are capitalised; "
+             "smaller items are expensed.",
+             "Depreciation starts in the month an asset is brought into "
+             "use and stops in the month it is sold or scrapped.",
+             "Disposals need the finance manager's approval and a record "
+             "of the price received.",
+             "The register is agreed to the general ledger each month "
+             "and every asset is seen once a year.",
+         ]},
     ],
 }

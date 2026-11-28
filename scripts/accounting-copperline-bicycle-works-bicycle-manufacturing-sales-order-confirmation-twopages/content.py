@@ -191,5 +191,49 @@ DOCUMENT = {
               {"label": "Ridgeline Di2", "value": 12, "status": "warn"},
               {"label": "Harbour city", "value": 6, "status": "good"},
               {"label": "Long Mynd", "value": 12, "status": "warn"}]}]},
+        {"heading": "What happens next", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("When", 1.4), ("What", 3.6)],
+         "rows": [["Now", "check sizes, colours and quantities, and sign "
+                   "the acceptance below"],
+                  ["By 24 January", "pay the deposit of £15,309.39"],
+                  ["Week of 7 February", "frames are brazed; changes "
+                   "close"],
+                  ["March", "first drop delivered, invoice for the "
+                   "second payment"],
+                  ["April", "second drop and the final invoice"]]},
+        {"heading": "Warranty", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Frames: lifetime warranty to the first owner against "
+             "defects in materials and workmanship.",
+             "Paint: two years.",
+             "Components: the makers' own warranties, handled through "
+             "Copperline.",
+             "Claims: photos and the frame number to "
+             "warranty@copperline.example.",
+         ]},
+        {"heading": "Returns and damage", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "Please check every pallet on delivery and note any damage "
+             "on the carrier's delivery note; we can only claim from the "
+             "carrier within 48 hours.",
+             "Stock bicycles can be returned unused within 30 days for a "
+             "credit, less a 10 % restocking charge.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Your account manager", "Tom Hale, 01743 555 0192"),
+             ("Sales office", "orders@copperline.example"),
+             ("Accounts", "accounts@copperline.example"),
+         ]},
+        {"heading": "Point of sale", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "Each bicycle ships with a hang tag, the frame story card "
+             "and a size chart.",
+             "Window posters and a counter stand come with the first "
+             "drop.",
+             "Product photos and copy for your website are on the dealer "
+             "portal.",
+         ]},
     ],
 }

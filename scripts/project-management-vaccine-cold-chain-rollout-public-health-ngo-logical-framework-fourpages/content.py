@@ -189,5 +189,41 @@ DOCUMENT = {
           "values": [[310, 54, 11800, 46, 61], [420, 68, 15900, 22, 66],
                      [260, 41, 9300, 61, 52], [190, 49, 7600, 84, 44]],
           "format": "{:,.0f}", "labels": 0.2}]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("Goal", "the long-term change the programme serves"),
+             ("Outcome", "what changes for people because of the "
+                         "outputs"),
+             ("Output", "what the programme delivers"),
+             ("Assumption", "something outside our control that must "
+                            "hold"),
+         ]},
+        {"heading": "Revisions", "kind": "text", "weight": 3.3,
+         "paragraphs": [
+             "Version 3 adds the indicator on caregiver knowledge, "
+             "agreed with the donor in June 2026.",
+         ]},
+        {"heading": "How the framework is used", "kind": "text",
+         "weight": 3.6, "step": 0.1, "paragraphs": [
+             "The framework is the agreement with the donor on what the "
+             "programme will deliver and how success is measured. Every "
+             "quarterly report reads against its indicators, and the "
+             "monitoring and evaluation plan sets out how each one is "
+             "collected.",
+             "Changes to the outcomes or the targets need the donor's "
+             "written agreement; changes to activities are agreed with "
+             "the county health departments and reported.",
+         ]},
+        {"heading": "Partners", "kind": "bullets", "weight": 3.9,
+         "step": 0.1, "items": [
+             "Four county health departments.",
+             "The national immunisation programme.",
+             "The UN agency's supply division.",
+         ]},
+        {"heading": "Owner", "kind": "tags", "weight": 4.2, "step": 0.1,
+         "items": [
+             ("Programme manager", "Amani Mwangi"),
+             ("Next review", "with the donor, January 2027"),
+         ]},
     ],
 }

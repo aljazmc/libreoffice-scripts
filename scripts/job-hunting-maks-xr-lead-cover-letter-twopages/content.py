@@ -181,6 +181,59 @@ DOCUMENT = {
              "I would move to Vienna; my partner already works there "
              "half the week. I can start in January 2027.",
          ]},
+        {"heading": "The module I would start with", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "Your central line module is the one I have watched most "
+             "closely. Residents in the hospital where I validated the "
+             "needle prototype told me that the hardest part is not the "
+             "needle but the first ten seconds: finding the landmarks "
+             "with an ultrasound probe in the other hand. I would like "
+             "to prototype a two-handed version with a tracked probe "
+             "and test it with ten residents before anyone writes "
+             "production code.",
+             "If it does not improve first-pass success in a small "
+             "trial, we would know in six weeks and for the cost of a "
+             "few printed parts.",
+         ]},
+        {"heading": "How I measure learning", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "At Halo XR we measured what was easy: time in the headset, "
+             "scores in the simulator. Customers wanted something else: "
+             "fewer ruined test pieces in the real workshop, faster "
+             "certification. I now start every training project by "
+             "agreeing with the clinicians which real-world measure will "
+             "change, and how we will see it, before deciding what the "
+             "simulator records.",
+             "For surgery that might be first-pass success, complication "
+             "rates in the first year, or simply how confident residents "
+             "feel before their first real procedure.",
+         ]},
+        {"heading": "What I learned from investors", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "Raising €1.8 million taught me to explain a technical "
+             "product in two minutes, to people who do not care about "
+             "frame rates. Losing it taught me to tell bad news early: "
+             "our investors heard every month how the numbers looked, "
+             "and when we closed, every one of them offered to help me "
+             "with the next thing. I would bring that habit to reporting "
+             "to your board and your customers.",
+         ]},
+        {"heading": "Outside work", "kind": "text", "weight": 6.2,
+         "step": 0.3, "paragraphs": [
+             "I repair old arcade cabinets, which has made me patient "
+             "with hardware and suspicious of anything with a moving "
+             "part. On summer weekends I sail on the Adriatic, where "
+             "nobody can reach me, and I come back with better ideas "
+             "than any brainstorm has given me.",
+         ]},
+        {"heading": "References", "kind": "text", "weight": 6.6,
+         "step": 0.3, "paragraphs": [
+             "Prof. Ivana Horvat, who supervised the needle study, and "
+             "the former head of training at the shipyard where we ran "
+             "our pilot have both agreed to speak to you. Either of them "
+             "will tell you where I was wrong as readily as where I was "
+             "right, which is why I asked them.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for reading. I would be glad to bring the central "
             "line module and the thread controller to Vienna, and to "

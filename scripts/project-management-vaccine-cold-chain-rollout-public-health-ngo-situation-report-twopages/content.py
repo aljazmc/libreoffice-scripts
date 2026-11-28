@@ -176,5 +176,57 @@ DOCUMENT = {
              ("Logistics", "Fatuma Hassan, +254 700 000 103"),
              ("M&E", "Joseph Otieno, +254 700 000 104"),
          ]},
+        {"heading": "Fridge repairs", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Fault", 2.4), ("This week", 1, "end"),
+                     ("Fixed", 1, "end"), ("Average days", 1, "end")],
+         "rows": [["Panel damaged or stolen", "2", "0", "—"],
+                  ["Controller fault", "2", "1", "3"],
+                  ["Door seal", "1", "1", "1"],
+                  ["Temperature alarm, no fault", "1", "1", "0"]]},
+        {"heading": "Highlights", "kind": "bullets", "weight": 3.3,
+         "step": 0.1, "items": [
+             "Lake Shore ran its first evening outreach session for "
+             "working mothers; 46 children vaccinated.",
+             "Two new cold boxes reached Highlands East before the "
+             "road closed.",
+             "All four districts sent their weekly data on time.",
+         ]},
+        {"heading": "How this report is made", "kind": "text",
+         "weight": 3.6, "step": 0.1, "paragraphs": [
+             "Each district sends its numbers and its issues by Friday "
+             "noon. The field team checks them against the fridge "
+             "monitors and the stock reports, then writes this report "
+             "over the weekend for Monday's call with the ministry.",
+             "Coverage figures are provisional until the monthly "
+             "district reports are closed.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Sitrep", "situation report, weekly"),
+             ("Fridge down", "a fridge out of its temperature range or "
+                             "not working"),
+             ("Stock-out", "a facility without a vaccine it needs"),
+         ]},
+        {"heading": "Weather outlook", "kind": "text", "weight": 4.2,
+         "paragraphs": [
+             "More heavy rain is forecast for Highlands East next week. "
+             "Outreach teams carry two extra cold boxes and plan to "
+             "reach the upper villages on Monday, before the road "
+             "closes again.",
+         ]},
+        {"heading": "Distribution", "kind": "text", "weight": 4.5,
+         "paragraphs": [
+             "Sent to the county health departments, the ministry's "
+             "immunisation team and the programme board.",
+         ]},
+        {"heading": "Stock levels", "kind": "table", "weight": 4.8,
+         "step": 0.05,
+         "columns": [("Vaccine", 2), ("Weeks of stock", 1.2, "end"),
+                     ("Next delivery", 1.6)],
+         "rows": [["Measles-rubella", "1.5", "week 33"],
+                  ["Pentavalent", "4", "week 35"],
+                  ["Polio", "5", "week 35"],
+                  ["Pneumococcal", "3", "week 34"]]},
     ],
 }

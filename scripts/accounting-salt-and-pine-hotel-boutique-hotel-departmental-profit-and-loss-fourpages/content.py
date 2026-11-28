@@ -187,5 +187,45 @@ DOCUMENT = {
                "note": "of guests book a treatment"},
               {"label": "Guest rating", "value": "9.3", "status": "good",
                "note": "of 10, 214 reviews"}]}]},
+        {"heading": "Departments", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Rooms", "42 rooms and suites, front office, "
+                       "housekeeping"),
+             ("Food and beverage", "the Saltwater restaurant, the bar "
+                                   "and room service"),
+             ("Spa", "four treatment rooms and the sauna"),
+             ("Other operated", "parking, bike hire and the shop"),
+         ]},
+        {"heading": "Actions for September", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Hold the room rate for September weekends; pace is ahead "
+             "of last year.",
+             "Review restaurant staffing for the shoulder season, when "
+             "covers fall by a third.",
+             "Renegotiate the laundry contract, which rose 11 % in "
+             "July.",
+             "Close the spa on Mondays from November.",
+         ]},
+        {"heading": "Basis", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "The statement follows the Uniform System of Accounts for "
+             "the Lodging Industry, 12th edition: each operated "
+             "department shows its own revenue and direct costs, and "
+             "the costs that serve the whole hotel are shown below the "
+             "departmental profit as undistributed expenses.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("GOP", "gross operating profit, after the undistributed "
+                     "expenses"),
+             ("EBITDA", "GOP less management fees and fixed charges"),
+             ("RevPAR", "room revenue per available room"),
+             ("Cover", "a guest served a meal"),
+         ]},
+        {"heading": "Distribution", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Sent to the board and the heads of department on 6 "
+             "September 2027.",
+         ]},
     ],
 }

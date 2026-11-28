@@ -201,5 +201,43 @@ DOCUMENT = {
               / ALLOC[MEMBER] * 100, "max": 100, "target": 70,
               "status": "warn",
               "display": f"{DRAWINGS / ALLOC[MEMBER]:.0%}"}]}]},
+        {"heading": "What changed from last year", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "Profit rose with the Ashby Library and Sandhill School "
+             "fees; your 42 % share of the residual profit grew with it.",
+             "Interest on capital stayed at 4 % on £120,000.",
+             "Drawings were £114,000, £9,500 a month, unchanged.",
+             "The tax reserve was raised to £61,300 for the higher "
+             "profit and the second payment on account.",
+             "Pension contributions of £12,000 were paid by the firm "
+             "from your current account.",
+         ]},
+        {"heading": "Payments on account", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Due", 1.4), ("For", 2.4), ("Amount", 1, "end"),
+                     ("Paid from", 1.6)],
+         "rows": [["31 Jan 2027", "2025/26 balance and first payment",
+                   "£31,420", "tax reserve"],
+                  ["31 Jul 2027", "2026/27 second payment", "£27,950",
+                   "tax reserve"],
+                  ["31 Jan 2028", "2026/27 balance and first payment",
+                   "£33,350", "tax reserve, estimate"]]},
+        {"heading": "Questions to check", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "Please check the drawings against your own bank records and "
+             "tell finance of any difference by 31 May 2027. The current "
+             "account balance carries forward to next year and can be "
+             "drawn once the accounts are signed.",
+             "The statement is drawn from the LLP's accounts for the year "
+             "ended 5 April 2027, which the auditors expect to sign in "
+             "June. Any adjustment they make will be shared in the same "
+             "proportions as the profit.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Finance", "Lars Eklund, studio manager"),
+             ("Tax adviser", "Harrow & Penn, Bristol"),
+             ("Auditor", "Mendip Audit LLP"),
+         ]},
     ],
 }

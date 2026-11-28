@@ -180,5 +180,48 @@ DOCUMENT = {
              "month are always in transit. Bank charges rose by £6 a "
              "month after the bank's tariff change on 1 August.",
          ]},
+        {"heading": "Reconciliation timetable", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Working day", 1.2), ("Task", 3), ("Who", 1.2)],
+         "rows": [["1", "Download the statement and the card "
+                   "settlements", "H. Price"],
+                  ["1", "Match takings to the day sheets", "H. Price"],
+                  ["2", "Post bank charges, interest and direct debits",
+                   "H. Price"],
+                  ["2", "Reconcile and list the reconciling items",
+                   "H. Price"],
+                  ["3", "Review and sign", "Dr A. Yusuf"],
+                  ["5", "Send to the accountants with the month's "
+                   "ledgers", "H. Price"]]},
+        {"heading": "Old items to clear", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("Item", 2.6), ("Since", 1.2), ("Amount", 1, "end"),
+                     ("Action", 1.8)],
+         "rows": [["Refund cheque to a former patient", "Jun 2027",
+                   "£85.00", "write to the patient"],
+                  ["Lab credit not yet received", "Aug 2027", "£120.00",
+                   "chase Castle Dental Lab"],
+                  ["Duplicate card settlement", "Sep 2027", "£46.50",
+                   "query with the card provider"]]},
+        {"heading": "Controls", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Payments over £2,000 need two approvals in online banking.",
+             "New payees are set up by the practice manager and approved "
+             "by the principal dentist.",
+             "Cash takings are banked twice a week and never kept over a "
+             "weekend.",
+             "The reconciliation is signed by someone who did not prepare "
+             "it.",
+             "Unpresented cheques older than six months are cancelled and "
+             "reissued if still owed.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Deposit in transit", "money received and recorded, not "
+                                    "yet on the statement"),
+             ("Unpresented payment", "a payment recorded, not yet "
+                                     "taken from the account"),
+             ("Cash book", "the practice's own record of the account"),
+         ]},
     ],
 }

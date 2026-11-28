@@ -196,5 +196,62 @@ DOCUMENT = {
              "barrel in the barrel book.",
              "Report rejects to the supplier within 7 days.",
          ]},
+        {"heading": "Delivery instructions", "kind": "tags",
+         "weight": 2.0, "step": 0.1, "items": [
+             ("Deliver to", "Hollow Oak Estate, barrel hall, Ditchling "
+                            "Road, East Sussex"),
+             ("Hours", "Monday to Friday, 8:00 to 15:00"),
+             ("Booking", "48 hours ahead with the cellar office"),
+             ("Unloading", "forklift on site; pallets of six barrels"),
+             ("Contact on the day", "Sam Okoro, cellar master"),
+         ]},
+        {"heading": "Quality requirements", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Each barrel stamped with the cooperage, the toast and the "
+             "year the staves were cut.",
+             "Barrels wrapped and delivered dry; no barrel to leak on the "
+             "swelling test.",
+             "A certificate of origin for the oak and a TCA test report "
+             "for the batch.",
+             "Barrels that fail the goods-in check are returned at the "
+             "supplier's cost.",
+         ]},
+        {"heading": "Conditions of purchase", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "This order is placed on Hollow Oak Estate's standard "
+             "conditions of purchase, which take precedence over the "
+             "supplier's terms. Please confirm acceptance, the price and "
+             "the delivery date within seven days.",
+             "Invoices must quote the PO number and be sent to "
+             "accounts@hollowoak.example; invoices without a PO number "
+             "are returned unpaid.",
+             "Title and risk pass on delivery to the barrel hall. Late "
+             "delivery after 15 August entitles the estate to cancel the "
+             "undelivered barrels without charge, since they would miss "
+             "the harvest.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Buyer", "Sam Okoro, cellar master"),
+             ("Accounts", "Clare Ashdown, finance"),
+             ("Supplier", "Tonnellerie Marchand, export desk"),
+         ]},
+        {"heading": "Barrel use plan", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "New barrels take the 2027 Pinot Noir and the reserve "
+             "Chardonnay.",
+             "Barrels from 2023 move to the base wines for sparkling.",
+             "The oldest barrels are sold to a local distillery.",
+         ]},
+        {"heading": "Order history with this supplier", "kind": "table",
+         "weight": 4.0, "step": 0.05,
+         "columns": [("Order", 1.4), ("Date", 1.2), ("For", 2.4),
+                     ("Net", 1, "end")],
+         "rows": [["PO-2024-051", "Apr 2024", "18 barriques",
+                   "€17,640"],
+                  ["PO-2025-047", "Apr 2025", "20 barriques, 2 puncheons",
+                   "€22,410"],
+                  ["PO-2026-058", "Mar 2026", "22 barriques",
+                   "€23,320"]]},
     ],
 }

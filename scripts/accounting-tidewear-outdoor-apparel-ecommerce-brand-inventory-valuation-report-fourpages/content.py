@@ -138,5 +138,34 @@ DOCUMENT = {
                    "Valuation: Nadia Okafor, financial controller"],
                   ["Observed by the auditor: Penhallow & Co",
                    "Date: 6 February 2028"]]},
+        {"heading": "Slow stock and what happens to it", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Stock", 2.4), ("Units", 0.8, "end"),
+                     ("Plan", 2.6)],
+         "rows": [["Last season's colours", "4,120", "outlet sale in "
+                   "March, then marketplaces"],
+                  ["Sizes XXS and XXL, older styles", "1,380",
+                   "bundle offers on the web shop"],
+                  ["Samples and seconds", "420", "staff and charity "
+                   "sale"],
+                  ["Discontinued accessories", "960", "sold to a "
+                   "clearance buyer"]]},
+        {"heading": "Count procedure", "kind": "text", "weight": 2.3,
+         "step": 0.1, "paragraphs": [
+             "The warehouse closed at noon on 31 January for the count. "
+             "Every location was counted by two people, and differences "
+             "over five units were recounted by a supervisor. Goods in "
+             "transit and returns waiting for inspection were counted "
+             "separately and added at the end.",
+         ]},
+        {"heading": "Measures", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Stock turn", "cost of sales divided by average stock at "
+                            "cost"),
+             ("Weeks of cover", "stock at cost divided by a week's cost "
+                                "of sales"),
+             ("Net realisable value", "expected selling price, less the "
+                                      "costs to sell"),
+         ]},
     ],
 }

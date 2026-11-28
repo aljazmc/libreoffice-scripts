@@ -179,5 +179,90 @@ DOCUMENT = {
              ("Cost consultant", "Rowe Quantity Surveyors"),
              ("Client project manager", "Daniel Frost"),
          ]},
+        {"heading": "Stage 4 deliverables", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Deliverable", 2.6), ("Issued", 1),
+                     ("Status", 1.2)],
+         "rows": [["General arrangement plans, 1:100", "12 Aug 2027",
+                   "issued for tender"],
+                  ["Wall and roof build-ups", "26 Aug 2027",
+                   "issued for tender"],
+                  ["CLT frame coordination model", "9 Sep 2027",
+                   "clash report closed"],
+                  ["Door and window schedules", "16 Sep 2027",
+                   "issued for comment"],
+                  ["Fire strategy drawings", "23 Sep 2027",
+                   "with building control"],
+                  ["Landscape interface details", "—", "due 15 Oct"],
+                  ["Specification, NBS Chorus", "—", "due 29 Oct"],
+                  ["Stage 4 report", "—", "due 12 Nov"]]},
+        {"heading": "How this invoice is worked out", "kind": "text",
+         "weight": 2.2, "step": 0.1, "paragraphs": [
+             "The fee for the extension is fixed at £186,000, split "
+             "between the RIBA stages as the appointment sets out. Each "
+             "month we invoice the share of each stage completed since the "
+             "last invoice, less what has already been billed, so the "
+             "fee account above always adds up to the work done.",
+             "Stage 4 is now 60 % complete. Expenses are recharged at cost "
+             "with no handling fee: printing for the tender set, courier "
+             "costs and the travel agreed for site meetings outside "
+             "Ashby.",
+             "VAT is charged at the standard rate on the fee and on the "
+             "expenses. If any line on this invoice is unclear, please ask "
+             "before the due date; queries do not delay the rest of the "
+             "payment.",
+         ]},
+        {"heading": "Next month", "kind": "bullets", "weight": 2.5,
+         "step": 0.1, "items": [
+             "Complete the landscape interface details with Fernwood "
+             "Landscape and the drainage engineer.",
+             "Respond to building control's comments on the fire strategy "
+             "and the escape route from the reading room.",
+             "Finish the specification and the tender drawing list.",
+             "Prepare the stage 4 report for the library board on 12 "
+             "November.",
+             "Next invoice: about £14,000 for October, on 1 November.",
+         ]},
+        {"heading": "Payment options", "kind": "tags", "weight": 2.8,
+         "step": 0.1, "items": [
+             ("Bank transfer", "quote invoice 2027-041 as the reference"),
+             ("Remittance", "accounts@ateliernord.example, by email"),
+             ("Late payment", "interest at 8 % over base under the Late "
+                              "Payment of Commercial Debts Act, after 30 "
+                              "days"),
+             ("Queries", "Lars Eklund, studio manager, 0117 496 0381"),
+             ("Disputes", "under clause 9 of the appointment: first a "
+                          "meeting, then adjudication"),
+         ]},
+        {"heading": "Risks to the fee", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Risk", 2.4), ("Effect", 2), ("Handled by", 1.6)],
+         "rows": [["Brief changes in stage 4", "redesign outside the "
+                   "fixed fee", "change control, quoted before work"],
+                  ["Tender returns over budget", "value engineering "
+                   "workload", "cost plan checks at 75 %"],
+                  ["Building control delay", "programme slip into "
+                   "stage 5", "early pre-application meeting held"],
+                  ["Timber frame supplier change", "frame redesign",
+                   "performance specification only"]]},
+        {"heading": "Fee position at a glance", "kind": "table",
+         "weight": 3.3, "whole": True,
+         "columns": [("", 3), ("Amount", 1, "end")],
+         "rows": [["Total fee", "£186,000.00"],
+                  ["Earned to 30 September", "£102,300.00"],
+                  ["Billed before this invoice", "£88,350.00"],
+                  ["This invoice, fees", "£13,950.00"],
+                  {"cells": ["Still to bill after this invoice",
+                             "£83,700.00"], "style": "total"}]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("RIBA stage 4", "technical design: the drawings and "
+                              "specification a contractor builds from"),
+             ("CLT", "cross-laminated timber, the frame of the "
+                     "extension"),
+             ("Earned", "the share of the fee matching the work done"),
+             ("Recharged expenses", "costs paid by the studio for the "
+                                    "project and passed on at cost"),
+         ]},
     ],
 }

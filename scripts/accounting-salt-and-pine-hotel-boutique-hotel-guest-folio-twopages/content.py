@@ -165,5 +165,52 @@ DOCUMENT = {
           "categories": ["2023", "2024", "2025", "2026", "2027"],
           "series": [{"name": "Nights", "values": [2, 3, 3, 5, 4],
                       "colors": [4, 4, 4, 4, 0]}]}]},
+        {"heading": "Cancellation and changes", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "Free cancellation up to seven days before arrival.",
+             "Within seven days, the first night is charged.",
+             "Early departures are charged for the nights booked.",
+             "Pets are welcome in the garden rooms for £25 a night.",
+         ]},
+        {"heading": "During your stay you enjoyed", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Dinner in the Saltwater restaurant on two evenings.",
+             "A spa treatment for two on Saturday afternoon.",
+             "Bikes from the hotel for the ride to Wells-next-the-Sea.",
+         ]},
+        {"heading": "Invoice details", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "This folio is a VAT invoice. If you need it in a company "
+             "name for expenses, reply to the email it came with and "
+             "the front office will reissue it the same day.",
+         ]},
+        {"heading": "Ways to save next time", "kind": "tags",
+         "weight": 2.9, "step": 0.1, "items": [
+             ("Book direct", "the best rate and breakfast included"),
+             ("Midweek", "Sunday to Thursday rates from £245"),
+             ("Returning guests", "10 % off the room rate"),
+         ]},
+        {"heading": "Getting here", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("By train", "to King's Lynn, then the Coasthopper bus"),
+             ("By car", "free parking for guests, two chargers"),
+             ("Check-in", "from 15:00; check-out by 11:00"),
+         ]},
+        {"heading": "Data", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Card details are not kept after your stay. Your "
+             "preferences are kept so we can welcome you back; ask us "
+             "to delete them at any time.",
+         ]},
+        {"heading": "Questions about this folio", "kind": "text",
+         "weight": 4.0, "paragraphs": [
+             "Please contact the front office within 30 days of "
+             "departure, quoting folio F-27-10418.",
+         ]},
+        {"heading": "Nearby", "kind": "bullets", "weight": 4.2,
+         "step": 0.1, "items": [
+             "Holkham beach, ten minutes' walk through the pines.",
+             "Seal trips from Morston quay.",
+         ]},
     ],
 }

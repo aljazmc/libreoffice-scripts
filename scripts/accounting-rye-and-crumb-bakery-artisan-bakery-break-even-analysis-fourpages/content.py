@@ -189,5 +189,51 @@ DOCUMENT = {
                       "dash": True,
                       "values": [-32.5, -33.3, -34.1, -34.9, -35.7,
                                  -36.5, -37.3, -38.1, -38.9]}]}]},
+        {"heading": "Opening hours and staffing", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("", 1.6), ("Hours", 1.4), ("Staff on", 1),
+                     ("Peak", 1.6)],
+         "rows": [["Monday to Friday", "06:00 – 19:00", "2", "07:00 – "
+                   "09:00, 17:00 – 18:30"],
+                  ["Saturday", "07:00 – 17:00", "2", "10:00 – 13:00"],
+                  ["Sunday", "08:00 – 15:00", "1", "10:00 – 12:00"]]},
+        {"heading": "What the kiosk would sell", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Coffee and tea, the largest share of sales and the best "
+             "margin.",
+             "Croissants, cinnamon buns and the morning bun, baked in "
+             "the bakery and finished in the kiosk oven.",
+             "Sandwiches on sourdough for the lunch and evening trains.",
+             "Whole loaves for commuters on the way home, ordered ahead "
+             "in the app.",
+         ]},
+        {"heading": "Risks", "kind": "table", "weight": 2.6, "step": 0.05,
+         "columns": [("Risk", 2.4), ("Effect", 2.2), ("Response", 2.4)],
+         "rows": [["Rail strikes", "no commuters for days at a time",
+                   "close the kiosk, move staff to the shops"],
+                  ["Rent review in year 3", "fixed costs up",
+                   "cap agreed in the lease"],
+                  ["Coffee prices", "margin per euro falls",
+                   "six-month price with the roaster"],
+                  ["Waste", "pastry left at closing",
+                   "bake-off in small batches after 15:00"]]},
+        {"heading": "Questions for the board", "kind": "text",
+         "weight": 2.9, "step": 0.1, "paragraphs": [
+             "Should the kiosk open seven days from the start, or "
+             "weekdays first and weekends once the break-even is "
+             "reached? The weekday plan halves the risk in the first "
+             "three months and loses little: Sundays are the weakest "
+             "day at the station.",
+             "Is the bakery able to bake the extra 300 pieces a day "
+             "without a second night shift? The production manager "
+             "thinks so until Christmas, but not beyond.",
+         ]},
+        {"heading": "Next steps", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("3 December", "board decision"),
+             ("January", "lease signed with the station operator"),
+             ("March", "fit-out and staff training"),
+             ("April", "kiosk opens on weekdays"),
+         ]},
     ],
 }

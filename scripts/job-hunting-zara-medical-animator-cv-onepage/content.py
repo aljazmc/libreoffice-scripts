@@ -187,6 +187,22 @@ DOCUMENT = {
              "occasional night at the cinema counting the effects nobody "
              "else sees.",
          ]},
+        {"heading": "Leadership", "kind": "bullets", "weight": 6.6,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Compositing supervisor for 22 artists in London and "
+             "Mumbai, Northlight VFX.",
+             "Introduced shot reviews with a written note for every "
+             "change, cutting revision rounds by a third.",
+             "Mentored eight junior compositors, five now seniors.",
+         ]},
+        {"heading": "Pipeline and Tools", "kind": "bullets",
+         "weight": 6.8, "step": 0.1, "min_pages": 2, "items": [
+             "Nuke gizmos for deep compositing, shared studio-wide.",
+             "Blender to Nuke workflow for medical animation, with "
+             "anatomy layers kept separate for review.",
+             "Colour-managed delivery in ACES for film and for patient "
+             "screens.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Mr Daniel Osei FRCS", "org": "Consultant surgeon",

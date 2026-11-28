@@ -163,6 +163,36 @@ DOCUMENT = {
              "children have already chosen a favourite hill. I can start "
              "in March 2027.",
          ]},
+        {"heading": "What compositing teaches about clarity",
+         "kind": "text", "weight": 5.0, "step": 0.3, "paragraphs": [
+             "A compositor's job is to decide what the eye sees first. "
+             "In a battle scene that might mean darkening thirty "
+             "soldiers so that one face reads. In a medical film it "
+             "means the same thing: the leaflet that opens, the vessel "
+             "that narrows, and everything else quietly out of the way. "
+             "I bring fifteen years of making those decisions under "
+             "deadline, and of explaining them to directors who did not "
+             "want to hear them.",
+         ]},
+        {"heading": "Working with clinicians", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "For my dissertation film Mr Osei reviewed the animatic "
+             "three times. The first review changed the camera "
+             "position, because surgeons never see the valve from "
+             "where I had put it. The second changed the colours of the "
+             "calcium. The third changed nothing, and that is when I "
+             "knew the film was ready for patients. I would like every "
+             "film at the Centre to go through that kind of review "
+             "before a single frame is rendered.",
+         ]},
+        {"heading": "Outside work", "kind": "text", "weight": 5.8,
+         "step": 0.3, "paragraphs": [
+             "I collect old anatomy atlases, mostly for their "
+             "mistakes, which remind me how recently we learned what we "
+             "know. I swim all year at the Hampstead ponds, and I am "
+             "teaching my children to draw hands, which is harder than "
+             "anything I have animated.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for considering my application. I would love to "
             "show you my dissertation film and the gallbladder film, and "

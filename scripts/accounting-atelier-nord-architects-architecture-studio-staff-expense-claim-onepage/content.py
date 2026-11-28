@@ -193,5 +193,52 @@ DOCUMENT = {
          "text": "The journey from home on 18 September is shorter than "
                  "the usual commute plus the site trip, so the full "
                  "mileage is allowed."},
+        {"heading": "15 · How to fill in this form", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "List every business journey with its date, start, "
+             "destination and purpose; the finance team checks the miles "
+             "against a route planner.",
+             "Attach a receipt for every item; keep the originals for six "
+             "years, or scan them into the expenses folder.",
+             "Give each item its project code, so it can be recharged to "
+             "the client where the appointment allows.",
+             "Claim within 30 days of the end of the month the cost was "
+             "paid in.",
+             "Sign the declaration; the project architect approves, then "
+             "finance pays with the next salary.",
+         ]},
+        {"heading": "16 · Categories", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("Category", 1.4), ("Covers", 3), ("Limit", 1.2)],
+         "rows": [["Mileage", "own car, motorbike or bicycle",
+                   "45p, 24p, 20p a mile"],
+                  ["Travel", "trains, buses, taxis when no other way",
+                   "standard class"],
+                  ["Subsistence", "meals on site days over 10 hours",
+                   "£15 a day"],
+                  ["Site equipment", "boots, hi-vis, small tools",
+                   "£60 a year"],
+                  ["Printing", "drawings printed outside the studio",
+                   "approved first"],
+                  ["Parking", "pay and display, site car parks",
+                   "receipt needed"]]},
+        {"heading": "17 · Not claimable", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "The normal commute between home and the studio.",
+             "Parking and speeding fines, and congestion charges incurred "
+             "for personal reasons.",
+             "Alcohol, unless at an approved client event.",
+             "Costs already paid on the studio card.",
+         ]},
+        {"heading": "18 · Payment", "kind": "text", "weight": 2.9,
+         "step": 0.1, "paragraphs": [
+             "Claims approved by the 20th are paid with that month's "
+             "salary; later claims with the next. Mileage at the approved "
+             "rates is free of tax and National Insurance, so it does not "
+             "appear on your P60.",
+             "If a claim is reduced, finance writes the reason on the "
+             "form and returns a copy, as with the home journey on 18 "
+             "September.",
+         ]},
     ],
 }

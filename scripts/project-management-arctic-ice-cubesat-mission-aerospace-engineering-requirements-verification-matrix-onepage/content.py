@@ -165,5 +165,40 @@ DOCUMENT = {
              ("Payload", "Dr Elin Haug, Arctic Radar Lab"),
              ("Launch provider", "Interface manager, as observer"),
          ]},
+        {"heading": "How to read the matrix", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Each system requirement has one verification method and "
+             "the evidence that closes it: a test report, an analysis, "
+             "an inspection record or a review. A requirement is closed "
+             "only when the evidence is signed by its owner and accepted "
+             "by the systems engineer.",
+             "Requirements verified at a lower level, on a subsystem or "
+             "a component, are closed at system level by a review of "
+             "that evidence.",
+         ]},
+        {"heading": "Status by subsystem", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Subsystem", 2), ("Requirements", 1, "end"),
+                     ("Closed", 1, "end"), ("Open", 1, "end")],
+         "rows": [["Payload, radar altimeter", "28", "17", "11"],
+                  ["Attitude control", "19", "13", "6"],
+                  ["Power", "16", "12", "4"],
+                  ["Communications", "18", "13", "5"],
+                  ["On-board computer and software", "31", "21", "10"],
+                  ["Structure and thermal", "30", "21", "9"]]},
+        {"heading": "Next steps", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Retest PL-012 with the new oscillator before the thermal "
+             "vacuum campaign.",
+             "Close the 21 inspection items at the flight model "
+             "build review.",
+             "Update the matrix after the vibration test.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("TRR", "test readiness review"),
+             ("Waiver", "agreement to accept a requirement not met"),
+             ("Closure", "evidence signed and accepted"),
+         ]},
     ],
 }

@@ -183,5 +183,63 @@ DOCUMENT = {
          "text": "sign the chat vendor contract this month, and give "
                  "product a seat at the savings product committee so "
                  "approvals start with the design, not after it."},
+        {"heading": "What the scores mean", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Score", 1), ("Means", 4)],
+         "rows": [["0.0 – 0.3", "little progress; the bet did not work "
+                   "or did not start"],
+                  ["0.4 – 0.6", "real progress, short of the stretch"],
+                  ["0.7 – 1.0", "delivered; 1.0 every time means the "
+                   "goals are too easy"]]},
+        {"heading": "Risks to the last two weeks", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "The chat vendor contract is still unsigned; without it, "
+             "the support key result stays at 0.4.",
+             "The savings goals feature depends on a core banking "
+             "change booked for week 12.",
+             "Two engineers are on leave in week 13.",
+         ]},
+        {"heading": "How we set OKRs", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "Objectives come from the product strategy and the bank's "
+             "yearly goals; each squad proposes its key results, which "
+             "the tribe leads agree in the last week of the quarter. "
+             "Every key result is a measurable outcome for customers, "
+             "not a feature to ship.",
+             "Squads score themselves every two weeks and say how "
+             "confident they are, so problems show up early.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("OKR", "objectives and key results"),
+             ("Key result", "a measurable outcome that shows an objective "
+                            "is met"),
+             ("Confidence", "the squad's own view of hitting 0.7"),
+         ]},
+        {"heading": "Next steps", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Week 13", "final scores from every squad"),
+             ("Week 14", "Q4 OKRs agreed by the tribe leads"),
+             ("Week 15", "Q3 review with the leadership team"),
+         ]},
+        {"heading": "Squad notes", "kind": "table", "weight": 4.5,
+         "step": 0.05,
+         "columns": [("Squad", 1.2), ("Best result", 2.4),
+                     ("Behind", 2.4)],
+         "rows": [["Home", "home screen under 1 s on most phones",
+                   "spending card adoption"],
+                  ["Payments", "fewer failed transfers", "instant "
+                   "payments limit change"],
+                  ["Savings", "goals feature in beta", "core banking "
+                   "change"],
+                  ["Support", "in-app help articles", "chat vendor "
+                   "contract"]]},
+        {"heading": "Retro on the quarter", "kind": "text", "weight": 4.8,
+         "paragraphs": [
+             "The tribe will hold a short retrospective on the OKR "
+             "process itself in week 14: whether key results were the "
+             "right size, and whether the fortnightly scoring helped or "
+             "only added meetings.",
+         ]},
     ],
 }

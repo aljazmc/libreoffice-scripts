@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 
 # what every typesetter writes and measures the same way
 from typesetting.report import (
+    BODY_SIZE,
     FOOTER_HEIGHT,
     MONOSPACED,
     element,
@@ -78,8 +79,10 @@ def stylesheet(kind, design):
     points; paddings are (top, bottom, left, right).
 
     The design names the accent, ink (text), muted and page (background)
-    colors, the body font and heading_font, the density, the side margin,
-    the header ("rule", "band", "bar", "centered" or "frame", with the name
+    colors, the body font and heading_font, the body_size (BODY_SIZE
+    points by default; the other sizes are derived from it), the density
+    (the line height and the size of the name), the side margin, the
+    header ("rule", "band", "bar", "centered" or "frame", with the name
     display times larger and in name_case "upper" or "lower"), the heading
     ("rule", "bar", "tint", "box", "slab", "center" or "plain", in
     heading_case "upper" or "lower"), and the body_align.
@@ -95,9 +98,10 @@ def stylesheet(kind, design):
     width = text_width(design)
     scale = {"compact": 0.95, "regular": 1, "airy": 1.05,
              "spacious": 1.1}[design.get("density", "regular")]
-    size, line = {"cv": (10, 13.5), "letter": (11, 16),
-                  "doc": (10.5, 14.5)}[kind]
-    size, line = round(size * scale * 2) / 2, round(line * scale * 2) / 2
+    size = design.get("body_size", BODY_SIZE)
+    # letters are set with more air between the lines
+    leading = {"cv": 1.35, "letter": 1.45, "doc": 1.4}[kind]
+    line = round(size * leading * scale * 2) / 2
     align = "center" if header in ("centered", "frame") else "start"
 
     sheet = {}

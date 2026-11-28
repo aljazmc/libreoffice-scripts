@@ -169,5 +169,56 @@ DOCUMENT = {
                      "end": 2.7, "progress": 1},
                     {"label": "Mobile library van appeal", "start": 1.5,
                      "end": 3.25, "progress": 0.35}]}]},
+        {"heading": "Types of fund", "kind": "tags", "weight": 2.0, "min_pages": 2,
+         "step": 0.1, "items": [
+             ("Restricted income fund", "given for a purpose and spent on "
+                                        "it, usually within a few "
+                                        "years"),
+             ("Endowment", "kept as capital; only the income may be "
+                           "spent"),
+             ("Designated fund", "unrestricted money the trustees have "
+                                 "set aside; not in this register"),
+         ]},
+        {"heading": "Issues for the committee", "kind": "bullets", "min_pages": 2,
+         "weight": 2.3, "step": 0.1, "min_pages": 2, "items": [
+             "The reading room roof cost more than its fund held; the "
+             "trustees transferred £12,000 from general funds to cover "
+             "it.",
+             "The Reading Rooms grant has £57,000 to carry into year 3, "
+             "which the Northfield Foundation is asked to agree.",
+             "The Marsh legacy has £13,400 left and no deadline; a plan "
+             "for the children's library is due in the spring.",
+             "The van appeal must spend its £14,900 by March 2028.",
+         ]},
+        {"heading": "How the register is kept", "kind": "text", "min_pages": 2,
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "Each restricted gift or grant has its own code in the "
+             "accounts. Income is coded when it arrives, with the grant "
+             "letter or the donor's wishes on file, and every cost "
+             "charged to a fund needs an invoice or a timesheet behind "
+             "it.",
+             "The treasurer reconciles the register to the accounts "
+             "each quarter and reports to the finance committee.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5, "min_pages": 2,
+         "step": 0.1, "items": [
+             ("Transfer", "money moved between funds by a trustees' "
+                          "decision"),
+             ("Spend by", "the date the funder expects the money to "
+                          "be used"),
+             ("Balance", "what is left to spend on the purpose"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.8, "min_pages": 2,
+         "step": 0.1, "items": [
+             ("Treasurer", "Raj Patel"),
+             ("Director", "Sophie Marlowe"),
+             ("Independent examiner", "the trust's accountants"),
+         ]},
+        {"heading": "Next review", "kind": "text", "weight": 4.0, "min_pages": 2,
+         "paragraphs": [
+             "The finance committee reviews the register again in July, "
+             "with the first quarter of 2027/28 and the funders' replies "
+             "on the carry-forward requests.",
+         ]},
     ],
 }

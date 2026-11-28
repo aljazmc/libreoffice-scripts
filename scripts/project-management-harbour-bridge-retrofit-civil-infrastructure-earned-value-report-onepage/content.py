@@ -214,5 +214,48 @@ DOCUMENT = {
              "nights only.",
              "Agree the final account for the design contract.",
          ]},
+        {"heading": "Data sources", "kind": "bullets", "weight": 3.0,
+         "step": 0.1, "items": [
+             "Planned value from the accepted programme, revision 7.",
+             "Earned value from the quantity surveyor's measure of work "
+             "done on 31 August.",
+             "Actual cost from the contractor's defined cost, audited "
+             "monthly under Option C.",
+             "Forecasts from the package managers, reviewed by the "
+             "project controls lead.",
+         ]},
+        {"heading": "Month by month", "kind": "table", "weight": 3.3,
+         "step": 0.05,
+         "columns": [("Period", 1), ("CPI", 1, "end"), ("SPI", 1, "end"),
+                     ("Comment", 3)],
+         "rows": [["15 · May", "0.96", "0.90", "south span corrosion "
+                   "found"],
+                  ["16 · June", "0.95", "0.90", "plating starts"],
+                  ["17 · July", "0.95", "0.92", "second paint crew "
+                   "planned"],
+                  ["18 · August", "0.95", "0.93", "pier 3 jacking "
+                   "starts"]]},
+        {"heading": "Reading the report", "kind": "text", "weight": 3.6,
+         "step": 0.1, "paragraphs": [
+             "Earned value compares three numbers each month: what we "
+             "planned to have done, what we have done, both at their "
+             "budgeted cost, and what that work actually cost. An index "
+             "of 1 is on plan; below 1 is behind time or over cost.",
+             "The forecast at completion is checked three ways; the "
+             "board uses the package managers' own estimate unless it "
+             "falls outside the range of the other two.",
+         ]},
+        {"heading": "Distribution", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Board", "City Works project board, 14 September"),
+             ("Contractor", "Ferrand Civils commercial manager"),
+         ]},
+        {"heading": "Assumptions in the forecast", "kind": "bullets",
+         "weight": 4.2, "step": 0.1, "items": [
+             "No further corrosion beyond the trial patches on the "
+             "south span.",
+             "Bearings for piers 4 and 5 delivered on the agreed "
+             "slots.",
+         ]},
     ],
 }

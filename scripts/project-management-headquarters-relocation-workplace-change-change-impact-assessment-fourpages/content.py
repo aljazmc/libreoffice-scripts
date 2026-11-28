@@ -191,5 +191,55 @@ DOCUMENT = {
              ["Managers do not hold team sessions", "Medium",
               "Champions follow up; HR business partners join"],
          ]},
+        {"heading": "How impact was scored", "kind": "text",
+         "weight": 3.0, "step": 0.1, "paragraphs": [
+             "Each group was scored from 1 to 5 in six areas: where "
+             "people sit, how they travel, the tools they use, how they "
+             "work together, their routines and their roles. The scores "
+             "come from interviews with each group's leads, checked "
+             "against the staff survey and the commute data.",
+             "A group scoring 4 or more in two areas is high impact and "
+             "gets its own support plan, a champion and a session with "
+             "the move team before its wave.",
+         ]},
+        {"heading": "Support offered to everyone", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Floor tours from six weeks before each wave.",
+             "A desk booking app with training videos.",
+             "A travel planner with the new routes, parking and "
+             "cycling.",
+             "Drop-in help desks on every floor in the first two weeks.",
+             "A pulse survey after one month and after three.",
+         ]},
+        {"heading": "Groups in detail", "kind": "entries", "weight": 3.6,
+         "step": 0.3, "inner": 0.05, "entries": [
+             {"title": "Labs", "dates": "high impact", "items": [
+                 "Longest commute change; instruments move in wave 4.",
+                 "Support: a lab manager on the move team and a "
+                 "shuttle in the first month."]},
+             {"title": "Customer service", "dates": "high impact",
+              "items": [
+                 "Fixed desks keep, but shift patterns change with the "
+                 "new opening hours.",
+                 "Support: rota changes agreed with the union."]},
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Impact", "how much the move changes a group's working "
+                        "day"),
+             ("Readiness", "how prepared a group says it is"),
+             ("Champion", "a volunteer who helps their team through "
+                          "the move"),
+         ]},
+        {"heading": "Owner", "kind": "text", "weight": 4.2,
+         "paragraphs": [
+             "Nadia Benali, change lead, updates this assessment after "
+             "each pulse survey.",
+         ]},
+        {"heading": "Next review", "kind": "text", "weight": 4.5,
+         "paragraphs": [
+             "The assessment is reviewed with the group leads two weeks "
+             "before each wave.",
+         ]},
     ],
 }

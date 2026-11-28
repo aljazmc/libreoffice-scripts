@@ -149,6 +149,53 @@ DOCUMENT = {
              "permanent residence permit. My German is good enough for "
              "test tracks and improving for meetings.",
          ]},
+        {"heading": "A sound that failed", "kind": "text", "weight": 5.0,
+         "step": 0.3, "paragraphs": [
+             "My first electric car sound for Autobahn Nights was a "
+             "shimmering pad with a rising pitch. Players loved it in "
+             "the first minute and turned the sound off after ten. In "
+             "the next playtest I asked them to describe it, and the "
+             "word that came back was “tired”. The final sound is "
+             "almost nothing: the inverter whine, filtered, with tyre "
+             "noise doing most of the work.",
+             "It taught me that a sound heard for hours must be "
+             "boring in the right way, and that the test is not the "
+             "first impression but the hundredth. I would bring that "
+             "test to an alerting sound that thousands of people hear "
+             "every day.",
+         ]},
+        {"heading": "Measuring what people hear", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Regulations give levels in decibels at set distances, and "
+             "I can design to them. But two sounds at the same level "
+             "are not equally easy to locate: one with clear partials "
+             "between one and four kilohertz is found at once, one that "
+             "is mostly low rumble disappears behind a bus. In the TU "
+             "Berlin course I ran listening tests with twenty people at "
+             "a crossing, and the results matched the theory closely "
+             "enough to make me trust it, and loosely enough to make me "
+             "test every sound outside.",
+         ]},
+        {"heading": "Tools I would bring", "kind": "text", "weight": 5.8,
+         "step": 0.3, "paragraphs": [
+             "As an audio programmer I build the tools I need: a "
+             "parameter-driven engine model in C++, a Python pipeline "
+             "that renders every variant of a sound for review, and "
+             "small apps that play a sound at the right level on a "
+             "phone for street tests. I would be glad to share them "
+             "with your acoustics team and to learn your tools in "
+             "return.",
+         ]},
+        {"heading": "Why I care", "kind": "text", "weight": 6.2,
+         "step": 0.3, "paragraphs": [
+             "In 2021 I spent a year in Kyoto caring for my mother "
+             "after a stroke. While she learned to walk again we "
+             "crossed the same streets every day, slowly, and I learned "
+             "how much a person who cannot hurry listens to traffic, "
+             "and how frightening a silent car is. She recovered well; "
+             "the recordings from that year became an album, and the "
+             "lesson became the reason for this application.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for listening, so to speak. I would be glad to "
             "play you my electric vehicle recordings and the first sketch "

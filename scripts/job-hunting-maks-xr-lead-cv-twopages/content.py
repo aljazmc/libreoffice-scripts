@@ -177,6 +177,25 @@ DOCUMENT = {
              "cabinets, and cooking for people who have just had bad "
              "news.",
          ]},
+        {"heading": "Halo XR in Numbers", "kind": "tags", "weight": 6.6,
+         "step": 0.1, "min_pages": 2, "items": [
+             ("Learners", "about 3,000 in fourteen countries"),
+             ("Customers", "vocational schools and two shipyards"),
+             ("Team", "eleven people at its largest"),
+             ("Hardware", "three generations of torch controller"),
+             ("Funding", "€1.8 million from two regional funds and an "
+                         "angel group"),
+         ]},
+        {"heading": "Earlier Builds", "kind": "entries", "weight": 6.8,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Meet inside", "org": "Arhitekt Vizual, 2018",
+              "text": ["VR walkthroughs for architects' client meetings; "
+                       "decisions on layouts came in one meeting instead "
+                       "of three."]},
+             {"title": "Station Zero", "org": "Pixel Forge, 2015",
+              "text": ["A VR puzzle game; I rewrote its locomotion three "
+                       "times to stop players feeling sick."]},
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Prof. dr. Ivana Horvat", "org": "Anaesthesiology, "

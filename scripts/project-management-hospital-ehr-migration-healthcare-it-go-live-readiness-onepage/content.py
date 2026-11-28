@@ -183,5 +183,62 @@ DOCUMENT = {
              "**Fatigue peaks on day four.** Extra breaks and a quiet "
              "room for staff from day three.",
          ]},
+        {"heading": "What go-live needs from each department",
+         "kind": "bullets", "weight": 2.0, "step": 0.1, "items": [
+             "At least 95 % of staff trained and passed the proficiency "
+             "check.",
+             "Super users named for every shift of the first two "
+             "weeks.",
+             "Downtime packs on every ward, checked by the ward "
+             "manager.",
+             "Order sets and documentation templates signed off by the "
+             "clinical lead.",
+             "Devices, printers and label printers tested on the live "
+             "network.",
+         ]},
+        {"heading": "If the board says no-go", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "The fallback date is 21 November. A two-week delay costs "
+             "about €310,000 in vendor and contractor time and a second "
+             "round of refresher training, so the board will only delay "
+             "for a blocker that puts patients at risk.",
+             "The decision is taken at the go / no-go meeting on 4 "
+             "November, with the clinical safety officer's report.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Blocker", "an issue that stops go-live in a department"),
+             ("Condition", "an issue to close before go-live, with an "
+                           "owner and a date"),
+             ("Super user", "a member of staff trained to help "
+                            "colleagues on the ward"),
+         ]},
+        {"heading": "Support rota for day one", "kind": "table",
+         "weight": 3.0, "step": 0.05,
+         "columns": [("Team", 2), ("Where", 2), ("Hours", 1.6)],
+         "rows": [["Super users", "every ward, every shift",
+                   "first 14 days"],
+                  ["Vendor floor walkers", "ED, theatres, maternity",
+                   "07:00 – 23:00"],
+                  ["Command centre", "room 2.10", "24 hours"],
+                  ["IT service desk", "ext. 4400", "24 hours"],
+                  ["Clinical safety officer", "on call", "24 hours"]]},
+        {"heading": "Owner", "kind": "text", "weight": 3.3,
+         "paragraphs": [
+             "Dr Niamh Kelly repeats the assessment at T−2 weeks and "
+             "T−1 week, with the same criteria.",
+         ]},
+        {"heading": "Distribution", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Programme board", "16 October"),
+             ("Department leads", "with their own scores"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Dimension", "one of the six areas each department is "
+                           "scored in"),
+             ("Dress rehearsal", "a full practice of the cutover "
+                                 "weekend"),
+         ]},
     ],
 }

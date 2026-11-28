@@ -153,5 +153,32 @@ DOCUMENT = {
              "reported against this budget every month, and the "
              "forecast is reviewed each quarter.",
          ]},
+        {"heading": "Room revenue drivers", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("", 2.4), ("2027 forecast", 1, "end"),
+                     ("2028 budget", 1, "end")],
+         "rows": [["Rooms", "42", "42"],
+                  ["Room nights sold", "11,790", "11,847"],
+                  ["Occupancy", "77 %", "77 %"],
+                  ["Average rate", "£267", "£278"],
+                  ["Guests per room", "1.86", "1.88"]]},
+        {"heading": "How the budget was built", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Each head of department built their own budget from the "
+             "2027 forecast, the booking pace for 2028 and the rate plan "
+             "agreed with the revenue manager. Finance then checked the "
+             "drivers against each other: covers against guests, "
+             "housekeeping hours against rooms sold.",
+             "Payroll is budgeted shift by shift from the staffing "
+             "rotas, with the national living wage rise from April and "
+             "a 3 % rise for salaried staff.",
+         ]},
+        {"heading": "Reporting", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Monthly results against this budget at each board "
+             "meeting.",
+             "A reforecast in June and September.",
+             "Variances over £10k explained by the head of department.",
+         ]},
     ],
 }

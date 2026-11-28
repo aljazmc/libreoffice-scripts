@@ -181,7 +181,9 @@ different lengths.
 
 **Design.** The `DESIGN` dict sets colours, fonts, density, margins and the
 style of the header and headings, and where they exist, the orientation,
-tables and charts. See `stylesheet()` and `Theme` in
+tables and charts. Body text is 10 pt in every document (`BODY_SIZE` in
+`report.py`, or a design's own `body_size`); the density changes only the
+space between the lines and the size of the title. See `stylesheet()` and `Theme` in
 `scripts/typesetting/report.py`, or `job_hunting.py` for job hunting, for
 every option.
 

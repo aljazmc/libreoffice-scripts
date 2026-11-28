@@ -198,5 +198,53 @@ DOCUMENT = {
              "The port team spotted a forklift with a disabled seat "
              "switch during the morning check.",
          ]},
+        {"heading": "Campaign so far", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Month", 1.2), ("Hours", 1, "end"),
+                     ("Recordable", 1, "end"),
+                     ("Observations", 1, "end")],
+         "rows": [["Apr", "306,000", "1", "1,240"],
+                  ["May", "358,000", "1", "1,410"],
+                  ["Jun", "396,000", "0", "1,630"],
+                  ["Jul", "412,000", "1", "1,720"],
+                  ["Aug", "408,000", "0", "1,690"],
+                  ["Sep", "412,000", "1", "1,810"]]},
+        {"heading": "Golden rules", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Never walk under a suspended load.",
+             "Work at height only with a permit and a harness.",
+             "Transfer to a turbine only within the sea limits of the "
+             "vessel.",
+             "Stop the job if anything is unsafe; nobody will be "
+             "blamed.",
+         ]},
+        {"heading": "How we report", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "Every incident and near miss is reported within the shift "
+             "and classified by its potential, not only by what "
+             "happened. High-potential events are investigated within "
+             "seven days, and the lessons are shared with every "
+             "contractor at the weekly safety call.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("HSE manager", "Olu Adeyemi"),
+             ("Emergency", "the marine coordination centre, 24 hours"),
+             ("Speak up", "the confidential safety line"),
+         ]},
+        {"heading": "Next month", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "Dropped objects campaign on every vessel.",
+             "Fatigue audit of the rotation records.",
+             "Emergency drill with the coastguard.",
+         ]},
+        {"heading": "Environment notes", "kind": "text", "weight": 4.5,
+         "paragraphs": [
+             "Piling noise stayed within the licence limit on every "
+             "monitored pile, with the bubble curtain in use. Marine "
+             "mammal observers logged two porpoise sightings in the "
+             "exclusion zone; piling waited until they had left both "
+             "times.",
+         ]},
     ],
 }

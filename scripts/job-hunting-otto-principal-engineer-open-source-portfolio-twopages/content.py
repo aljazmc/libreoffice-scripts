@@ -175,5 +175,34 @@ DOCUMENT = {
              "**kz-dev**, who reported 4.0.0 within twenty minutes and "
              "stayed up with me to fix it.",
          ]},
+        {"heading": "Small contributions", "kind": "bullets",
+         "weight": 5.5, "step": 0.1, "items": [
+             "Documentation fixes to the Go standard library, 2020 and "
+             "2022.",
+             "A lock-timeout option for a popular PostgreSQL driver, "
+             "2021.",
+             "Finnish translation of a sailing navigation app, 2019.",
+             "Bug reports with reproductions to about thirty projects; "
+             "I count those as contributions too.",
+         ]},
+        {"heading": "How I choose what to work on", "kind": "text",
+         "weight": 5.7, "step": 0.3, "paragraphs": [
+             "I work on open source that I use at work and that other "
+             "people depend on. A project earns my time if it prevents "
+             "outages, if its maintainers are overloaded, or if I can "
+             "make it easier for someone else to maintain after me.",
+             "I say no to projects that would need me for ever. "
+             "Everything I start has, from the first release, a "
+             "CONTRIBUTING file, a release checklist and a plan for who "
+             "takes over if I stop.",
+         ]},
+        {"heading": "Governance", "kind": "tags", "weight": 5.9,
+         "step": 0.1, "items": [
+             ("pgshift", "four co-maintainers, lazy consensus, a written "
+                         "security policy"),
+             ("Releases", "on Tuesdays, never before a holiday"),
+             ("Code of conduct", "enforced by two maintainers who are "
+                                 "not me"),
+         ]},
     ],
 }

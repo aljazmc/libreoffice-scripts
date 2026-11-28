@@ -208,5 +208,34 @@ DOCUMENT = {
              ["Manganese nodules", "VI", "What deep-sea miners want, "
               "and what it took millions of years to grow"],
          ]},
+        {"heading": "Voice and words", "kind": "bullets", "weight": 2.0,
+         "step": 0.1, "items": [
+             "Labels of 50 words or fewer, written for a curious "
+             "twelve-year-old.",
+             "Scientific names in italics after the common name, never "
+             "alone.",
+             "Numbers made human: the pressure of an elephant standing "
+             "on a thumb.",
+             "Every gallery in Dutch and English; key labels also in "
+             "German and French.",
+         ]},
+        {"heading": "What visitors should take home", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Most of the living space on Earth is in the deep sea, and "
+             "we have seen less of it than of the surface of the Moon.",
+             "Life there has found ways to live without light: making "
+             "its own, feeding on what falls from above, or on the "
+             "chemistry of the vents.",
+             "It is already touched by us, through plastic, fishing and "
+             "mining, and what happens to it matters to the whole "
+             "planet.",
+         ]},
+        {"heading": "Deliverables for the designers", "kind": "table",
+         "weight": 2.6, "step": 0.05,
+         "columns": [("Deliverable", 2.8), ("Due", 1.4)],
+         "rows": [["Concept design and model", "Mar 2026"],
+                  ["Developed design", "Sep 2026"],
+                  ["Technical design and tender drawings", "Dec 2026"],
+                  ["Graphics and label artwork", "Feb 2027"]]},
     ],
 }

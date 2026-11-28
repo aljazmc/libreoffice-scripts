@@ -174,5 +174,47 @@ DOCUMENT = {
                    "status": "good"},
               ]},
          ]},
+        {"heading": "Results in numbers", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Indicator", 2.8), ("Year 2 target", 1, "end"),
+                     ("Achieved", 1, "end")],
+         "rows": [["Solar fridges installed", "212", "212"],
+                  ["Health workers trained", "600", "640"],
+                  ["Outreach sessions held", "2,400", "2,520"],
+                  ["Facilities with temperature monitors", "212",
+                   "205"]]},
+        {"heading": "How the money was used", "kind": "text",
+         "weight": 3.3, "step": 0.1, "paragraphs": [
+             "Most of the year's spending went on the solar fridges, "
+             "their installation and the training of the health workers "
+             "who look after them. Outreach was the second largest line: "
+             "fuel, allowances and motorbike maintenance for the "
+             "vaccination teams that travel to the remote villages.",
+             "The underspend on monitoring is timing: the coverage "
+             "survey moved from November to February, after the rains.",
+         ]},
+        {"heading": "Partners", "kind": "bullets", "weight": 3.6,
+         "step": 0.1, "items": [
+             "The four county health departments, which lead the work.",
+             "The national immunisation programme, which supplies the "
+             "vaccines.",
+             "The UN agency's supply division, for the fridges.",
+             "Two local radio stations, for the caregiver messages.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 4.0,
+         "step": 0.1, "items": [
+             ("Programme manager", "Amani Mwangi"),
+             ("Finance", "the programme finance officer"),
+             ("Next report", "year 3 half-year update, July 2027"),
+         ]},
+        {"heading": "Lessons from year 2", "kind": "bullets",
+         "weight": 4.3, "step": 0.1, "items": [
+             "Train two people per facility on the fridge, not one: "
+             "staff move.",
+             "Book outreach fuel a quarter ahead; prices jump in the "
+             "rains.",
+             "Mothers trust messages from health workers more than from "
+             "the radio.",
+         ]},
     ],
 }

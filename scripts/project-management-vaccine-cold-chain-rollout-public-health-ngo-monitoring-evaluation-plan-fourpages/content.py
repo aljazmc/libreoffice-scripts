@@ -194,5 +194,36 @@ DOCUMENT = {
                          "values": [58, 66, 71]},
                         {"name": "Comparison districts", "color": 4,
                          "dash": True, "values": [60, 62, 63]}]}]},
+        {"heading": "Data quality checks", "kind": "bullets",
+         "weight": 3.0, "step": 0.1, "items": [
+             "Quarterly audits in a sample of facilities: tally sheets "
+             "against the district system.",
+             "Temperature logs downloaded monthly from every fridge.",
+             "Outliers flagged on the dashboard and checked with the "
+             "facility within a week.",
+             "The coverage survey uses a different method from routine "
+             "data, as a check on both.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Fully immunised", "a child with every vaccine due by "
+                                 "their first birthday"),
+             ("Comparison district", "a similar district without the "
+                                     "programme"),
+             ("Baseline", "the value before the programme began"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("M&E lead", "Joseph Otieno"),
+             ("District data officers", "one in each county"),
+             ("Survey partner", "the university's public health "
+                                "school"),
+         ]},
+        {"heading": "Reporting rules", "kind": "bullets", "weight": 3.9,
+         "step": 0.1, "items": [
+             "Report numbers with their source and their date.",
+             "Show results by district and by sex where the data allow.",
+             "Say when a number is provisional.",
+         ]},
     ],
 }

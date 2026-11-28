@@ -192,5 +192,35 @@ DOCUMENT = {
          "min_pages": 4, "text": "A brand new home: see your balance, "
          "what you've spent this month and what's coming up, the moment "
          "you open the app. And log in with a glance."},
+        {"heading": "Stage by stage", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Stage", 1.2), ("Who", 2.4), ("Customers", 1, "end"),
+                     ("Starts", 1.2)],
+         "rows": [["1", "staff", "about 18,000", "6 Oct"],
+                  ["2", "beta group", "about 90,000", "9 Oct"],
+                  ["3", "a quarter of customers", "450,000", "14 Oct"],
+                  ["4", "half of customers", "900,000", "20 Oct"],
+                  ["5", "everyone", "1.8 million", "27 Oct"]]},
+        {"heading": "Monitoring", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Crash-free sessions, login success and home screen load "
+             "time on a live dashboard.",
+             "Support contacts tagged by feature, reviewed twice a day.",
+             "App Store reviews read every morning by the release team.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Feature flag", "a switch to turn a feature on or off "
+                              "without a new release"),
+             ("Code freeze", "no new features after this date, fixes "
+                             "only"),
+             ("Staged rollout", "releasing to more customers step by "
+                                "step"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Release manager", "Daniel Osei"),
+             ("On call", "the mobile platform squad"),
+         ]},
     ],
 }

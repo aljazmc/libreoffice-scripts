@@ -185,5 +185,35 @@ DOCUMENT = {
              "Most sounds fail the second question. That is where the "
              "piano tuner in me helps the most.",
          ]},
+        {"heading": "Rain on four roofs", "kind": "entries",
+         "weight": 5.0, "entries": [
+             {"title": "field recording, 2023", "org": "4:00",
+              "fields": [
+                 ("Context", "the same shower recorded on tin, tile, "
+                             "glass and a car roof in one evening"),
+                 ("Recording", "four contact microphones and a stereo "
+                               "pair, all running together"),
+                 ("Why it is here", "it shows how much the surface "
+                                    "decides the sound, which is the "
+                                    "whole problem of tyres on a wet "
+                                    "road")]},
+         ]},
+        {"heading": "UI sounds for a menu", "kind": "entries",
+         "weight": 5.3, "entries": [
+             {"title": "Autobahn Nights, 2024", "org": "0:30",
+              "fields": [
+                 ("Problem", "menu sounds that tired players in long "
+                             "sessions"),
+                 ("Design", "short wooden clicks pitched to the key of "
+                            "the menu music, quieter on repeat"),
+                 ("Result", "nobody noticed them, which was the "
+                            "point")]},
+         ]},
+        {"heading": "Mixing notes", "kind": "bullets", "weight": 5.6,
+         "step": 0.1, "items": [
+             "Mix on a phone speaker first, then on studio monitors.",
+             "Leave three decibels for the sound you have not made yet.",
+             "Every sound has a job; if it has none, it goes.",
+         ]},
     ],
 }

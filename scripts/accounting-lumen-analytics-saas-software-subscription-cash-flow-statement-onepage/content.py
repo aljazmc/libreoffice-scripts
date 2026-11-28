@@ -200,5 +200,45 @@ DOCUMENT = {
                   ["Money market funds", "14,850", "3,900"],
                   {"cells": ["Cash and cash equivalents", "18,970",
                              "7,310"], "style": "total"}]},
+        {"heading": "Reading the statement", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "The statement starts from the net loss and adds back the "
+             "costs that used no cash, such as share-based pay and "
+             "depreciation. It then shows how working capital moved: "
+             "customers paying a year in advance bring cash in before the "
+             "revenue is earned, which is why operating cash flow is much "
+             "better than the loss.",
+             "Investing cash flow is mostly capitalised software and "
+             "laptops. Financing is the Series A, less the costs of the "
+             "round.",
+         ]},
+        {"heading": "Key figures", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("Measure", 2.6), ("2026", 1, "end"),
+                     ("2025", 1, "end")],
+         "rows": [["Free cash flow as a share of revenue", "−42 %",
+                   "−71 %"],
+                  ["Months of cash at the year-end burn", "31", "14"],
+                  ["Deferred revenue, months of revenue", "4.6", "3.9"],
+                  ["Days to collect", "44", "51"]]},
+        {"heading": "Outlook", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "The 2027 plan has net burn falling to about $620k a month "
+             "by December.",
+             "Annual billing for new deals should bring more cash in "
+             "early.",
+             "No borrowing is planned in 2027.",
+         ]},
+        {"heading": "Approval", "kind": "text", "weight": 3.5,
+         "paragraphs": [
+             "The statement is unaudited and was reviewed by the audit "
+             "committee on 9 February 2027. The audited accounts follow "
+             "in April.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Questions", "the CFO office, finance@lumen.example"),
+             ("Auditor", "Brightwater & Co. LLP"),
+         ]},
     ],
 }

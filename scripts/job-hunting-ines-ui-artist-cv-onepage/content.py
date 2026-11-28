@@ -180,6 +180,29 @@ DOCUMENT = {
              "Night trains, sourdough, old Game Boy games, azulejo tiles "
              "(the original pixel art) and drawing strangers' dogs.",
          ]},
+        {"heading": "More Work", "kind": "entries", "weight": 6.6,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Game jam games", "org": "itch.io, 2020 – 2024",
+              "text": ["Eleven jam games, three of them in the top ten "
+                       "of their jam for art. Each one taught me "
+                       "something I used in Saudade Station, from "
+                       "dialogue boxes to a four-colour palette."]},
+             {"title": "Bitmap fonts", "org": "free on itch.io",
+              "text": ["Four pixel fonts with Portuguese, Spanish and "
+                       "German accents, downloaded 9,000 times and used "
+                       "in about forty games."]},
+             {"title": "Tileset commissions", "org": "2021 – 2023",
+              "text": ["Tilesets and icons for six small studios, "
+                       "delivered with naming rules and Godot import "
+                       "settings."]},
+         ]},
+        {"heading": "Before Games", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Night baker, Padaria Ribeira, Porto, 2020 – 2024: "
+             "discipline, early mornings and patience with dough.",
+             "One year of communication design, ESAD Matosinhos, "
+             "2018 – 2019.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Rui Matos", "org": "Publisher, Lumo Games",

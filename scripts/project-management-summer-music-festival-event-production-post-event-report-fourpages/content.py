@@ -191,5 +191,37 @@ DOCUMENT = {
              {"label": "Mentions", "value": "12,400", "status": 3,
               "note": "84 % positive"},
          ]}]},
+        {"heading": "Facts and figures", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("", 3), ("2027", 1, "end")],
+         "rows": [["Attendance over three days", "58,900"],
+                  ["Artists", "124"],
+                  ["Crew and volunteers", "1,140"],
+                  ["Noise complaints", "38, down from 61"],
+                  ["Seen by welfare or medics", "742"],
+                  ["Taken to hospital", "11"]]},
+        {"heading": "Partners", "kind": "bullets", "weight": 3.3,
+         "step": 0.1, "items": [
+             "The town council, for the licence, the park and ride and "
+             "the road closures.",
+             "The marsh nature reserve, for the bird survey and the "
+             "quiet zone along its edge.",
+             "Local food traders, who were half of all food stalls.",
+             "The regional rail operator, for the late trains on "
+             "Saturday.",
+         ]},
+        {"heading": "Method", "kind": "text", "weight": 3.6,
+         "paragraphs": [
+             "Attendance is from the gate scanners; satisfaction from "
+             "4,600 replies to the survey sent after the festival; "
+             "money from the management accounts closed on 31 August.",
+         ]},
+        {"heading": "What we will measure next year", "kind": "bullets",
+         "weight": 4.5, "step": 0.1, "items": [
+             "Queue times at every gate, from the scanners.",
+             "Waste per person, by type.",
+             "How people travelled, from the ticket survey.",
+             "Spend per person at the bars and traders.",
+         ]},
     ],
 }

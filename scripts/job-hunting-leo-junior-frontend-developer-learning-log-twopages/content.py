@@ -150,5 +150,28 @@ DOCUMENT = {
              "Better CSS architecture.",
              "Working in a real team.",
          ]},
+        {"heading": "Code review", "kind": "entries", "weight": 5.0,
+         "entries": [
+             {"title": "2025", "org": "40 h", "items": [
+                 "Reviewed pull requests for two open source projects "
+                 "and the meetup website.",
+                 "Learned: ask a question instead of making a demand.",
+                 "Mistake: approved a change I had not run; it broke the "
+                 "build."]},
+         ]},
+        {"heading": "Teaching", "kind": "entries", "weight": 5.2,
+         "entries": [
+             {"title": "2025", "org": "20 h", "items": [
+                 "Talk at the Leipzig Frontend Meetup: “A test is a "
+                 "jig”.",
+                 "Learned: explaining is the fastest way to find what I "
+                 "do not understand."]},
+         ]},
+        {"heading": "How I keep the log", "kind": "text", "weight": 5.4,
+         "paragraphs": [
+             "One line a day in a text file: date, hours, what, and one "
+             "thing that went wrong. Once a month I add up the hours and "
+             "move the lessons into this document.",
+         ]},
     ],
 }

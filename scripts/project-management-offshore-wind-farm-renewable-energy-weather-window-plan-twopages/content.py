@@ -192,5 +192,42 @@ DOCUMENT = {
              "sets; the plan keeps two vessel loads ready at all times "
              "so that no window is lost waiting for components.",
          ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Hs", "significant wave height, the average of the highest "
+                    "third of the waves"),
+             ("Hindcast", "past weather rebuilt by models, here 22 "
+                          "years of it"),
+             ("Workability", "the share of time an operation can go "
+                             "ahead"),
+             ("Waiting on weather", "time a vessel is on hire but cannot "
+                                    "work"),
+         ]},
+        {"heading": "Decisions on site", "kind": "text", "weight": 2.3,
+         "paragraphs": [
+             "The vessel master has the last word on any operation. The "
+             "offshore installation manager decides the next day's plan "
+             "at 16:00 from the two forecasts, and no operation starts "
+             "unless the whole of it fits inside the forecast window "
+             "with a margin of six hours.",
+         ]},
+        {"heading": "Assumptions", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "Each operation's limits are the vessel's own, with the "
+             "contractor's margin.",
+             "Weather in 2028 and 2029 is like the 22-year hindcast.",
+             "Port calls fit inside weather downtime where possible.",
+         ]},
+        {"heading": "Owner", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Lars Henriksen updates the plan each month of the campaign "
+             "with the weather actually met.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 4.5,
+         "step": 0.1, "items": [
+             ("Installation manager", "Lars Henriksen"),
+             ("Marine coordination", "the centre in Eastport"),
+             ("Forecasts", "two met providers and the site buoy"),
+         ]},
     ],
 }

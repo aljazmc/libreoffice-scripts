@@ -167,5 +167,49 @@ DOCUMENT = {
          "text": "A library is the one place in town where you are "
                  "welcome without spending money. Thank you for keeping "
                  "it that way."},
+        {"heading": "What happens next with the van", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "The new electric van is ordered for delivery in June.",
+             "Two more villages join the route in the autumn.",
+             "A step-free lift means wheelchair users can come aboard.",
+             "A volunteer driver training day is planned for July.",
+         ]},
+        {"heading": "Your gift and Gift Aid", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Because you are a UK taxpayer and have made a Gift Aid "
+             "declaration, the trust can claim 25p from HMRC for every "
+             "£1 you gave, at no extra cost to you. Your gifts of £700 "
+             "became £875.",
+             "Please tell us if you stop paying enough income tax or "
+             "capital gains tax to cover the Gift Aid on your gifts, or "
+             "if you change your name or address.",
+         ]},
+        {"heading": "Our year in numbers", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Books lent", "182,000, a fifth of them to children"),
+             ("Volunteers", "96, giving 11,400 hours"),
+             ("Reading challenge", "1,240 children finished it"),
+             ("Computer sessions", "9,800 free sessions"),
+         ]},
+        {"heading": "Keeping in touch", "kind": "text", "weight": 2.9,
+         "paragraphs": [
+             "We send a short newsletter twice a year. If you would "
+             "rather hear from us by email, or not at all, call or "
+             "write to supporter care and we will change it the same "
+             "week.",
+         ]},
+        {"heading": "Leave a gift in your will", "kind": "text",
+         "weight": 3.5, "paragraphs": [
+             "Gifts in wills built the children's library at Northgate. "
+             "If you would like to know more, ask supporter care for our "
+             "short guide; there is no obligation, and we never ask "
+             "what you decide.",
+         ]},
+        {"heading": "Volunteering", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "Shelving and book mending, two hours a week.",
+             "Reading with children after school.",
+             "Driving the mobile library van, with training.",
+         ]},
     ],
 }

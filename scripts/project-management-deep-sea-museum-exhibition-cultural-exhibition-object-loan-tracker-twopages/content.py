@@ -213,5 +213,49 @@ DOCUMENT = {
              "with the Royal Collection's conservator.",
              "Book the fine art shipper for the April window.",
          ]},
+        {"heading": "Loan process", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Step", 0.6), ("What", 3.2), ("Lead time", 1.2)],
+         "rows": [["1", "Loan request letter from the director",
+                   "18 months"],
+                  ["2", "Facility report and security details sent",
+                   "15 months"],
+                  ["3", "Lender's committee approves", "12 months"],
+                  ["4", "Loan agreement signed, insurance arranged",
+                   "6 months"],
+                  ["5", "Couriers, crates and transport booked",
+                   "3 months"],
+                  ["6", "Condition check on arrival and installation",
+                   "on the day"]]},
+        {"heading": "Costs", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Loan fees from three lenders, the rest lend free.",
+             "Crating and climate-controlled transport, the largest "
+             "cost.",
+             "Couriers' travel and hotels for installation and "
+             "de-installation.",
+             "Government indemnity covers most objects; commercial "
+             "insurance the rest.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Facility report", "the standard description of the "
+                                 "building, climate and security"),
+             ("Indemnity", "the government's guarantee to lenders"),
+             ("Condition report", "the record of an object's state on "
+                                  "arrival and departure"),
+         ]},
+        {"heading": "Returns", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "The exhibition closes on 9 January 2028. Loans go back in "
+             "the order they arrived, with the same couriers, over two "
+             "weeks.",
+         ]},
+        {"heading": "Registrar's contacts", "kind": "tags", "weight": 4.0,
+         "step": 0.1, "items": [
+             ("Registrar", "Anouk de Wit"),
+             ("Conservation", "Ilse Brouwer"),
+             ("Transport agent", "a fine art shipper, by tender"),
+         ]},
     ],
 }

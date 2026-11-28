@@ -171,5 +171,31 @@ DOCUMENT = {
              "nights in week 39 are lost to rain, the crew moves to the "
              "joint preparation at the south abutment instead.",
          ]},
+        {"heading": "Lookahead rules", "kind": "bullets", "weight": 3.0,
+         "step": 0.1, "items": [
+             "An activity enters week 1 only when all its constraints "
+             "are cleared.",
+             "Every possession is booked with the city's traffic team "
+             "two weeks ahead.",
+             "Night work stops at 05:00 to clear the lanes by 05:30.",
+         ]},
+        {"heading": "Look further ahead", "kind": "table", "weight": 3.3,
+         "step": 0.05,
+         "columns": [("Week", 0.8), ("Main work", 3), ("Needs", 2.2)],
+         "rows": [["41", "Pier 3 bearings bedded and grouted",
+                   "grout cubes passed"],
+                  ["42", "South span bays 7 – 10 blast and prime",
+                   "dry weather, scaffold extended"],
+                  ["43", "Deck joint at the north abutment",
+                   "two night possessions"],
+                  ["44", "Pier 4 jacking frame set up",
+                   "frame design accepted"]]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Site manager", "Tomas Brandt, Ferrand Civils"),
+             ("Client", "Ana Novak, project manager"),
+             ("Traffic", "the city's traffic management team"),
+             ("Out of hours", "the site security office"),
+         ]},
     ],
 }

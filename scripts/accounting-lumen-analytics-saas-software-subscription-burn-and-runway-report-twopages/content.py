@@ -182,5 +182,49 @@ DOCUMENT = {
                      {"name": "Cloud and G&A", "color": 4,
                       "values": [168, 170, 175, 182, 189, 198, 205, 214,
                                  221, 230, 237, 246]}]}]},
+        {"heading": "Plan assumptions", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Assumption", 2.4), ("2027 plan", 1.6),
+                     ("2026 actual", 1.6)],
+         "rows": [["New ARR a month", "$190k", "$150k"],
+                  ["Gross revenue churn", "1.1 % a month", "1.3 %"],
+                  ["Annual billing take-up", "60 % of new deals", "48 %"],
+                  ["Average salary rise", "4 %", "5 %"],
+                  ["Cloud cost per $ of revenue", "14 cents", "17 cents"],
+                  ["Days to collect", "38", "44"]]},
+        {"heading": "What would shorten the runway", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "New ARR 25 % below plan for the year shortens the runway "
+             "by about three months.",
+             "Losing the two largest customers costs $1.1m of ARR and "
+             "two months.",
+             "Hiring all 17 roles in the first quarter brings $1.4m of "
+             "cost forward.",
+             "A weaker dollar raises the UK team's cost by about $40k a "
+             "month for each 10 %.",
+         ]},
+        {"heading": "When to raise", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "We plan to start the Series B process with twelve months "
+             "of cash left, which on this plan is mid-2028, once ARR "
+             "passes $14m and net revenue retention holds above 115 %.",
+             "If new ARR falls behind plan for two quarters in a row, the "
+             "hiring plan pauses and the levers above are pulled, in "
+             "order, before any cut to the product team.",
+         ]},
+        {"heading": "Reporting to the board", "kind": "bullets",
+         "weight": 3.5, "step": 0.1, "items": [
+             "Monthly: cash, net burn and runway against this plan.",
+             "Quarterly: new ARR, churn and the hiring plan.",
+             "Any month with burn 10 % over plan is explained in the "
+             "board pack.",
+         ]},
+        {"heading": "Sources", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Revenue comes from the billing system and the sales "
+             "pipeline of 15 January; costs from the 2027 budgets agreed "
+             "with each team lead; cash from the bank balances of 31 "
+             "December 2026.",
+         ]},
     ],
 }

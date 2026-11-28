@@ -196,5 +196,18 @@ DOCUMENT = {
                         {"label": "Late wholesale", "value": 12600,
                          "status": "warn"}]},
          ]},
+        {"heading": "How to read the forecast", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Receipts are the cash expected into the bank each week; "
+             "payments are what leaves it. The forecast is updated every "
+             "Monday with the actual week, so the lowest point moves as "
+             "the weeks pass.",
+         ]},
+        {"heading": "Who does what", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Forecast", "Marta Ilić, every Monday"),
+             ("Refit payments", "Ana Rye, with the shopfitter"),
+             ("Bank", "overdraft review in January"),
+         ]},
     ],
 }

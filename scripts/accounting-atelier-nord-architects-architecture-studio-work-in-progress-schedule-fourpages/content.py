@@ -135,5 +135,53 @@ DOCUMENT = {
              "earned less the fee billed; costs are timesheet hours at "
              "cost rates (salary and overhead) plus direct expenses.",
          ]},
+        {"heading": "Project notes", "kind": "entries", "weight": 2.0,
+         "step": 0.2, "inner": 0.05, "entries": [
+             {"title": "Mill Yard", "items": [
+                 "Brief changed twice in stage 3; cost runs ahead of the "
+                 "fee earned.",
+                 "Fee claim for the additional work sent on 15 September; "
+                 "a decision is due in October."]},
+             {"title": "Ashby Library extension", "items": [
+                 "Stage 4 is 60 % complete and billed monthly; WIP is "
+                 "one month of work.",
+                 "Margin is on plan."]},
+             {"title": "Sandhill School", "items": [
+                 "Construction drawings fall on one technologist; time "
+                 "is billed, but late.",
+                 "Invoice for September raised on 3 October."]},
+             {"title": "Kestrel Housing", "items": [
+                 "Feasibility under a framework call-off; billed on "
+                 "completion of each study."]},
+         ]},
+        {"heading": "Billing rules", "kind": "bullets", "weight": 2.4,
+         "step": 0.1, "items": [
+             "Fixed fees are billed monthly by stage completion, as the "
+             "appointment allows.",
+             "Time-based fees are billed monthly from the timesheets.",
+             "Unbilled work older than 60 days is reviewed by the partner "
+             "in charge each month.",
+             "Expenses are recharged at cost with the next invoice.",
+         ]},
+        {"heading": "Checks made", "kind": "table", "weight": 2.7,
+         "step": 0.05,
+         "columns": [("Check", 3.4), ("Result", 1.6)],
+         "rows": [["Earned fees agree to the fee accounts",
+                   "agreed"],
+                  ["Billed agrees to the sales ledger", "agreed"],
+                  ["Costs agree to the timesheets at cost rates",
+                   "agreed, £0.4k timing"],
+                  ["Completion estimates signed by project architects",
+                   "6 of 7, Kestrel due"],
+                  ["Provisions reviewed by the partners",
+                   "agreed 29 Sep"]]},
+        {"heading": "Definitions", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("Earned", "fee times the share of the work complete"),
+             ("WIP", "earned but not yet billed"),
+             ("Cost", "hours at each person's cost rate, with "
+                      "overheads"),
+             ("Margin", "earned less cost, as a share of earned"),
+         ]},
     ],
 }

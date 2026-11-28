@@ -131,6 +131,47 @@ DOCUMENT = {
              "I live in Plagwitz, ten minutes by bike from your office, "
              "and can start in December.",
          ]},
+        {"heading": "A mistake I learned from", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "In my first month on Termin I forgot to turn on row level "
+             "security for one table. A workshop owner noticed she "
+             "could see another workshop's bookings, and called me on a "
+             "Saturday. I fixed it within the hour, told every customer "
+             "what had happened, and wrote a test that fails if any "
+             "table is ever created without a policy.",
+             "In the workshop we said a mistake you notice is cheaper "
+             "than one you hide. I still believe it, and I would rather "
+             "work in a team where people say so out loud.",
+         ]},
+        {"heading": "Why small businesses", "kind": "text", "weight": 5.4,
+         "step": 0.3, "paragraphs": [
+             "Most software is made for offices. Tradespeople use it "
+             "standing up, in a van or on a ladder, with dirty hands "
+             "and one eye on the customer. I know what it is like to "
+             "do a quote at 7 pm after ten hours on site, and how one "
+             "extra tap can make you give up and do it on paper.",
+             "Werkbank is the only tool my old colleagues ever "
+             "recommended to each other. I would like to help keep it "
+             "that way as it grows.",
+         ]},
+        {"heading": "How I learn", "kind": "text", "weight": 5.8,
+         "step": 0.3, "paragraphs": [
+             "I keep a learning log with hours and mistakes, like a "
+             "carpenter keeps receipts. It shows about 2,100 hours since "
+             "2022. I learn best by building something real for someone "
+             "real, then reading the book that explains what I just "
+             "did. I ask a lot of questions, but I try to bring a guess "
+             "with each one.",
+         ]},
+        {"heading": "What my old Meister would say", "kind": "text",
+         "weight": 6.2, "step": 0.3, "paragraphs": [
+             "Klaus Weber taught me to sweep the bench before I go "
+             "home, so that tomorrow starts clean. I end each day of "
+             "coding the same way: commits pushed, notes written for "
+             "tomorrow, nothing half-done left without a comment. He "
+             "is happy to be a reference, and he will tell you I was "
+             "slow at first and then very reliable.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thanks for reading. I would be happy to show you Termin "
             "and the prototype, or to build something small for you "

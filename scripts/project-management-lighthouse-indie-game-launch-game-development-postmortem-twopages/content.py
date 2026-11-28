@@ -167,5 +167,50 @@ DOCUMENT = {
              ["1.1.1", "14 May", "Steam Deck tweaks, Japanese text "
               "fixes"],
          ]},
+        {"heading": "Numbers at three months", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Measure", 2.6), ("Result", 1.4, "end")],
+         "rows": [["Copies sold", "86,400"],
+                  ["Share on Switch", "39 %"],
+                  ["Median play time", "9.5 hours"],
+                  ["Players who finished the story", "61 %"],
+                  ["Refund rate", "3.1 %"],
+                  ["Discord members", "4,200"]]},
+        {"heading": "What we would tell another small studio",
+         "kind": "bullets", "weight": 2.3, "step": 0.1, "items": [
+             "Put a demo out early and keep it updated: it brought a "
+             "third of our wishlists.",
+             "Budget for localisation from the start, and test it on "
+             "the smallest screen.",
+             "Write down what is cut, and why: the list became our "
+             "update plan.",
+             "Plan the week after launch as carefully as launch day.",
+         ]},
+        {"heading": "Method", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "Each of the seven team members wrote down three things "
+             "that went right and three that went wrong before a "
+             "half-day workshop. Sales and play data come from Steam, "
+             "Nintendo and the game's own anonymous telemetry.",
+         ]},
+        {"heading": "Money", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("€ thousands", 2.6), ("Plan", 1, "end"),
+                     ("Actual", 1, "end")],
+         "rows": [["Development budget", "640", "668"],
+                  ["Publisher advance", "380", "380"],
+                  ["Marketing", "45", "52"]]},
+        {"heading": "Thanks to", "kind": "bullets", "weight": 3.3,
+         "step": 0.1, "items": [
+             "Our publisher's QA team in Lisbon.",
+             "Our translators, who played every build in their own language.",
+             "The families of the team, for seventeen months of "
+             "lighthouse talk at dinner.",
+         ]},
+        {"heading": "Distribution", "kind": "text", "weight": 3.6,
+         "paragraphs": [
+             "Shared with the team, the publisher and, in a shorter "
+             "form, on the studio blog.",
+         ]},
     ],
 }

@@ -191,5 +191,30 @@ DOCUMENT = {
              "pace, can change how they arrive on the day.",
              "And for me, it is the film I could not show my father.",
          ]},
+        {"heading": "Sound", "kind": "bullets", "weight": 5.0,
+         "step": 0.1, "items": [
+             "A quiet narrator, Joseph's daughter, not a doctor.",
+             "Inside the body: a soft heartbeat that steadies when the "
+             "new valve opens.",
+             "No music under the questions at the end, so they can be "
+             "read slowly.",
+         ]},
+        {"heading": "Accessibility", "kind": "bullets", "weight": 5.2,
+         "step": 0.1, "items": [
+             "Subtitles in English, Polish, Urdu and Punjabi, the "
+             "languages most spoken by the hospital's patients.",
+             "A version with audio description for patients with low "
+             "vision.",
+             "A printed sheet with the three questions and the key "
+             "frames.",
+         ]},
+        {"heading": "How we will know it works", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Patients will be asked three questions before and after "
+             "watching: what happens during the procedure, how long it "
+             "takes to walk again, and what they want to ask their "
+             "doctor. The film succeeds if more of them can answer the "
+             "first two and have something to ask for the third.",
+         ]},
     ],
 }

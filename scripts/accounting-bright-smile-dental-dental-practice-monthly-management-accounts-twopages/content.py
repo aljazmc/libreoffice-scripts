@@ -187,5 +187,46 @@ DOCUMENT = {
                          "values": [v[4] for v in PL] + [PROFIT[3]]},
                         {"name": "Actual", "values": [v[3] for v in PL]
                          + [PROFIT[2]]}]}]},
+        {"heading": "Budget for the rest of the year", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("£ thousands", 2), ("Q3 budget", 1, "end"),
+                     ("Q4 budget", 1, "end"), ("Year", 1, "end")],
+         "rows": [["Private treatment", "238.5", "246.0", "960.0"],
+                  ["NHS contract", "96.0", "96.0", "384.0"],
+                  ["Dental plans", "51.0", "52.5", "204.0"],
+                  ["Associate fees and wages", "-178.0", "-182.5",
+                   "-718.0"],
+                  ["Lab and materials", "-46.5", "-48.0", "-189.0"],
+                  ["Premises and overheads", "-58.0", "-58.0", "-232.0"],
+                  {"cells": ["Profit", "103.0", "106.0", "409.0"],
+                   "style": "total"}]},
+        {"heading": "Notes to the accounts", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "NHS income is booked monthly at one twelfth of the "
+             "contract; any under-delivery is provided for at the "
+             "half-year.",
+             "Associate fees are accrued on gross fees for the month, "
+             "less lab bills.",
+             "Equipment is depreciated over five years, the building "
+             "fit-out over ten.",
+             "Plan income is the monthly fees of 1,140 plan patients "
+             "after the plan provider's charge.",
+         ]},
+        {"heading": "Risks and watch points", "kind": "table",
+         "weight": 2.6, "step": 0.05,
+         "columns": [("Watch point", 2.4), ("Why", 2.6), ("Owner", 1)],
+         "rows": [["NHS units", "at 47 % of the year's target after six "
+                   "months", "Dr Yusuf"],
+                  ["Lab costs", "implant and aligner volumes rising",
+                   "H. Price"],
+                  ["Hygienist waiting list", "eight weeks; patients "
+                   "going elsewhere", "H. Price"],
+                  ["Energy contract", "renews in January", "H. Price"]]},
+        {"heading": "Next month", "kind": "text", "weight": 2.9,
+         "paragraphs": [
+             "October's accounts close on 4 November and go to the "
+             "directors with the half-year NHS reconciliation and a "
+             "first view of the 2028 budget.",
+         ]},
     ],
 }

@@ -213,5 +213,53 @@ DOCUMENT = {
          "text": "the nature agency is short of staff until July; our "
                  "offer of a seconded ecologist to support its review "
                  "was accepted on 20 March."},
+        {"heading": "Consents by stage", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Stage", 1.6), ("Consents", 1, "end"),
+                     ("Granted", 1, "end"), ("Examples", 2.6)],
+         "rows": [["Seabed", "9", "8", "seabed lease, marine licence"],
+                  ["Offshore construction", "8", "5", "piling licence, "
+                   "safety zones"],
+                  ["Cable landfall", "5", "4", "planning consent, "
+                   "crossing agreements"],
+                  ["Onshore substation", "5", "4", "planning, grid "
+                   "connection"]]},
+        {"heading": "How conditions are tracked", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Every condition has an owner, the evidence that discharges "
+             "it and the date the authority needs it. Conditions that "
+             "affect the design are passed to the engineering team as "
+             "requirements; those that affect construction go into the "
+             "contractors' scopes.",
+             "The register is reviewed with each authority every "
+             "quarter, and monthly with the nature agency until the "
+             "porpoise licence is granted.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Consent", "a permission from an authority"),
+             ("Condition", "a requirement attached to a consent"),
+             ("Discharge", "evidence accepted that a condition is met"),
+             ("Bubble curtain", "air bubbles around a pile that cut the "
+                                "noise of piling"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Consents manager", "Clara Mendes"),
+             ("Ecology", "the project's lead ecologist"),
+             ("Legal", "the consents counsel"),
+         ]},
+        {"heading": "Lessons from earlier projects", "kind": "bullets",
+         "weight": 4.5, "step": 0.1, "items": [
+             "Agree survey methods with the nature agency before the "
+             "surveys, not after.",
+             "Write conditions into contractors' scopes on day one.",
+             "Keep one register, shared with every authority.",
+         ]},
+        {"heading": "Reporting", "kind": "tags", "weight": 4.8,
+         "step": 0.1, "items": [
+             ("Monthly", "this tracker, to the project board"),
+             ("Quarterly", "a joint review with each authority"),
+         ]},
     ],
 }

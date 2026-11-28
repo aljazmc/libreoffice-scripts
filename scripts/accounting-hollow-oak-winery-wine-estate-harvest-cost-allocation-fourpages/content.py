@@ -170,5 +170,37 @@ DOCUMENT = {
                      "display": f"{(p - c) / p:.0%}"}
                     for i, (w, c, p) in enumerate(zip(WINES, PER_BOTTLE,
                                                       PRICES))]}]},
+        {"heading": "The 2026 harvest", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Variety", 1.6), ("Hectares", 1, "end"),
+                     ("Tonnes", 1, "end"), ("Tonnes a hectare", 1, "end"),
+                     ("Picked", 1.4)],
+         "rows": [["Chardonnay", "6.2", "48.4", "7.8", "28 Sep – 4 Oct"],
+                  ["Pinot Noir", "5.8", "41.2", "7.1", "1 – 9 Oct"],
+                  ["Pinot Meunier", "2.4", "18.7", "7.8", "5 – 8 Oct"],
+                  ["Bacchus", "1.6", "13.9", "8.7", "24 – 26 Sep"]]},
+        {"heading": "Limits of the method", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Shared cellar labour is split by hours logged per wine; the "
+             "logs are kept loosely during the harvest rush.",
+             "Sparkling wines carry storage cost only to the year end; "
+             "their final cost is known only when they are disgorged.",
+             "Marketing and the cellar door team are left out: they sell "
+             "every wine and are better judged against sales.",
+         ]},
+        {"heading": "Who to ask", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Costs and method", "Clare Ashdown, finance"),
+             ("Vineyard and cellar data", "Sam Okoro, cellar master"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Tirage", "bottling the base wine with yeast and sugar for "
+                        "the second fermentation"),
+             ("Riddling", "turning the bottles so the lees settle in the "
+                          "neck"),
+             ("Disgorging", "removing the lees before the final cork"),
+             ("Cost pool", "costs that share one driver"),
+         ]},
     ],
 }

@@ -211,5 +211,45 @@ DOCUMENT = {
                      "end": 3.8},
                     {"label": "In production", "start": 4,
                      "milestone": True, "text": "July"}]}]},
+        {"heading": "What the cell includes", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Item", 2.8), ("Cost", 1, "end")],
+         "rows": [["Six-axis welding robot and controller", "£148,000"],
+                  ["TIG power source and wire feed", "£22,000"],
+                  ["Two-station positioner and jigs, Harbour sizes",
+                   "£46,000"],
+                  ["Safety enclosure, fume extraction", "£31,000"],
+                  ["Installation and electrical work", "£18,000"],
+                  ["Training and programming, first year", "£21,000"],
+                  {"cells": ["Investment", "£286,000"],
+                   "style": "total"}]},
+        {"heading": "Alternatives looked at", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Buying Harbour frames welded in Taiwan would cost less per "
+             "frame, but adds twelve weeks of lead time and loses the "
+             "made-in-Shropshire story that the Harbour range sells on.",
+             "A second manual welding bench needs two more skilled "
+             "welders, whom we have failed to recruit for a year. A "
+             "smaller cobot was cheaper but cannot reach the head tube "
+             "joints of the large frames.",
+         ]},
+        {"heading": "What the board is asked to approve", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "The purchase of the welding cell for £286,000, financed by "
+             "a five-year lease.",
+             "Moving two brazers from the Harbour line to the custom "
+             "frames, where the waiting list is nine weeks.",
+             "A review of the cell's results at the board of March 2029.",
+         ]},
+        {"heading": "Measures of success", "kind": "table",
+         "weight": 2.9, "step": 0.05,
+         "columns": [("Measure", 2.6), ("Today", 1, "end"),
+                     ("Year 1 target", 1, "end")],
+         "rows": [["Welding time per Harbour frame", "150 min",
+                   "40 min"],
+                  ["Harbour frames a week", "28", "45"],
+                  ["Weld rework rate", "4.5 %", "under 2 %"],
+                  ["Custom frame waiting list", "9 weeks",
+                   "under 5 weeks"]]},
     ],
 }

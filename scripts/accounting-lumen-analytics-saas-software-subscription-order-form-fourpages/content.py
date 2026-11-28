@@ -208,5 +208,38 @@ DOCUMENT = {
                   ["DPA signed by both parties", "Open"],
                   ["Purchase order number received", "Open"],
                   ["Customer added to the billing system", "Open"]]},
+        {"heading": "Definitions", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Seat", "a named user with access to Lumen Forecast"),
+             ("Platform fee", "the yearly fee for the hosted platform, "
+                              "integrations and support, whatever the "
+                              "number of seats"),
+             ("Subscription year", "each twelve months from 1 January"),
+             ("True-up", "extra seats added in a year, billed pro rata "
+                         "at the year's price"),
+         ]},
+        {"heading": "Renewal and changes", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "The subscription renews for one year at a time after the "
+             "first term unless either party gives 90 days' notice.",
+             "Renewal prices rise by no more than 5 % a year.",
+             "Seats can be added at any time; they cannot be reduced "
+             "within a subscription year.",
+             "Unused seats do not carry over.",
+         ]},
+        {"heading": "Before you sign", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "Please check the legal entity, the billing address and the "
+             "purchase order number, if your company needs one on the "
+             "invoices. Once signed by both parties, the order form, the "
+             "Master Subscription Agreement and the data processing "
+             "agreement make up the whole contract.",
+         ]},
+        {"heading": "Support", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Hours", "24 hours on weekdays, 9 to 5 at weekends"),
+             ("Channels", "portal, email and a named Slack channel"),
+             ("Customer success", "quarterly reviews with your team"),
+         ]},
     ],
 }

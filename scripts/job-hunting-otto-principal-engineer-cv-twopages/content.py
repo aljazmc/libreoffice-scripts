@@ -179,6 +179,31 @@ DOCUMENT = {
              "that should have been short, and repairing old marine "
              "diesel engines with the manual in one hand.",
          ]},
+        {"heading": "Systems I Have Run", "kind": "entries",
+         "weight": 6.6, "step": 0.2, "inner": 0.05, "min_pages": 2,
+         "entries": [
+             {"title": "Managed PostgreSQL storage layer", "org": "Kide "
+              "Data, 2021 - now", "items": [
+                 "About 12,000 databases; upgrades done online, a fleet "
+                 "at a time.",
+                 "Backup verification by restore, after the 2023 gap."]},
+             {"title": "Developer tools", "org": "Valo Software, "
+              "2017 - 2019", "items": [
+                 "An internal command-line tool for local databases and "
+                 "test data, used by every engineer in the company.",
+                 "Cut the time to set up a new laptop from two days to "
+                 "an afternoon."]},
+             {"title": "pgshift release process", "org": "2018 - now",
+              "items": [
+                 "Signed releases, a changelog for every version and a "
+                 "test matrix across seven PostgreSQL versions."]},
+         ]},
+        {"heading": "Mentoring", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Nine engineers at Kide Data, two now staff engineers.",
+             "Three pgshift contributors who became co-maintainers.",
+             "Weekly open design review, Kide Data, 2022 - now.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Laura Niemi", "org": "CTO, Kide Data",

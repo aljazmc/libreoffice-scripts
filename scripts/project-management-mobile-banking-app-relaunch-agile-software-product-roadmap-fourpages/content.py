@@ -204,5 +204,47 @@ DOCUMENT = {
                      ("Shared spaces", 8, 6, 2),
                      ("Insights", 6, 4.5, 2), ("Open banking", 9, 5, 2),
                      ("Crypto", 8.5, 1.5, 4)]}]},
+        {"heading": "Measures for each theme", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Theme", 2), ("Measure", 2.6),
+                     ("Today", 1, "end"), ("June 2027", 1, "end")],
+         "rows": [["Everyday banking", "home screen loads in under 1 s",
+                   "62 %", "95 %"],
+                  ["Grow your money", "customers with a savings goal",
+                   "8 %", "20 %"],
+                  ["There when it matters", "chats answered in 2 min",
+                   "54 %", "85 %"],
+                  ["Trust", "App Store rating", "3.9", "4.6"]]},
+        {"heading": "How the roadmap changes", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Reviewed every quarter with the squads and the business "
+             "owners.",
+             "Items move between now, next and later as evidence comes "
+             "in; dates are given only for the next quarter.",
+             "Anything added must say what it replaces.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("North star", "the one measure the whole roadmap serves"),
+             ("Release train", "a fixed release every four weeks"),
+             ("Squad", "a team of about seven owning one outcome"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Head of product", "Priya Raman"),
+             ("Roadmap questions", "the product channel"),
+             ("Next review", "1 October 2026"),
+         ]},
+        {"heading": "Discovery under way", "kind": "bullets",
+         "weight": 4.5, "step": 0.1, "items": [
+             "Shared spaces: joint pots for couples and flatmates, with "
+             "interviews in October.",
+             "Bill reminders from the payment history, tested as a "
+             "prototype with 40 customers.",
+             "A simpler card freeze, after it came top of the support "
+             "requests.",
+             "Accessibility audit of every screen with an external "
+             "agency.",
+         ]},
     ],
 }

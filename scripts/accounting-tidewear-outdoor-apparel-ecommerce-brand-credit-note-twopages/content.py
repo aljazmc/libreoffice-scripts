@@ -180,5 +180,57 @@ DOCUMENT = {
              ("Returns warehouse", "Unit 7, Harbour Works, Falmouth"),
              ("Questions about this credit", "quote CN-3317"),
          ]},
+        {"heading": "Why this credit was issued", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Peak & Paddle returned nine Shoreline jackets from batch "
+             "SL-0727 with seam tape lifting, and six Tor fleeces sent in "
+             "the wrong size. Faulty and wrongly sent goods are credited "
+             "in full with the return postage.",
+             "The ten Ridge beanies were ordered in error and returned "
+             "by agreement, so they carry the 10 % restocking charge of "
+             "the wholesale terms.",
+         ]},
+        {"heading": "What to do with this credit note", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Keep it with invoice INV-21944: together they show what "
+             "you owe for the October delivery.",
+             "Reduce your purchase VAT by the VAT on this credit, £189.82, "
+             "in the VAT return for the period that includes 4 November.",
+             "Pay the balance of the invoice by its due date; the credit "
+             "is already taken off.",
+             "Ask for a refund instead if you would rather not set it "
+             "against the invoice.",
+         ]},
+        {"heading": "Replacement stock", "kind": "table", "weight": 2.6,
+         "step": 0.05,
+         "columns": [("Item", 2.4), ("Qty", 0.6, "end"),
+                     ("Ships", 1.4), ("Invoice", 1.4)],
+         "rows": [["Shoreline waterproof jacket, batch SL-0927", "9",
+                   "11 Nov 2027", "new invoice"],
+                  ["Tor fleece, Heather, in the size ordered", "6",
+                   "8 Nov 2027", "new invoice"]]},
+        {"heading": "Quality follow-up", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Batch", "SL-0727, 640 jackets made in July"),
+             ("Fault", "seam tape lifting at the shoulders"),
+             ("Cause", "a change of tape supplier at the factory"),
+             ("Fix", "tape changed back; every jacket of the batch "
+                     "checked before shipping"),
+             ("Other stockists", "offered returns on the batch"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Credit note", "a document that cancels all or part of an "
+                             "invoice"),
+             ("Restocking charge", "10 % on goods returned by choice, "
+                                   "for checking and repacking"),
+             ("Batch", "the production run a garment was made in"),
+         ]},
+        {"heading": "Returning goods", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "Ask for a returns number before sending anything back.",
+             "Use the prepaid label for faulty goods.",
+             "Pack each style in its own bag, with the labels on.",
+         ]},
     ],
 }

@@ -176,5 +176,42 @@ DOCUMENT = {
           "stages": [("Impressions", 1840000), ("Page visits", 212000),
                      ("Wishlisted", 14600), ("Joined Discord", 900)],
           "power": 0.35}]},
+        {"heading": "Assets", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Asset", 2.4), ("For", 2), ("Ready", 1.2)],
+         "rows": [["Release date trailer, 90 s", "Steam, eShop, YouTube",
+                   "Jan 2027"],
+                  ["Launch trailer, 60 s", "all channels", "Feb 2027"],
+                  ["Screenshots, 12", "store pages, press kit",
+                   "Dec 2026"],
+                  ["GIFs of the lighthouse at night", "social", "weekly"],
+                  ["Press kit with the developer notes", "press",
+                   "Jan 2027"]]},
+        {"heading": "Measures", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Wishlists", "150,000 by launch day"),
+             ("Demo players", "30,000 during Steam Next Fest"),
+             ("Creators", "40 videos in launch week"),
+             ("Reviews", "80 % positive in the first week"),
+         ]},
+        {"heading": "Working with the publisher", "kind": "text",
+         "weight": 2.6, "paragraphs": [
+             "The publisher runs the paid ads and the Nintendo "
+             "relationship; Tidepool runs the community, the creators "
+             "and the store page copy. Both teams meet every Monday to "
+             "agree the week's beats.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("Community and marketing", "Lena Fischer"),
+             ("Press", "press@tidepool.example"),
+             ("Creators", "keys through the creator portal"),
+         ]},
+        {"heading": "Rules for posts", "kind": "bullets", "weight": 3.3,
+         "step": 0.1, "items": [
+             "Every post shows the game, not a logo.",
+             "Reply to comments in the first hour.",
+             "No dates until the publisher confirms them.",
+         ]},
     ],
 }

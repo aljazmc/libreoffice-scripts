@@ -183,5 +183,48 @@ DOCUMENT = {
           "attended at least one", "x": MONTHS[:6], "format": "{:.0f}",
           "series": [{"name": "Reached", "area": True,
                       "values": [88, 76, 81, 69, 74, 92]}]}]},
+        {"heading": "Channel rules", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Channel", 1.6), ("Use for", 2.8),
+                     ("Owner", 1.4)],
+         "rows": [["All-staff email", "decisions and dates", "COO"],
+                  ["Intranet page", "the full story, FAQ and maps",
+                   "change lead"],
+                  ["Team meetings", "what it means for each team",
+                   "line managers"],
+                  ["Floor tours", "seeing the new space",
+                   "move team"],
+                  ["Chat channel", "quick questions, answered daily",
+                   "move team"]]},
+        {"heading": "What we will not do", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Announce a date before the landlord has confirmed it.",
+             "Tell a team its floor before the stack plan is signed.",
+             "Send more than one all-staff message a week about the "
+             "move.",
+         ]},
+        {"heading": "Accessibility", "kind": "text", "weight": 3.6,
+         "paragraphs": [
+             "Every message is in plain English, with alt text on maps "
+             "and floor plans. Videos are captioned, and printed packs "
+             "are available for people who do not work at a desk.",
+         ]},
+        {"heading": "Sample timeline for a wave", "kind": "table",
+         "weight": 3.9, "step": 0.05,
+         "columns": [("When", 1.4), ("Message", 3.2), ("Channel", 1.4)],
+         "rows": [["6 weeks before", "your floor and your move weekend",
+                   "email, team meeting"],
+                  ["4 weeks before", "floor tours open", "intranet"],
+                  ["2 weeks before", "packing guide and crates",
+                   "email, printed pack"],
+                  ["Friday before", "what to do on Monday", "email"],
+                  ["Monday", "welcome to Wharf Street", "floor help "
+                   "desks"],
+                  ["4 weeks after", "how is it going?", "pulse survey"]]},
+        {"heading": "Contacts", "kind": "tags", "weight": 4.2,
+         "step": 0.1, "items": [
+             ("Change lead", "Nadia Benali"),
+             ("Move questions", "move@company"),
+         ]},
     ],
 }

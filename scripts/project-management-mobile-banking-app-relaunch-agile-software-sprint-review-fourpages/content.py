@@ -201,5 +201,50 @@ DOCUMENT = {
              "Thanks to the Cards squad for lending us a tester for "
              "three days.",
          ]},
+        {"heading": "Demo script", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Minutes", 0.8), ("Shown", 3), ("By", 1.2)],
+         "rows": [["5", "the sprint goal and what changed", "Mia Laine"],
+                  ["10", "the spending card on the home screen", "Aisha"],
+                  ["5", "the pending payments fix", "Jonas Weber"],
+                  ["10", "the customer panel's questions", "everyone"],
+                  ["5", "what comes next", "Mia Laine"]]},
+        {"heading": "Feedback to act on", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Show last month's spending next to this month's.",
+             "Explain what counts as spending: transfers between own "
+             "accounts do not.",
+             "Make the card readable at the largest text size.",
+         ]},
+        {"heading": "Definition of done", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "A story is done when it is tested on both platforms, "
+             "reviewed by compliance where customers see new words, "
+             "behind a feature flag and in the release notes.",
+         ]},
+        {"heading": "Discussion", "kind": "text", "weight": 3.5,
+         "step": 0.1, "paragraphs": [
+             "The customer panel liked the spending card but asked what "
+             "it counts. Two of the five expected their rent to be in "
+             "it; one expected transfers to savings to be left out. The "
+             "squad will add a short explanation under the total and "
+             "test it with the panel in sprint 15.",
+             "Compliance asked that any change to the words on the card "
+             "goes through them before release, as agreed in the last "
+             "retrospective.",
+         ]},
+        {"heading": "Metrics", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Velocity", "average of the last three sprints"),
+             ("Escaped bugs", "found after release"),
+         ]},
+        {"heading": "Open questions", "kind": "bullets", "weight": 4.5,
+         "step": 0.1, "items": [
+             "Should the spending card show categories in release 5.0, "
+             "or wait for 5.1?",
+             "Do business customers get the new home screen at the same "
+             "time?",
+             "Who owns the explanation text once the squad moves on?",
+         ]},
     ],
 }

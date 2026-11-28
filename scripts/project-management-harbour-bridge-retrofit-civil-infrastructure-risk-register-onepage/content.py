@@ -231,5 +231,41 @@ DOCUMENT = {
                  "contingency left. We ask the board to note the gap and "
                  "keep €0.4m of management reserve available until the "
                  "south span paint is off."},
+        {"heading": "Risk appetite", "kind": "text", "weight": 3.0,
+         "step": 0.1, "paragraphs": [
+             "The board accepts risks scored up to 12 when they are "
+             "owned and have a response. Above 12 a risk needs a "
+             "response that brings it back within appetite, or the "
+             "board's decision to accept it. Risks to the safety of "
+             "road users and the public are never accepted above 8.",
+             "Four risks are above appetite this month; two of them, "
+             "R07 and R12, need the board's decision.",
+         ]},
+        {"heading": "Actions due this month", "kind": "table",
+         "weight": 3.3, "step": 0.05,
+         "columns": [("Risk", 0.6), ("Action", 3.2), ("Owner", 1.2),
+                     ("Due", 1)],
+         "rows": [["R07", "Trial blast of two south span bays",
+                   "Ferrand Civils", "18 Sep"],
+                  ["R12", "Bearing supplier to confirm delivery slots",
+                   "procurement", "21 Sep"],
+                  ["R15", "Traffic management plan for the half-term "
+                   "weekend", "traffic lead", "25 Sep"],
+                  ["R19", "Second lifting supervisor trained",
+                   "Ferrand Civils", "30 Sep"]]},
+        {"heading": "Review cycle", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Weekly", "site risk review with the contractor"),
+             ("Monthly", "this register, at the project board"),
+             ("Quarterly", "the City Works Board sees the top five"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Appetite", "the highest score the board accepts without "
+                          "a decision"),
+             ("Contingency", "money set aside for the risks in this "
+                             "register"),
+             ("Owner", "the person who acts on the risk"),
+         ]},
     ],
 }

@@ -196,6 +196,29 @@ DOCUMENT = {
              "the train to Copenhagen, sea swimming in Ribersborg all "
              "year and very slow photography with a 1970s camera.",
          ]},
+        {"heading": "More Projects", "kind": "entries", "weight": 6.6,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Kvarteret Plommon walkthrough", "org": "freelance, "
+              "2025", "text": [
+                 "A real-time model of 120 homes for a public "
+                 "consultation in Malmö, with undecided materials in "
+                 "grey so neighbours could see what was still open."]},
+             {"title": "Daylight study for a school", "org": "competition "
+              "entry, 2025", "text": [
+                 "One classroom from 08:00 to 15:00 in December and "
+                 "June, rendered for the jury from the real sun path."]},
+             {"title": "Modular timber kit", "org": "Hollow Crown, 2021",
+              "text": [
+                 "300 pieces that built every wooden house in the game; "
+                 "now rebuilt to real-world dimensions for interiors."]},
+         ]},
+        {"heading": "Workflow", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "From Revit or ArchiCAD through Datasmith into Unreal, "
+             "with materials rebuilt from the architect's samples.",
+             "Grey-box review before any texture work.",
+             "A log of every client comment and the change it led to.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Maja Holm", "org": "Art director, Nordljus Games",

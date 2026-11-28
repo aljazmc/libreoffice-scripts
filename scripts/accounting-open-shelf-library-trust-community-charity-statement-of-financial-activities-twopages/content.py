@@ -193,5 +193,56 @@ DOCUMENT = {
                         {"name": "Expenditure", "color": 1,
                          "values": [301, 330, 352, 370,
                                     -sum(TS[:3]) / 1000]}]}]},
+        {"heading": "Trustees' report in brief", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "All three libraries stayed open five days a week.",
+             "The Reading Rooms programme reached its second year with "
+             "two rooms open.",
+             "The van appeal raised enough for a new electric mobile "
+             "library.",
+             "Unrestricted reserves cover seven months of running "
+             "costs, inside the policy of six to nine months.",
+         ]},
+        {"heading": "Reserves policy", "kind": "text", "weight": 2.3,
+         "step": 0.1, "paragraphs": [
+             "The trustees keep unrestricted reserves of six to nine "
+             "months of running costs, so that the libraries can keep "
+             "their doors open if a major grant ends. Reserves above "
+             "that are designated for the building fund.",
+             "Endowment funds are invested in a charity multi-asset "
+             "fund; only the income is spent, on books.",
+         ]},
+        {"heading": "Basis of preparation", "kind": "text",
+         "weight": 2.6, "paragraphs": [
+             "The accounts are prepared under the Charities SORP (FRS "
+             "102) and the Charities Act 2011, on the accruals basis. "
+             "Grants are recognised when the trust is entitled to them; "
+             "volunteer time is not valued in the accounts.",
+         ]},
+        {"heading": "Looking ahead", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "The Westfield reading room opens in May 2027.",
+             "A new electric mobile library replaces the 2009 van.",
+             "The library service agreement with the town council is "
+             "renewed for two years.",
+             "Year 3 of the Reading Rooms grant ends in March 2028.",
+         ]},
+        {"heading": "Independent examiner", "kind": "text",
+         "weight": 3.8, "paragraphs": [
+             "The accounts were examined by an independent examiner, "
+             "who found no matters to report.",
+         ]},
+        {"heading": "Where to read more", "kind": "tags", "weight": 4.0,
+         "step": 0.1, "items": [
+             ("Full accounts", "on the Charity Commission register, "
+                               "charity 1187342"),
+             ("Annual review", "at every library desk, free"),
+         ]},
+        {"heading": "Thanks", "kind": "text", "weight": 4.2,
+         "paragraphs": [
+             "The trustees thank the 96 volunteers, the town council, "
+             "the Northfield Foundation and every donor who kept the "
+             "libraries open this year.",
+         ]},
     ],
 }

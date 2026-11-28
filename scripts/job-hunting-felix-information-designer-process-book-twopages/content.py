@@ -189,5 +189,48 @@ DOCUMENT = {
              "last: cutting the statistic. Information design is mostly "
              "deciding what not to say.",
          ]},
+        {"heading": "Budget and schedule", "kind": "tags", "weight": 5.0,
+         "step": 0.1, "items": [
+             ("Fee", "fixed, for four weeks of work"),
+             ("Research", "three classroom visits, two expert "
+                          "interviews"),
+             ("Reviews", "one with teachers, one with the health "
+                         "department"),
+             ("Delivery", "MP4 in three languages, a silent version, the "
+                          "teacher's guide as a PDF"),
+         ]},
+        {"heading": "Decisions and why", "kind": "entries",
+         "weight": 5.3, "step": 0.2, "inner": 0.05, "entries": [
+             {"title": "No faces on the germs", "text": [
+                 "Children gave every germ a face in their drawings, "
+                 "and teachers said faces made them frightening. The "
+                 "virus is a small red dot that hops from hand to hand; "
+                 "the people have faces instead."]},
+             {"title": "A tram, not a classroom", "text": [
+                 "Setting the film in a classroom made children look for "
+                 "themselves and their friends. A tram is a place they "
+                 "all know and none of them own, so the story stays "
+                 "about the dot."]},
+             {"title": "Ninety seconds", "text": [
+                 "Teachers asked for something short enough to show "
+                 "twice in a lesson: once to watch, once to stop and "
+                 "talk."]},
+         ]},
+        {"heading": "If I did it again", "kind": "bullets", "weight": 5.6,
+         "step": 0.1, "items": [
+             "Test the sound earlier: the sneeze made half a class "
+             "laugh so loudly that they missed the next line.",
+             "Ask for a fifth week, for a version for children who use "
+             "sign language.",
+             "Make the teacher's guide before the film, not after.",
+         ]},
+        {"heading": "Feedback from teachers", "kind": "bullets",
+         "weight": 5.9, "step": 0.1, "items": [
+             "“They asked to watch it again, which they never do with "
+             "health films.”",
+             "“The tram made them talk about their own journeys to "
+             "school.”",
+             "“Short enough to use on a Monday morning.”",
+         ]},
     ],
 }

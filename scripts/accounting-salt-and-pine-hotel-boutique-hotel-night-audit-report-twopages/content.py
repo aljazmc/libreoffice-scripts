@@ -144,5 +144,22 @@ DOCUMENT = {
                  71, 64, 69, 76, 88, 95, round(OCC * 100)]},
                         {"name": "Last year", "color": 4, "dash": True,
                          "values": [68, 60, 63, 70, 82, 91, 90]}]}]},
+        {"heading": "Handover to the morning team", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "Room 21 reported a noisy radiator at 23:10; maintenance "
+             "ticket raised.",
+             "Two late arrivals checked in after midnight; both "
+             "breakfasts added.",
+             "The bar till was closed at 00:40 and agrees to the "
+             "report.",
+             "Wedding party in the garden rooms checks out by 11:00.",
+         ]},
+        {"heading": "Reports produced", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Manager's report", "sent to the general manager at "
+                                  "02:20"),
+             ("Arrivals and departures", "printed for the front desk"),
+             ("Housekeeping", "room status for the morning shift"),
+         ]},
     ],
 }

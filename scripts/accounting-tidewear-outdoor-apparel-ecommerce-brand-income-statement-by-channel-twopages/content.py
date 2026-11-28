@@ -185,5 +185,45 @@ DOCUMENT = {
              "Can the web shop's returns fall below 10 % with better "
              "size guidance?",
          ]},
+        {"heading": "Channels in brief", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Channel", 1.6), ("Customers", 2.2),
+                     ("Returns", 1, "end"), ("Pays", 1.6)],
+         "rows": [["Web shop", "direct, mostly in the UK", "13 %",
+                   "by card, at order"],
+                  ["Marketplaces", "Amazon and two outdoor marketplaces",
+                   "9 %", "fortnightly, less fees"],
+                  ["Wholesale", "86 outdoor shops and two chains", "3 %",
+                   "30 to 60 days"]]},
+        {"heading": "Shared costs", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Design and product development of each season's range.",
+             "The Falmouth office and warehouse rent.",
+             "Brand marketing that is not tied to one channel: the "
+             "catalogue, events and sponsorship.",
+             "Finance, IT and the directors.",
+         ]},
+        {"heading": "Plans for next year", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "The web shop will cut its returns by charging for home "
+             "collections and improving the size guide. Marketplace "
+             "listings will drop the lowest-margin products, and "
+             "wholesale will add twenty stockists in Scotland and the "
+             "Lake District.",
+             "Shared costs are budgeted to stay flat while revenue grows "
+             "by about 8 %.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Contribution", "revenue less every cost the channel "
+                              "causes"),
+             ("Net revenue", "after returns, discounts and VAT"),
+             ("Shared costs", "costs no single channel causes"),
+         ]},
+        {"heading": "Approval", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Prepared by finance from the management accounts and "
+             "reviewed by the directors on 21 February 2028.",
+         ]},
     ],
 }

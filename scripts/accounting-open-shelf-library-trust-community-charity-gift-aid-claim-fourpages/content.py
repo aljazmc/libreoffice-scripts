@@ -187,5 +187,51 @@ DOCUMENT = {
                          "Elsewhere"],
           "series": [{"name": "Donors", "values": [48, 39, 31, 27, 22, 19,
                                                    41]}]}]},
+        {"heading": "Claim process", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Step", 0.6), ("What", 3.4), ("Who", 1.2)],
+         "rows": [["1", "Download donations from the bank and the "
+                   "donation platform", "treasurer"],
+                  ["2", "Match each donation to a donor and a "
+                   "declaration", "supporter care"],
+                  ["3", "Exclude gifts with benefits or without a "
+                   "declaration", "treasurer"],
+                  ["4", "Aggregate small cash gifts from collections",
+                   "treasurer"],
+                  ["5", "Build the schedule and submit through Charities "
+                   "Online", "treasurer"],
+                  ["6", "Record the claim and the payment from HMRC",
+                   "treasurer"]]},
+        {"heading": "Notes for the finance committee", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Repayment from HMRC usually arrives within four weeks.",
+             "Two donors moved house; their declarations were updated "
+             "before the claim.",
+             "Online declarations now include the full wording of the "
+             "Gift Aid statement.",
+             "The next claim covers July to September and is due by 15 "
+             "October.",
+         ]},
+        {"heading": "Records kept", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "Declarations, bank statements and collection count sheets "
+             "are kept for six years after the end of the accounting "
+             "period of the claim, so that HMRC can audit any donation "
+             "in it.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Treasurer", "Raj Patel"),
+             ("Supporter care", "declarations and donor records"),
+             ("HMRC Charities", "via the Charities Online helpline"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Declaration", "the donor's statement that they pay "
+                             "enough UK tax for Gift Aid"),
+             ("Aggregated donations", "cash gifts of £20 or less, "
+                                      "claimed as one line"),
+             ("Benefits", "anything a donor gets in return for a gift"),
+         ]},
     ],
 }

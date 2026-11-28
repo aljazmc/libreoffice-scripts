@@ -168,5 +168,17 @@ DOCUMENT = {
                                                      37.0]},
                      {"name": "Value of founders' shares, $m", "color": 1,
                       "dash": True, "values": [0, 7.4, 31.5, 92.5]}]}]},
+        {"heading": "Vesting", "kind": "tags", "weight": 2.0, "step": 0.1,
+         "items": [
+             ("Founders", "four years from the seed round, one year "
+                          "cliff, re-vested at the Series A"),
+             ("Employees", "four years, one year cliff, monthly after"),
+             ("Acceleration", "double trigger: a sale and a dismissal"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 2.3, "step": 0.1,
+         "items": [
+             ("Share register", "Lumen legal, via Carta"),
+             ("Company counsel", "Harlow Reed LLP"),
+         ]},
     ],
 }

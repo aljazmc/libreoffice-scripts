@@ -176,5 +176,50 @@ DOCUMENT = {
              "Yard and office costs are shared over all miles, not by "
              "truck.",
          ]},
+        {"heading": "Costs by truck age", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Age", 1.4), ("Trucks", 0.8, "end"),
+                     ("Miles each", 1, "end"),
+                     ("Repairs per mile", 1, "end"), ("mpg", 0.8, "end")],
+         "rows": [["Under 2 years", "11", "84,600", "£0.041", "9.4"],
+                  ["2 to 4 years", "12", "81,200", "£0.067", "9.0"],
+                  ["Over 4 years", "7", "74,900", "£0.118", "8.5"]]},
+        {"heading": "Pricing new work", "kind": "text", "weight": 2.3,
+         "step": 0.1, "paragraphs": [
+             "New contracts are quoted from the cost per mile run, not "
+             "per loaded mile: a lane that runs empty half the way home "
+             "costs nearly twice as much per loaded mile. The quote adds "
+             "the customer's expected waiting time at £48 an hour and a "
+             "fuel surcharge tied to the pump price.",
+             "We aim for a margin of at least 12p a mile run on new work, "
+             "which covers the overheads not charged to the fleet and "
+             "leaves a profit of about 5 % of revenue.",
+         ]},
+        {"heading": "What drives the cost", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "Fuel is the largest single cost: one mile a gallon better "
+             "across the fleet saves about £90,000 a year.",
+             "Empty running: every point off the empty share is worth "
+             "about £38,000.",
+             "Tyres and repairs rise steeply once a truck passes four "
+             "years.",
+             "Drivers' waiting time at depots is unpaid by most "
+             "customers.",
+         ]},
+        {"heading": "Definitions", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Mile run", "every mile driven, loaded or empty"),
+             ("Loaded mile", "a mile with a paying load"),
+             ("Empty running", "the share of miles without a load"),
+             ("Fixed costs", "costs that do not change with miles: "
+                             "finance, insurance, VED, the office"),
+         ]},
+        {"heading": "Next review", "kind": "text", "weight": 3.5,
+         "paragraphs": [
+             "The cost per mile is updated each quarter from the "
+             "management accounts and the telematics, and shared with "
+             "the planners so that every new lane is priced on current "
+             "costs.",
+         ]},
     ],
 }

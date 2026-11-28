@@ -174,5 +174,50 @@ DOCUMENT = {
              {"cells": ["Total", "29", "20", "9", "€18.15"],
               "style": "total"},
          ]},
+        {"heading": "7 · Closing procedure", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Step", 0.6), ("What", 3.6), ("Done", 0.8)],
+         "rows": [["1", "Lock the door and turn the sign at 16:00",
+                   "yes"],
+                  ["2", "Print the Z report from each till", "yes"],
+                  ["3", "Count the cash with a witness, away from the "
+                   "counter", "yes"],
+                  ["4", "Leave a €150 float in each till drawer", "yes"],
+                  ["5", "Bag the banking, seal it and sign the seal",
+                   "yes"],
+                  ["6", "Record leftovers and waste", "yes"],
+                  ["7", "Send this form to the office by 18:00", "yes"]]},
+        {"heading": "8 · Notes for Monday", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "The card terminal on till 2 dropped its connection twice "
+             "before noon; it reconnected each time.",
+             "Order more paper bags: two boxes left.",
+             "The cake display fridge reads 6 °C; check it before "
+             "opening.",
+             "Banking bag 4417 goes to the bank on Monday morning.",
+         ]},
+        {"heading": "9 · Tolerances", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Within €5", "note it on the form"),
+             ("€5 to €20", "explain it and tell the manager the same "
+                           "day"),
+             ("Over €20", "recount with the manager; the till is "
+                          "checked the next day"),
+             ("Three differences in a week", "a till review with the "
+                                             "staff on that till"),
+         ]},
+        {"heading": "10 · Float", "kind": "table", "weight": 3.5,
+         "step": 0.05,
+         "columns": [("Till", 1), ("Float left", 1, "end"),
+                     ("Checked by", 1.4)],
+         "rows": [["Till 1", "€150.00", "Jonas Petrov"],
+                  ["Till 2", "€150.00", "Jonas Petrov"],
+                  ["Safe, change", "€200.00", "Ana Rye"]]},
+        {"heading": "11 · Who to call", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Shop manager", "Ana Rye"),
+             ("Card terminal faults", "the provider's 24-hour line"),
+             ("Office", "Marta Ilić, bookkeeper"),
+         ]},
     ],
 }

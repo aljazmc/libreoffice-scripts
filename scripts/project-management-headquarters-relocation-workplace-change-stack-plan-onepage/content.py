@@ -171,5 +171,44 @@ DOCUMENT = {
               "series": [{"name": "m²", "values": [13.4, 11.5],
                           "colors": [4, 0]}]},
          ]},
+        {"heading": "Assumptions", "kind": "bullets", "weight": 3.0,
+         "step": 0.1, "items": [
+             "Headcount of 1,240 at the move, rising 3 % a year.",
+             "On the busiest day about 74 % of people are in the "
+             "office.",
+             "15 % of people have a fixed desk for their role.",
+             "Meeting rooms booked on average 62 % of the working day.",
+         ]},
+        {"heading": "Next version", "kind": "text", "weight": 3.3,
+         "step": 0.1, "paragraphs": [
+             "Version 6 follows the steering group's decisions on the "
+             "two tight floors and the final headcount from HR on 30 "
+             "June. After that, changes need the move manager's "
+             "agreement, because the furniture order is placed in July.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Sharing ratio", "desks per person"),
+             ("Anchor day", "a day a team agrees to be in together"),
+             ("Adjacency", "how much two teams need to sit close"),
+         ]},
+        {"heading": "Floor notes", "kind": "table", "weight": 3.9,
+         "step": 0.05,
+         "columns": [("Floor", 0.8), ("Note", 4)],
+         "rows": [["G", "reception, café and the event space; no desks"],
+                  ["1", "Sales: tight on Tuesdays and Thursdays"],
+                  ["2", "Customer service: fixed desks for the contact "
+                   "centre"],
+                  ["3 – 5", "Product, Design and Data, with project "
+                   "rooms"],
+                  ["6", "People and Comms, with the training rooms"],
+                  ["7", "Finance and Legal, with quiet rooms"],
+                  ["8", "Labs: reinforced floor, own ventilation"],
+                  ["9", "Executive and the boardroom"]]},
+        {"heading": "Owner", "kind": "text", "weight": 4.2,
+         "paragraphs": [
+             "Tomás Reyes, workplace strategist, keeps the stack plan "
+             "and the floor plans in step.",
+         ]},
     ],
 }

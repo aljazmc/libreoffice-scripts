@@ -197,5 +197,48 @@ DOCUMENT = {
                   ["Signed ______________________",
                    "Signed ______________________"],
                   ["Date 14 May 2027", "Date 14 May 2027"]]},
+        {"heading": "Revenue by channel", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Channel", 2.4), ("Share", 1, "end"),
+                     ("Gross margin", 1, "end"), ("Trend", 1.8)],
+         "rows": [["Mill Lane shop", "38 %", "64 %", "steady"],
+                  ["Harbour Road shop", "29 %", "62 %", "up, longer "
+                   "hours"],
+                  ["Wholesale to cafés", "27 %", "41 %", "up, six new "
+                   "accounts"],
+                  ["Online orders and markets", "6 %", "58 %", "new"]]},
+        {"heading": "The year in brief", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Flour rose 9 % in the spring; prices went up 4 % in June "
+             "and the gross margin held.",
+             "The new oven cut gas use by a sixth.",
+             "Wages rose with the minimum wage and two new bakers on the "
+             "night shift.",
+             "Six cafés joined the wholesale round.",
+         ]},
+        {"heading": "Questions for the directors", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "Should the wholesale round grow, given its lower margin? "
+             "It uses the ovens at night when they would otherwise be "
+             "idle, so each extra café adds more profit than its margin "
+             "suggests, as long as the van has room.",
+             "Are the directors content to pay a dividend of €30,000 "
+             "from this year's profit, leaving enough cash for the "
+             "Harbour Road refit in the winter?",
+         ]},
+        {"heading": "Next year", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "The Harbour Road refit closes that shop for two weeks in "
+             "January.",
+             "A station kiosk is under study; the board decides in "
+             "December.",
+             "Flour is fixed with Ashby Mill until March 2028.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Gross margin", "revenue less ingredients and packaging"),
+             ("EBITDA", "profit before interest, tax, depreciation and "
+                        "amortisation"),
+         ]},
     ],
 }

@@ -182,5 +182,32 @@ DOCUMENT = {
                                  1460, 1510, 1840],
                       "colors": [4, 4, 4, 4, 4, 4, 4, 1, 4, 4, 4, 0, 4,
                                  4, 4, 2]}]}]},
+        {"heading": "Sales by week", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Week", 1), ("Sold", 1, "end"),
+                     ("Plan", 1, "end"), ("Total sold", 1, "end")],
+         "rows": [["T−15", "1,980", "1,700", "36,390"],
+                  ["T−14", "1,460", "1,600", "37,850"],
+                  ["T−13", "1,510", "1,600", "39,360"],
+                  ["T−12", "1,840", "1,700", "41,200"]]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Tier", "a price band; each sells out before the next "
+                      "opens"),
+             ("T−12", "twelve weeks before the festival"),
+             ("Conversion", "visitors to the ticket page who buy"),
+         ]},
+        {"heading": "Next update", "kind": "text", "weight": 3.6,
+         "paragraphs": [
+             "This dashboard is sent every Monday to the director, the "
+             "board and the marketing team.",
+         ]},
+        {"heading": "Actions this week", "kind": "bullets", "weight": 4.0,
+         "step": 0.1, "items": [
+             "Friday stage splits announced on Thursday.",
+             "Day tickets for Friday promoted to the capital's "
+             "listeners.",
+             "Last 2,000 weekend camping tickets at tier 3.",
+         ]},
     ],
 }

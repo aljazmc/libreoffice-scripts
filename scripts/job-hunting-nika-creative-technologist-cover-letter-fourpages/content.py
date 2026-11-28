@@ -162,6 +162,58 @@ DOCUMENT = {
              "would love a team, a workshop and colleagues to argue with "
              "about colour temperature.",
          ]},
+        {"heading": "An installation that failed", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "In 2019 my facade show for the Festival of Lights slowed "
+             "to a crawl at 23:40 on its first night, in front of two "
+             "thousand people, because a particle system never freed "
+             "its dead particles. I sat on the pavement with a laptop "
+             "and fixed it in eleven minutes while the crowd watched a "
+             "very slow firework.",
+             "Since then every installation I build runs for 72 hours "
+             "in my studio before it goes anywhere, with memory and "
+             "temperature logged. Most of my best ideas about robust "
+             "software came from that pavement.",
+         ]},
+        {"heading": "Science, made visible", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Tidal turned the national hydrology data into a light "
+             "wave on the river wall. Visitors did not read a single "
+             "number, but they asked why the wave was slower after a "
+             "dry week, and the answer was the lesson. That is what I "
+             "would like to do in your galleries: make the phenomenon "
+             "visible first, and let the question come before the "
+             "explanation.",
+             "I have also learned when not to do it. A beautiful "
+             "visualisation that is wrong teaches the wrong thing "
+             "beautifully, so I would want a scientist to check every "
+             "exhibit, and the visitors' questions to check the "
+             "scientist.",
+         ]},
+        {"heading": "Working with your workshop", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "An exhibit lives for years after its opening, and the "
+             "people who keep it alive are the technicians, not the "
+             "designer. I write a one-page manual for each piece, with "
+             "photos of every cable and a list of what fails first, and "
+             "I would like your technicians to review my builds before "
+             "they reach the floor.",
+         ]},
+        {"heading": "Outside work", "kind": "text", "weight": 6.2,
+         "step": 0.3, "paragraphs": [
+             "I restore wooden boats on the Ljubljanica with a club of "
+             "retired engineers, who have taught me more about "
+             "maintenance than any course. In winter I build modular "
+             "synthesizers and fix other people's broken ones.",
+         ]},
+        {"heading": "Something to try", "kind": "text", "weight": 6.6,
+         "step": 0.3, "paragraphs": [
+             "If it helps, I would be glad to spend a day in your "
+             "workshop before any decision, fixing whichever exhibit is "
+             "broken that day. It would show you how I work better than "
+             "any portfolio, and it would show me whether I can be "
+             "useful to your team from the first week.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for reading. I would be glad to show you Breathing "
             "Room on my laptop, or better, to bring the lamp from my "

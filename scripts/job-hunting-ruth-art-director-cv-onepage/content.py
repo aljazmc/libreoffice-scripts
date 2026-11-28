@@ -204,6 +204,23 @@ DOCUMENT = {
              "swimming in the lido and drawing people on the number 72 "
              "bus without them noticing.",
          ]},
+        {"heading": "Concept Art", "kind": "entries", "weight": 6.6,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Animated series for pre-school", "org": "two "
+              "seasons", "text": [
+                 "Characters, backgrounds and colour scripts for 52 "
+                 "eleven-minute episodes."]},
+             {"title": "Museum family trail", "org": "Bristol", "text": [
+                 "A drawn map and twelve characters for a family trail "
+                 "through the city museum."]},
+         ]},
+        {"heading": "Mentoring", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Mentor to eight debut illustrators since 2021; five have "
+             "published their first books.",
+             "Portfolio reviews at the Bologna Children's Book Fair, "
+             "2019, 2023 and 2025.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Clare Whitfield", "org": "Publisher, Kestrel "

@@ -191,5 +191,51 @@ DOCUMENT = {
              ("Patients", "reception, Monday and Thursday afternoons"),
              ("Collection agency", "Fairway Credit, 0161 555 0190"),
          ]},
+        {"heading": "How the aging is built", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Every unpaid invoice in the practice software is put in a "
+             "column by the days since the treatment was completed, not "
+             "since the invoice was sent. Insurer and plan balances are "
+             "aged from the date the claim was submitted.",
+             "Deposits taken for treatment not yet done are held as "
+             "payments in advance and left out of the aging, so the "
+             "balances above are money the practice has earned and not "
+             "yet received.",
+         ]},
+        {"heading": "Steps for an overdue account", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Day", 0.8), ("Step", 2.8), ("Who", 1.4)],
+         "rows": [["0", "Invoice at the desk, card payment asked for",
+                   "reception"],
+                  ["14", "Reminder by text and email, with a pay link",
+                   "practice software"],
+                  ["30", "First letter, with the balance and the "
+                   "treatment", "Hannah Price"],
+                  ["45", "Phone call to agree a payment plan",
+                   "Hannah Price"],
+                  ["60", "Final letter: future bookings on hold",
+                   "Hannah Price"],
+                  ["90", "Passed to Westgate Collections, or written "
+                   "off under £50", "principal dentist"]]},
+        {"heading": "Payment plans agreed", "kind": "table",
+         "weight": 2.6, "step": 0.05,
+         "columns": [("Account", 1), ("Balance", 1, "end"),
+                     ("Monthly", 1, "end"), ("Ends", 1.2),
+                     ("On track", 1)],
+         "rows": [["P-10482", "£1,240", "£155", "May 2028", "yes"],
+                  ["P-11307", "£860", "£215", "Jan 2028", "yes"],
+                  ["P-09876", "£2,090", "£200", "Aug 2028", "one missed"],
+                  ["P-12044", "£430", "£110", "Jan 2028", "yes"]]},
+        {"heading": "Good practice at the desk", "kind": "bullets",
+         "weight": 2.9, "step": 0.1, "items": [
+             "Take card details at booking for every course of private "
+             "treatment.",
+             "Check insurer cover before treatment and ask the patient to "
+             "pay any excess on the day.",
+             "Send claims the same day, with tooth notation and x-rays "
+             "attached.",
+             "Explain estimates in writing and get them signed before "
+             "treatment starts.",
+         ]},
     ],
 }

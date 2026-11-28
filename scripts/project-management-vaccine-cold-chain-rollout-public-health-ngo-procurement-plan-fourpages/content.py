@@ -195,5 +195,34 @@ DOCUMENT = {
          "text": "motorbike replacements for 2027 will be bought under "
                  "the ministry's national framework, which the programme "
                  "helped set up."},
+        {"heading": "Procurement methods", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("UN procurement service", "pooled prices and warranties, "
+                                        "for fridges and monitors"),
+             ("Open tender", "national advert, for installation and "
+                             "motorbikes"),
+             ("Request for quotations", "three quotes, for items under "
+                                        "US$ 50,000"),
+             ("Framework", "the ministry's own contracts, from 2027"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Procurement and logistics", "Fatuma Hassan"),
+             ("Finance", "the programme finance officer"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Lot", "a group of items bought in one procurement"),
+             ("Solar direct-drive", "a fridge run straight from solar "
+                                    "panels, without batteries"),
+             ("Framework", "an agreement to buy at set prices for a "
+                           "period"),
+         ]},
+        {"heading": "Approval", "kind": "text", "weight": 3.9,
+         "paragraphs": [
+             "The plan was approved by the programme board and the "
+             "donor. Changes over 10 % of a lot's value need the donor's "
+             "agreement.",
+         ]},
     ],
 }

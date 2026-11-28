@@ -178,5 +178,34 @@ DOCUMENT = {
              ("Vendor escalation", "Meridian Health, 24/7 line"),
              ("Patient safety", "bleep 2121"),
          ]},
+        {"heading": "Communications during cutover", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("When", 1.4), ("Message", 3), ("To", 1.6)],
+         "rows": [["Fri 17:30", "downtime starts at 18:00", "all wards, "
+                   "by bleep and email"],
+                  ["Fri 22:00", "progress at the first checkpoint",
+                   "site managers"],
+                  ["Sat 06:00", "Meridian is live for new activity",
+                   "all wards"],
+                  ["Sat 12:00", "back-entry of paper records progress",
+                   "ward managers"],
+                  ["Sun 08:00", "cutover closed, normal support",
+                   "all staff"]]},
+        {"heading": "After the weekend", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Command centre open around the clock for two weeks, then "
+             "07:00 to 22:00.",
+             "Super users on every ward and every shift for 14 days.",
+             "Daily huddle at 08:30 with the issue log and the top ten "
+             "problems.",
+             "Legacy PAS kept read-only for 90 days for look-ups.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("PAS", "patient administration system, the legacy system"),
+             ("Back-entry", "typing paper records from the downtime "
+                            "into Meridian"),
+             ("Rollback", "returning to the legacy systems"),
+         ]},
     ],
 }

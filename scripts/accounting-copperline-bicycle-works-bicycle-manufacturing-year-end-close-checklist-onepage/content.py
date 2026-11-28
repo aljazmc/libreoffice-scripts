@@ -168,5 +168,44 @@ DOCUMENT = {
              "series": [{"name": "Open tasks", "values": [
                  sum(1 for t in TASKS if t[2] == o and t[4] != "Done")
                  for o in ["AM", "JC", "PT", "RS", "Adviser"]]}]}]},
+        {"heading": "Key balances to review", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Balance", 2.4), ("31 Dec 2027", 1, "end"),
+                     ("31 Dec 2026", 1, "end"), ("Reviewer", 1)],
+         "rows": [["Raw materials", "£204,100", "£186,400", "AM"],
+                  ["Work in progress", "£81,600", "£72,300", "AM"],
+                  ["Finished bicycles", "£246,500", "£214,000", "AM"],
+                  ["Trade debtors", "£412,800", "£368,200", "JC"],
+                  ["Trade creditors", "£298,400", "£276,900", "JC"],
+                  ["Warranty provision", "£24,000", "£21,000", "RS"]]},
+        {"heading": "Rules for the close", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "No postings to 2027 after working day 5 without the finance "
+             "director's approval.",
+             "Every balance sheet account has a reconciliation with its "
+             "evidence on the shared drive.",
+             "Accruals over £1,000 have an invoice, an order or an email "
+             "behind them.",
+             "Adjustments after the board pack are listed for the "
+             "auditors.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Auditors", "fieldwork from 24 January"),
+             ("Payroll bureau", "P11D data by 28 January"),
+             ("Bank", "year-end confirmation requested 3 January"),
+         ]},
+        {"heading": "Status key", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Done", "complete, reviewed and filed"),
+             ("Open", "started, not yet reviewed"),
+             ("Late", "past its working day"),
+         ]},
+        {"heading": "After the close", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "Board pack on working day 7, 11 January.",
+             "Audit fieldwork from 24 January.",
+             "Statutory accounts filed by 30 September 2028.",
+         ]},
     ],
 }

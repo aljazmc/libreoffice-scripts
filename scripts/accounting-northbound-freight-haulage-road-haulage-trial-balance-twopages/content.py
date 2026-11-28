@@ -199,5 +199,50 @@ DOCUMENT = {
              "after the year-end journals J41 to J45 and before the "
              "tax charge, which the accountants will add.",
          ]},
+        {"heading": "How the trial balance is used", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "The trial balance is the starting point for the statutory "
+             "accounts. The accountants map each account to a line of "
+             "the profit and loss account or the balance sheet, then "
+             "add the tax charge and any adjustments the audit finds.",
+             "Accounts are grouped by the first digit of the code: 0 for "
+             "fixed assets, 1 for current assets, 2 for liabilities, 3 "
+             "for equity, 4 for revenue and 5 to 8 for costs.",
+         ]},
+        {"heading": "Timetable to the accounts", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Date", 1.4), ("Step", 3.6)],
+         "rows": [["8 Apr 2028", "trial balance after year-end "
+                   "adjustments"],
+                  ["22 Apr 2028", "audit fieldwork starts"],
+                  ["20 May 2028", "draft accounts to the directors"],
+                  ["16 Jun 2028", "accounts approved and signed"],
+                  ["31 Dec 2028", "filing deadline at Companies House"]]},
+        {"heading": "Open points", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Corporation tax is not yet provided; the estimate is about "
+             "£75,000.",
+             "Dilapidations on the Leeds depot lease to be reviewed with "
+             "the landlord's surveyor.",
+             "Fuel duty rebate claim for the reefer units not yet "
+             "submitted.",
+         ]},
+        {"heading": "Largest balances", "kind": "table", "weight": 3.5,
+         "step": 0.05,
+         "columns": [("Account", 2.6), ("Why it matters", 3)],
+         "rows": [["Tractor units and trailers", "the fleet, financed "
+                   "partly by hire purchase"],
+                  ["Trade debtors", "about seven weeks of revenue, "
+                   "mostly supermarket customers"],
+                  ["Hire purchase creditors", "split between under and "
+                   "over a year in the accounts"],
+                  ["Fuel", "the largest cost, a quarter of revenue"],
+                  ["Drivers' wages", "the second largest cost"]]},
+        {"heading": "Prepared and reviewed", "kind": "tags",
+         "weight": 3.8, "step": 0.1, "items": [
+             ("Prepared by", "the accounts office, 8 April 2028"),
+             ("Reviewed by", "Raj Mehta, finance director"),
+             ("Sent to", "the auditors with the ledger export"),
+         ]},
     ],
 }

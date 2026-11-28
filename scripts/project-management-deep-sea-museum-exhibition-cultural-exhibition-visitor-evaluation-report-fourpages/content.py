@@ -186,5 +186,55 @@ DOCUMENT = {
              {"label": "Travelling offers", "value": "2", "status": 3,
               "note": "Oslo, Lyon"},
          ]}]},
+        {"heading": "Who came", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Group", 2.4), ("Share", 1, "end"),
+                     ("Target", 1, "end")],
+         "rows": [["Families with children", "38 %", "35 %"],
+                  ["Adults without children", "41 %", "45 %"],
+                  ["School groups", "14 %", "12 %"],
+                  ["Tourists from abroad", "7 %", "8 %"],
+                  ["First visit to the museum", "29 %", "25 %"]]},
+        {"heading": "Visitors' words", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "“I didn't expect to feel calm in the dark gallery. I "
+             "wanted to stay there.”",
+             "“My son counted every glowing fish. Now he wants to be an "
+             "oceanographer.”",
+             "“The squid is bigger than I imagined. Bigger than my "
+             "car.”",
+             "“I would have liked more about what we can do to "
+             "help.”",
+         ]},
+        {"heading": "What we would do differently", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "Test the dark gallery with families earlier: the first "
+             "weeks showed that small children needed a lit path at "
+             "floor level, which was added in June.",
+             "Plan the ending with the same care as the opening. The "
+             "threats and actions gallery was the least visited and the "
+             "least remembered, though visitors said it was the part "
+             "they most wanted more of.",
+             "Count visitors at each gallery from the first day: the "
+             "sensors were installed only in July.",
+         ]},
+        {"heading": "Limits of the evaluation", "kind": "tags",
+         "weight": 2.9, "step": 0.1, "items": [
+             ("Sample", "exit surveys miss visitors who leave early"),
+             ("Memory", "follow-up after six weeks reached only 412 "
+                        "visitors"),
+             ("Observations", "weekdays mostly; weekends are busier"),
+         ]},
+        {"heading": "Next uses of this report", "kind": "bullets",
+         "weight": 3.5, "step": 0.1, "items": [
+             "The touring version for two partner museums in 2028.",
+             "The brief for the next temporary exhibition.",
+             "The funders' final reports.",
+         ]},
+        {"heading": "Team", "kind": "tags", "weight": 3.8, "step": 0.1,
+         "items": [
+             ("Evaluation", "Pieter Jansen with four researchers"),
+             ("Survey volunteers", "22, on rotation"),
+         ]},
     ],
 }

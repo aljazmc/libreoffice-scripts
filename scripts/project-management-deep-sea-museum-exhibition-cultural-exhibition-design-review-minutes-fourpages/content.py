@@ -199,5 +199,55 @@ DOCUMENT = {
               "Learning"],
              ["Press noise disturbs gallery V", "Low", "Studio Fathom"],
          ]},
+        {"heading": "Items carried over", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "Signage at the second exit from gallery III: the "
+             "designers bring two options to review 4.",
+             "Lighting levels in the bioluminescence gallery: a mock-up "
+             "with the conservator in October.",
+             "Seating along the route: count and type to be agreed with "
+             "the learning team.",
+             "The family trail: the learning team to share the first "
+             "draft in October.",
+         ]},
+        {"heading": "Budget position", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("€ thousands", 2.4), ("Budget", 1, "end"),
+                     ("Estimate", 1, "end"), ("Change", 1, "end")],
+         "rows": [["Design fees", "290", "290", "0"],
+                  ["Build and cases", "1,050", "1,106", "+56"],
+                  ["Audio-visual and lighting", "350", "312", "−38"],
+                  ["Loans, transport and couriers", "310", "322", "+12"],
+                  ["Graphics and print", "120", "116", "−4"],
+                  ["Contingency", "280", "254", "−26"],
+                  ["Total", "2,400", "2,400", "0"]]},
+        {"heading": "Review process", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "Each design stage ends with a review against the creative "
+             "brief, the budget and the conservation requirements. "
+             "Comments are logged by gallery and answered in writing by "
+             "the designers before the next review, where they are "
+             "closed or carried over.",
+             "Decisions are binding on the design once the minutes are "
+             "approved; later changes go through change control with "
+             "their cost and time.",
+         ]},
+        {"heading": "Distribution", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Minutes by", "Marta Kowalski"),
+             ("Sent to", "all attendees and the director"),
+             ("Approved", "at the start of review 4"),
+         ]},
+        {"heading": "Apologies", "kind": "text", "weight": 3.5,
+         "paragraphs": [
+             "The director and the head of marketing sent apologies; "
+             "the minutes and the decisions are sent to both.",
+         ]},
+        {"heading": "Decision log rules", "kind": "bullets",
+         "weight": 3.8, "step": 0.1, "items": [
+             "A decision names who made it and what it changes.",
+             "Changes with a cost go through change control.",
+             "The log is kept with the design drawings.",
+         ]},
     ],
 }

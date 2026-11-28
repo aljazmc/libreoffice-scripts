@@ -192,5 +192,31 @@ DOCUMENT = {
              ("Colour", "ACES, graded in DaVinci Resolve"),
              ("Music", "licensed, Epidemic Sound"),
          ]},
+        {"heading": "Credits and help", "kind": "tags", "weight": 5.0,
+         "step": 0.1, "items": [
+             ("Kvarteret Plommon", "architecture by the client; model, "
+                                   "materials, light and camera by me"),
+             ("The Ashen Ridge", "my level art and lighting; characters "
+                                 "and effects by the Nordljus team"),
+             ("Harbour level 88", "my modelling; the puzzle design was "
+                                  "the studio's"),
+             ("Music", "licensed, credited at the end of the reel"),
+         ]},
+        {"heading": "Render times", "kind": "tags", "weight": 5.3,
+         "step": 0.1, "items": [
+             ("Real-time shots", "recorded at 60 fps on one RTX 4080"),
+             ("Path-traced stills", "about 20 minutes each in 4K"),
+             ("Time-lapse", "one frame every five minutes of sun, 96 "
+                            "frames"),
+         ]},
+        {"heading": "What I would do with more time", "kind": "bullets",
+         "weight": 5.6, "step": 0.1, "items": [
+             "Rebuild the school study with measured furniture from the "
+             "supplier instead of my own.",
+             "Add people to the Plommon walkthrough, at the scale and "
+             "pace of a Sunday afternoon.",
+             "Grade every shot to one look, so the reel feels like one "
+             "studio's work rather than a sampler.",
+         ]},
     ],
 }

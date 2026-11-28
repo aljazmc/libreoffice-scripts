@@ -183,5 +183,44 @@ DOCUMENT = {
                       "dash": True, "values": [31.2, 32.6, 33.8, 36.4,
                                                34.1, 35.9, 37.2,
                                                CAC]}]}]},
+        {"heading": "How the numbers are worked out", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Order value and costs come from the web shop orders of "
+             "the year, after returns and VAT. Acquisition cost is the "
+             "paid marketing of the year divided by the new customers it "
+             "brought, by channel, from the analytics of the first "
+             "order.",
+             "Lifetime value is the contribution of a customer's orders "
+             "over five years, from the cohorts of 2022 and 2023, "
+             "without discounting.",
+         ]},
+        {"heading": "Targets for next year", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Measure", 2.4), ("2027/28", 1, "end"),
+                     ("Target 2028/29", 1, "end")],
+         "rows": [["Contribution per order", "£31.70", "£34.00"],
+                  ["Acquisition cost", "£38.50", "£35.00"],
+                  ["Orders per customer a year", "1.6", "1.7"],
+                  ["LTV ÷ CAC", "2.6×", "3.0×"]]},
+        {"heading": "Risks", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Paid social costs rise each autumn as other brands bid "
+             "for the same audiences.",
+             "Free returns are expected by customers; charging for them "
+             "may cost some orders.",
+             "A wet summer helps sales; a dry one does not.",
+         ]},
+        {"heading": "What we will test", "kind": "entries",
+         "weight": 3.5, "step": 0.2, "inner": 0.05, "entries": [
+             {"title": "A better size guide", "items": [
+                 "Fit notes from customers on every product page.",
+                 "Expected: returns down by a fifth on jackets."]},
+             {"title": "A first-order bundle", "items": [
+                 "A base layer at half price with a first jacket.",
+                 "Expected: first order value up by £9."]},
+             {"title": "Email over paid social", "items": [
+                 "Move £40k of autumn spend to emails to past customers.",
+                 "Expected: acquisition cost down by £3."]},
+         ]},
     ],
 }

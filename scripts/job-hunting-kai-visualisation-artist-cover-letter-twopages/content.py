@@ -184,6 +184,68 @@ DOCUMENT = {
              "available from January 2027, full-time, and would be happy "
              "to work in your studio on Refshaleøen every day.",
          ]},
+        {"heading": "The image I learned most from", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "Farmor's kitchen started as a present for my father: his "
+             "mother's kitchen in Kalmar, rebuilt from twelve family "
+             "photographs. None of them showed the whole room, so I "
+             "worked out the plan from the tiles, the height of the "
+             "worktop against my grandmother, and the shadow of the "
+             "window frame on the floor at different times of day.",
+             "When my father saw the image he asked where the bread bin "
+             "was. It had stood on the windowsill, out of every photo. "
+             "I added it, and he said the room was right. That is the "
+             "test I now use for every visualisation: not whether it is "
+             "beautiful, but whether the people who will live there "
+             "recognise it.",
+         ]},
+        {"heading": "What real-time changes for clients", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Architects often tell me a still image is safer: it shows "
+             "only what has been decided. I think a real-time model can "
+             "be just as safe if it is honest about what is not decided "
+             "yet. In the Plommon walkthrough, materials still under "
+             "discussion were shown in plain grey, and the neighbours "
+             "understood at once which parts they could still influence.",
+             "I would like to help Lys & Linje offer both, from the same "
+             "scene: stills for the competition boards and a walkthrough "
+             "for the consultation evening, without building twice.",
+         ]},
+        {"heading": "How I handle feedback", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "In games, an art director reviewed my work every day, and "
+             "I learned not to defend a choice I could not explain. I "
+             "keep a short log for each image: what was asked, what I "
+             "changed and why. It makes the third round of comments "
+             "quicker, because nobody has to remember the first.",
+             "I also ask for feedback early, at the grey-box stage, when "
+             "a change of camera costs ten minutes instead of a day.",
+         ]},
+        {"heading": "What I will not miss from games", "kind": "text",
+         "weight": 6.2, "step": 0.3, "paragraphs": [
+             "Crunch. I worked two years of long weeks on Hollow Crown "
+             "and learned that tired artists make dull places. I plan "
+             "my work in fixed blocks and say early when a deadline is "
+             "at risk, which has made me a better freelancer and, I "
+             "hope, a calmer colleague.",
+         ]},
+        {"heading": "Outside work", "kind": "text", "weight": 6.6,
+         "step": 0.3, "paragraphs": [
+             "I sketch buildings on the train to Copenhagen, mostly "
+             "stairwells and entrances, because that is where a building "
+             "shows how it wants to be used. On Sundays I swim at "
+             "Ribersborg all year, and in winter the low sun over the "
+             "water is the best lighting lesson I know: it is never "
+             "more than one source, and it is never the same twice.",
+         ]},
+        {"heading": "Software I am learning", "kind": "text",
+         "weight": 6.9, "step": 0.3, "paragraphs": [
+             "I know Unreal and Blender deeply, and Twinmotion well. I "
+             "am now learning Corona and 3ds Max, which your job advert "
+             "names, with the evening course at the Malmö Yrkeshögskola; "
+             "by January I will have rebuilt two of my stills in them to "
+             "compare.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for considering a games artist for a real-world "
             "job. I would love to show you my reel and the library "

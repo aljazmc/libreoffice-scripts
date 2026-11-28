@@ -170,5 +170,41 @@ DOCUMENT = {
              "Take the month off before you need it.",
              "Write the devlog. It kept me going.",
          ]},
+        {"heading": "Week 23 · colours of the coast", "kind": "entries",
+         "weight": 5.0, "entries": [
+             {"title": "August 2023", "text": [
+                 "Went to Espinho with a sketchbook and a phone and "
+                 "picked colours from the sea at six in the morning and "
+                 "six in the evening. The palette of the coastal towns "
+                 "comes from those two days: eight blues, three sand "
+                 "colours and one orange for the lighthouse.",
+                 "Lesson: palettes from photos are dull; palettes from "
+                 "standing there are not."]},
+         ]},
+        {"heading": "Week 44 · cutting the dining car", "kind": "entries",
+         "weight": 5.3, "entries": [
+             {"title": "January 2024", "text": [
+                 "Cut the dining car, with its cooking game, after "
+                 "three weeks of work. It was fun for five minutes and "
+                 "then a chore. It hurt, but the game got shorter and "
+                 "better, and the art went into the menu screens.",
+                 "Lesson: write down why you cut something, so you do "
+                 "not add it back at two in the morning."]},
+         ]},
+        {"heading": "Week 99 · the first bug report in Japanese",
+         "kind": "entries", "weight": 5.6, "entries": [
+             {"title": "February 2025", "text": [
+                 "A player in Osaka sent a photo of her screen: the "
+                 "ticket stamp covered a line of text in Japanese. "
+                 "Fixed it that night with a translator on video call. "
+                 "She sent a drawing of the station afterwards, and it "
+                 "is still on my wall."]},
+         ]},
+        {"heading": "After launch", "kind": "bullets", "weight": 5.9,
+         "step": 0.1, "items": [
+             "Two free updates: a photo mode and a night-train mode.",
+             "A talk at Indie X about menus as level design.",
+             "Rest. A month of not drawing anything at all.",
+         ]},
     ],
 }

@@ -172,5 +172,44 @@ DOCUMENT = {
          "rows": [["Q1 2027", "£396k", "9", "£44.0k"],
                   ["Q2 2027", "£408k", "9", "£45.3k"],
                   ["Q3 2027", "£392k", "9", "£43.6k"]]},
+        {"heading": "Method", "kind": "text", "weight": 2.0, "step": 0.1,
+         "paragraphs": [
+             "Hours come from the timesheets everyone completes each "
+             "Friday. Available hours are contracted hours less bank "
+             "holidays; annual leave and sickness count as non-billable "
+             "time, so utilisation shows how the whole quarter was used.",
+             "Billable hours are hours booked to a project code with a "
+             "fee. Bid work, CPD, studio management and unrecoverable "
+             "redesign are booked to internal codes and count as "
+             "non-billable.",
+             "The target of 70 % is the studio average agreed in the "
+             "business plan: higher for project architects, lower for "
+             "the partners, who carry most of the management and "
+             "business development.",
+         ]},
+        {"heading": "Targets by role", "kind": "table", "weight": 2.3,
+         "step": 0.05,
+         "columns": [("Role", 2), ("Target", 1, "end"),
+                     ("Q3 actual", 1, "end"), ("People", 1, "end")],
+         "rows": [["Partners", "45 %", "43 %", "3"],
+                  ["Associate", "65 %", "62 %", "1"],
+                  ["Project architects", "80 %", "76 %", "3"],
+                  ["Technologist", "85 %", "84 %", "1"],
+                  ["Part 1 assistant", "75 %", "71 %", "1"]]},
+        {"heading": "Questions for the partners", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "Should bid work for the Kestrel Housing framework be "
+             "charged to a project code once the framework is won?",
+             "Is 70 % still the right studio target with three partners "
+             "doing more business development?",
+             "Do we bring in a contract technologist before or after the "
+             "Sandhill tender?",
+         ]},
+        {"heading": "Next report", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Covers", "Q4 2027, October to December"),
+             ("Timesheets due", "Friday 7 January 2028"),
+             ("Circulated", "to the partners by 14 January 2028"),
+         ]},
     ],
 }

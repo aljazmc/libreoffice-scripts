@@ -189,5 +189,52 @@ DOCUMENT = {
                      "Arena and gates": 3, "Arena": 1,
                      "Backstage": 0, "Arena and pit": 4},
           "header": 18, "labels": 0.16}]},
+        {"heading": "Shift patterns", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Pattern", 1.4), ("Hours", 1.6), ("Used by", 2.6)],
+         "rows": [["Early", "06:00 – 14:00", "site, catering, cleaning"],
+                  ["Day", "10:00 – 20:00", "stages, bars, stewards"],
+                  ["Late", "16:00 – 02:00", "stages, security, "
+                   "medical"],
+                  ["Night", "22:00 – 08:00", "security, cleaning, "
+                   "power"],
+                  ["Volunteer", "three six-hour shifts", "info points, "
+                   "recycling, campsite"]]},
+        {"heading": "Before you arrive", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Complete the online induction and the fire safety module.",
+             "Bring photo ID: wristbands are only given against it.",
+             "Steel toe-caps and hi-vis for build and break; the "
+             "festival provides hi-vis if you have none.",
+             "Check your first shift in the crew app the day before.",
+             "Park in the crew car park off Marsh Lane, not at the "
+             "public gates.",
+         ]},
+        {"heading": "Check-in", "kind": "text", "weight": 3.6,
+         "step": 0.1, "paragraphs": [
+             "Every crew member checks in at the crew office at Gate C "
+             "on their first day, between 07:00 and 21:00. You collect "
+             "your wristband, your meal tokens and your radio if your "
+             "role needs one, and you are shown the site map and the "
+             "emergency meeting points.",
+             "Leaving early or swapping a shift needs your department "
+             "lead's agreement in the app, so the roster always shows "
+             "who is on site.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Build", "12 – 15 July, putting the site up"),
+             ("Show", "16 – 18 July, the festival days"),
+             ("Break", "19 – 21 July, taking it down"),
+             ("Accreditation", "the zones your wristband opens"),
+         ]},
+        {"heading": "Food and rest", "kind": "bullets", "weight": 4.5,
+         "step": 0.1, "items": [
+             "Crew catering in the marquee behind Gate C, 06:00 to "
+             "02:00, two meals per shift.",
+             "Quiet rest tent with charging points, open all day.",
+             "Showers in crew camp, cleaned every four hours.",
+             "Water points at every stage and in crew camp.",
+         ]},
     ],
 }

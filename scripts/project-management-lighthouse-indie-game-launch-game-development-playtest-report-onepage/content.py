@@ -167,5 +167,37 @@ DOCUMENT = {
              "Success: 85 % finish island 3, under 10 % stuck on the "
              "foghorn.",
          ]},
+        {"heading": "Questions we asked", "kind": "bullets",
+         "weight": 2.0, "step": 0.1, "items": [
+             "What did you think the game was about after ten minutes?",
+             "Where did you feel lost or stuck?",
+             "What did you want to do that the game did not let you?",
+             "Would you buy it, and at what price?",
+         ]},
+        {"heading": "Players in their own words", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "“I stayed on the gallery watching the storm come in. Then "
+             "I forgot I had boats to save.”",
+             "“The foghorn puzzle made me feel stupid until it made me "
+             "feel clever.”",
+             "“I want a cat in the lighthouse.”",
+         ]},
+        {"heading": "What we did not change", "kind": "text",
+         "weight": 2.6, "paragraphs": [
+             "Some players asked for a faster day. We kept the length: "
+             "the quiet evenings are where the story is told, and the "
+             "players who finished rated them highest.",
+         ]},
+        {"heading": "Team", "kind": "tags", "weight": 3.0, "step": 0.1,
+         "items": [
+             ("Designer", "Sanne Visser"),
+             ("Analysis", "the designers and the producer"),
+             ("Recruiting", "the Steam playtest sign-ups"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Funnel", "how many players reached each point"),
+             ("Session", "one sitting of play"),
+         ]},
     ],
 }

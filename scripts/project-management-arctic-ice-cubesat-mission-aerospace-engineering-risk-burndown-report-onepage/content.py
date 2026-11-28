@@ -161,5 +161,59 @@ DOCUMENT = {
              ["T10", "Student team leaves after exams", "4", "PM"],
              ["T11", "Battery cells age in storage", "3", "Power"],
          ]},
+        {"heading": "How risks are managed", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Every risk has an owner, a score of likelihood times "
+             "consequence and a retirement plan: the test, analysis or "
+             "decision that will bring it down, and by when. The risk "
+             "board meets every two weeks and reviews the top five at "
+             "each meeting.",
+             "The burndown plan is the expected total score after each "
+             "planned retirement. Being above the plan line means "
+             "retirements are late or new risks have appeared faster "
+             "than expected.",
+             "A risk is retired when its likelihood falls to 1 or its "
+             "consequence no longer threatens the mission, and the "
+             "evidence is filed.",
+         ]},
+        {"heading": "New risks this period", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("ID", 0.6), ("Risk", 3), ("Score", 0.8, "end"),
+                     ("Owner", 1.4)],
+         "rows": [["T21", "Reaction wheel supplier change delays the "
+                   "flight units", "9", "AOCS lead"],
+                  ["T22", "Ground station antenna rotator wear before "
+                   "launch", "6", "ground segment"],
+                  ["T23", "Rideshare manifest change moves the launch",
+                   "8", "project manager"]]},
+        {"heading": "Watch list", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Export licence for the flight model: low likelihood, "
+             "but no workaround if it is late.",
+             "Key-person risk on flight software: one engineer holds "
+             "most of the knowledge; a second is being trained.",
+             "Solar array hinge springs: qualified by similarity only.",
+             "Frequency coordination for the downlink: filed, not yet "
+             "granted.",
+         ]},
+        {"heading": "Next report", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Covers", "CDR close-out to the test readiness review"),
+             ("Board", "every second Tuesday"),
+         ]},
+        {"heading": "Risk appetite", "kind": "text", "weight": 3.5,
+         "paragraphs": [
+             "As a university mission FROSTBYTE-1 accepts more technical "
+             "risk than a commercial satellite would, but not on the "
+             "science payload: any risk that could stop the altimeter "
+             "measuring ice thickness must be below a score of 10 "
+             "before shipping.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Score", "likelihood times consequence, 1 to 25"),
+             ("Retired", "no longer a threat, with evidence filed"),
+             ("Burndown", "the planned fall of the total score"),
+         ]},
     ],
 }

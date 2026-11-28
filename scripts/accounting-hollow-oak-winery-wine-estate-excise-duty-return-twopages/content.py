@@ -182,5 +182,44 @@ DOCUMENT = {
              ("Responsible person", "Clare Ashdown, 01273 555 0142"),
              ("Excise office", "Southern region, approval WK-DTB-00412"),
          ]},
+        {"heading": "How the duty is worked out", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Duty is charged on the litres of pure alcohol in the wine "
+             "released from bond, not on the litres of wine. Each wine's "
+             "litres are multiplied by its strength from the lab "
+             "certificate, then by the rate for its strength band.",
+             "As a small producer the estate claims small producer relief "
+             "on the first 4,500 litres of alcohol produced in the year, "
+             "which lowers the rate on every release; the relief is "
+             "worked out on the year's production estimate and trued up "
+             "in the March return.",
+             "Wine moved to another bonded warehouse, exported or "
+             "destroyed under supervision is not duty paid.",
+         ]},
+        {"heading": "Payment", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Method", "direct debit from the estate's account"),
+             ("Collected", "25 October 2027"),
+             ("Reference", "the warehouse number and the period"),
+             ("Late payment", "interest from the due date, and a penalty "
+                              "for repeated lateness"),
+         ]},
+        {"heading": "Cellar procedures", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "Every release is entered in the cellar book on the day it "
+             "leaves bond.",
+             "Stock in bond is counted in full each quarter and checked "
+             "against the cellar book.",
+             "Breakages over 20 litres are photographed and recorded "
+             "before disposal.",
+             "Strengths are taken from the lab certificate of each "
+             "bottling, not from the label.",
+         ]},
+        {"heading": "Calendar", "kind": "table", "weight": 2.9,
+         "step": 0.05,
+         "columns": [("Return", 1.6), ("Filed by", 1.6), ("Paid by", 1.6)],
+         "rows": [["October 2027", "15 Nov 2027", "25 Nov 2027"],
+                  ["November 2027", "15 Dec 2027", "27 Dec 2027"],
+                  ["December 2027", "15 Jan 2028", "25 Jan 2028"]]},
     ],
 }

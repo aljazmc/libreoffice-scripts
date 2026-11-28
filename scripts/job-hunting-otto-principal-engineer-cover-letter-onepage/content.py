@@ -156,6 +156,57 @@ DOCUMENT = {
              "I am happy to work remotely from Helsinki and to visit "
              "Oslo every month; the ferry is slow, and I like it.",
          ]},
+        {"heading": "An incident I learned from", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "In 2023 our backup verification found that backups for "
+             "0.3 % of databases at Kide had been silently incomplete "
+             "for nine days. Nothing was lost, because no one needed a "
+             "restore in that window, but it could have been the worst "
+             "week of the company's life. I led the response, wrote the "
+             "public postmortem and, the week after, started "
+             "restore-or-it-didnt-happen: a tool that proves a backup "
+             "by restoring it.",
+             "The lesson I took is that the most dangerous failures are "
+             "the quiet ones. I now ask of every system I review: how "
+             "would we know if this stopped working, and how long would "
+             "it take?",
+         ]},
+        {"heading": "On design documents", "kind": "text", "weight": 5.4,
+         "step": 0.3, "paragraphs": [
+             "I write a design document for anything that will take "
+             "more than two weeks or that other people will depend on. "
+             "They are short: the problem, the options I rejected and "
+             "why, what could go wrong, and how we will know it worked. "
+             "Most of the value is in the rejected options, because that "
+             "is where reviewers find the case I did not think of.",
+             "At Kide I introduced a weekly design review where anyone "
+             "can bring a document. Attendance is voluntary. It has run "
+             "for three years, and the juniors now bring more documents "
+             "than the seniors, which is the result I am proudest of.",
+         ]},
+        {"heading": "Mentoring", "kind": "text", "weight": 5.8,
+         "step": 0.3, "paragraphs": [
+             "A principal engineer is measured by the engineers around "
+             "them. I have mentored nine engineers at Kide and about as "
+             "many first-time contributors to pgshift, three of whom are "
+             "now co-maintainers. I try to give people problems slightly "
+             "too big for them, with a safety net they can see, and to "
+             "review their work quickly enough that they never wait on "
+             "me.",
+         ]},
+        {"heading": "On saying no", "kind": "text", "weight": 6.2,
+         "step": 0.3, "paragraphs": [
+             "Half of maintaining a tool is declining features politely. "
+             "pgshift has closed more feature requests than it has "
+             "merged, each with a reason and, where I could, a pointer "
+             "to a tool that does it better. Users have thanked me more "
+             "often for a clear no than for most of the yeses, and the "
+             "codebase is still small enough for a new maintainer to "
+             "read in a week.",
+             "I would bring the same habit to a product team: a short "
+             "list of things we will not do, written down and shared, "
+             "so that the things we do get our full attention.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Happy to walk you through pgshift's lock-safety checks, the "
             "upgrade system at Kide, or the tide tables I wrote on the "

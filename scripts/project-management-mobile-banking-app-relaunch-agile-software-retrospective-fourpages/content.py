@@ -189,5 +189,61 @@ DOCUMENT = {
         {"kind": "motto", "weight": 1.4, "min_pages": 4,
          "text": "Regardless of what we discover, we understand and truly "
                  "believe that everyone did the best job they could."},
+        {"heading": "What we said", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Start", 1.6), ("Stop", 1.6), ("Continue", 1.6)],
+         "rows": [["pairing on risky changes", "late scope changes "
+                   "without the PO", "demoing to the customer panel"],
+                  ["writing tests before fixes", "meetings in focus "
+                   "time", "compliance in refinement"],
+                  ["sharing on-call notes", "skipping the release "
+                   "checklist", "Friday tidy-up hour"]]},
+        {"heading": "Working agreements", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Focus time from 09:00 to 12:00, no meetings.",
+             "A change that touches payments has two reviewers.",
+             "Bugs from production go to the product owner first.",
+             "The sprint goal is read out at every stand-up.",
+         ]},
+        {"heading": "Next retro", "kind": "tags", "weight": 2.6,
+         "step": 0.1, "items": [
+             ("Date", "12 September"),
+             ("Facilitator", "a member of the Payments squad"),
+             ("Format", "sailboat: wind, anchors, rocks"),
+         ]},
+        {"heading": "Discussion notes", "kind": "text", "weight": 3.5,
+         "step": 0.1, "paragraphs": [
+             "Most of the hour went to the pending payments bug. The team "
+             "agreed it was right to pull it into the sprint, but not "
+             "how it happened: it arrived in a chat message on day four "
+             "and nobody asked the product owner first. Next time, any "
+             "change of scope goes through Mia, who decides with the "
+             "team what comes out.",
+             "The team was proud of the home screen speed work. Aisha "
+             "showed the profile of the old and new screens on a "
+             "five-year-old phone, and the squad asked for the same "
+             "check to run on every build.",
+             "Two people said meetings had crept back into the morning "
+             "focus time. The calendar rule is back, and the scrum master "
+             "will move the meetings that break it.",
+         ]},
+        {"heading": "Mood comments", "kind": "bullets", "weight": 3.8,
+         "step": 0.1, "items": [
+             "“Tired after the bug, happy with the demo.”",
+             "“Good sprint, too many meetings.”",
+             "“Proud of the speed work.”",
+         ]},
+        {"heading": "Thanks", "kind": "text", "weight": 4.5,
+         "paragraphs": [
+             "Thanks to the Payments squad for lending a tester for "
+             "three days during the bug, and to compliance for reading "
+             "the new copy within a day.",
+         ]},
+        {"heading": "Parking lot", "kind": "bullets", "weight": 4.8,
+         "step": 0.1, "items": [
+             "A shared test device library for the tribe.",
+             "Moving the stand-up to 09:45 on Mondays.",
+             "A design review slot every Wednesday.",
+         ]},
     ],
 }

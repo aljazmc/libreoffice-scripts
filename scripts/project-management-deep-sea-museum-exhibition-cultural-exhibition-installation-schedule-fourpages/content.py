@@ -180,5 +180,56 @@ DOCUMENT = {
              "Lighting focus late: two extra night shifts are booked "
              "provisionally for 3 and 4 May.",
          ]},
+        {"heading": "Deliveries", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Week", 0.6), ("What arrives", 2.8),
+                     ("Dock slot", 1.4)],
+         "rows": [["1", "Wall panels and plinths, 6 trucks",
+                   "07:00 – 10:00"],
+                  ["2", "Showcases for galleries I – III", "07:00 – 09:00"],
+                  ["3", "Showcases for galleries IV – VI", "07:00 – 09:00"],
+                  ["4", "Projectors, screens and lighting", "08:00 – 11:00"],
+                  ["5", "Loans in climate-controlled trucks",
+                   "by appointment"],
+                  ["6", "Graphics and the giant squid case",
+                   "by appointment"]]},
+        {"heading": "Daily routine", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "07:30 site briefing in the loading bay, with the day's "
+             "deliveries and hold points.",
+             "No work in galleries with loans present without a museum "
+             "technician.",
+             "16:00 clean-down; dust sheets on every open case.",
+             "17:00 progress note to the project manager.",
+         ]},
+        {"heading": "Health and safety", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "The museum's site rules apply to everyone on site. Every "
+             "contractor signs in, is inducted on their first day and "
+             "carries a pass. Work at height uses the museum's scissor "
+             "lifts with trained operators; ladders only for short "
+             "tasks.",
+             "Hot work needs a permit from the facilities manager and is "
+             "banned in galleries once objects are in.",
+         ]},
+        {"heading": "Snag process", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Recorded", "on tablets, with a photo and a location"),
+             ("Fixed by", "the trade responsible, within two days"),
+             ("Closed by", "the museum's technical manager"),
+         ]},
+        {"heading": "After opening", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "Snag week from 17 May, before 09:30 each day.",
+             "Couriers sign off the installed loans by 19 May.",
+             "Contractors' final accounts by 30 June.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Hold point", "a check that must be signed before work "
+                            "goes on"),
+             ("Snag", "a defect to put right before handover"),
+             ("Courier", "the lender's person who travels with a loan"),
+         ]},
     ],
 }

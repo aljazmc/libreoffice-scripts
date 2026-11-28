@@ -221,5 +221,34 @@ DOCUMENT = {
                  "deliverables, more than any other pair, which is why "
                  "they meet every Monday before the clinical design "
                  "authority."},
+        {"heading": "How to use the matrix", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Find the deliverable, then read across: the R does the "
+             "work, the A approves it and answers for it, the C is asked "
+             "before decisions and the I is told after. If a decision "
+             "is not covered, ask the programme manager, who adds it at "
+             "the next review.",
+         ]},
+        {"heading": "Common mistakes", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Two people accountable for one deliverable.",
+             "Consulting everyone, so decisions wait for days.",
+             "A responsible role with no time set aside for the work.",
+         ]},
+        {"heading": "Review", "kind": "bullets", "weight": 3.0,
+         "step": 0.1, "items": [
+             "The matrix is reviewed at every stage gate and after any "
+             "change of role holder.",
+             "Changes need the programme manager's approval and are "
+             "logged in the version history.",
+             "Every role holder confirms their letters in writing.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("R", "responsible: does the work"),
+             ("A", "accountable: approves and answers for it"),
+             ("C", "consulted before decisions"),
+             ("I", "informed after"),
+         ]},
     ],
 }

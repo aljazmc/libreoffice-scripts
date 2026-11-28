@@ -160,6 +160,24 @@ DOCUMENT = {
              "Wooden boats, bouldering, making spoons, and reading old "
              "carpentry manuals for ideas about software.",
          ]},
+        {"heading": "Project Details", "kind": "entries", "weight": 6.6,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Termin", "org": "2024 - now", "items": [
+                 "Booking for small workshops: site visits, reminders, "
+                 "calendar sync.",
+                 "React, TypeScript, Supabase; 140 tests in Vitest and "
+                 "Playwright.",
+                 "14 workshops pay a small monthly fee."]},
+             {"title": "Bakery website", "org": "2025", "items": [
+                 "Rebuilt a slow site to load in under a second on 3G.",
+                 "Online pre-orders for weekend bread."]},
+         ]},
+        {"heading": "Workshop Skills That Transfer", "kind": "bullets",
+         "weight": 6.8, "step": 0.1, "min_pages": 2, "items": [
+             "Reading drawings: from technical plans to Figma files.",
+             "Quoting jobs and keeping to them.",
+             "Talking to customers who are not sure what they want.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Meister Klaus Weber", "org": "Tischlerei Weber",

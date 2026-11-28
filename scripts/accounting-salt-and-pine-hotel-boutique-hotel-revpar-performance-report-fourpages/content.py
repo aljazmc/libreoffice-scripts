@@ -156,5 +156,53 @@ DOCUMENT = {
              "steps": [("Sep 2026", 225), ("Higher rate", 15),
                        ("Higher occupancy", 7), ("Packages", 3),
                        ("Sep 2027", None)]}]},
+        {"heading": "Segments explained", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Leisure transient", "individual guests on a holiday or "
+                                   "a short break"),
+             ("Packages", "rooms sold with dinner, spa or a festival "
+                          "ticket"),
+             ("Groups", "ten rooms or more: weddings, retreats, "
+                        "clubs"),
+             ("Corporate", "companies with an agreed rate"),
+         ]},
+        {"heading": "What we learned", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Rate, not occupancy, drove most of the gain: we sold "
+             "slightly fewer rooms than the market at a much higher "
+             "rate.",
+             "Direct bookings rose to a third of room nights, saving "
+             "commission.",
+             "Festival weekends sold out earliest; their minimum stay "
+             "of two nights worked.",
+             "January and February are still well behind the market.",
+         ]},
+        {"heading": "Plans for the winter", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "The new winter breaks, three nights for the price of two "
+             "with dinner, go on sale in October to fill January to "
+             "March without discounting the weekend rate.",
+             "We will test a midweek spa package with two of the "
+             "online travel agents and compare its net rate with "
+             "direct sales after eight weeks.",
+         ]},
+        {"heading": "Data sources", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "Our own figures from the property management system, net "
+             "of VAT and breakfast.",
+             "The competitive set from a monthly benchmarking report, "
+             "anonymised and averaged.",
+             "Pace from bookings on the books on 30 September.",
+         ]},
+        {"heading": "Distribution", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("To", "the general manager and the board"),
+             ("Next report", "October to December 2027, in January"),
+         ]},
+        {"heading": "Watch list", "kind": "bullets", "weight": 4.0,
+         "step": 0.1, "items": [
+             "A new 60-room hotel opens in Wells in spring 2028.",
+             "Commission rates of one online agent rise in January.",
+         ]},
     ],
 }

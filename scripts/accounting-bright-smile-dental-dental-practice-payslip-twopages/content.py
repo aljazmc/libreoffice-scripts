@@ -173,5 +173,62 @@ DOCUMENT = {
              "Uniform provided and laundered.",
              "Birthday off, on full pay.",
          ]},
+        {"heading": "Reading your payslip", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Gross pay", "everything you earned before deductions"),
+             ("Taxable pay", "gross pay less your pension, which is "
+                             "taken before tax"),
+             ("National Insurance", "8 % of what you earn over £1,048 "
+                                    "a month"),
+             ("Student loan", "9 % of what you earn over £2,274 a "
+                              "month, on plan 2"),
+             ("Net pay", "what is paid into your bank account"),
+             ("Employer costs", "paid by the practice and not taken "
+                                "from your pay"),
+         ]},
+        {"heading": "Overtime and allowances", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Saturday clinics are paid at time and a half, £21.30 an "
+             "hour, and are booked a month ahead on the rota. Overtime "
+             "worked after the 20th of the month is paid with the next "
+             "month's salary.",
+             "The CPD allowance of £40 a month is taxable and is paid "
+             "whether or not you attend a course that month. Your GDC "
+             "registration fee is paid by the practice each July.",
+         ]},
+        {"heading": "Changes coming", "kind": "bullets", "weight": 2.6,
+         "step": 0.1, "items": [
+             "A 3 % pay rise from October, to £14.63 an hour.",
+             "Pension contributions continue at 5 % from you and 3 % "
+             "from the practice; you can pay more at any time.",
+             "Your P60 for 2027/28 will be sent by 31 May 2028.",
+         ]},
+        {"heading": "If something looks wrong", "kind": "table",
+         "weight": 2.9, "step": 0.05,
+         "columns": [("Problem", 2.4), ("What to do", 3)],
+         "rows": [["Hours or overtime missing",
+                   "tell Hannah Price by the 5th; it is paid next month"],
+                  ["Tax code changed", "check the letter from HMRC, or "
+                   "call HMRC on 0300 200 3300"],
+                  ["Bank details changed", "update them on the staff "
+                   "portal before the 20th"],
+                  ["Student loan taken in error", "send your plan "
+                   "details; refunds come from the Student Loans "
+                   "Company"]]},
+        {"heading": "Your employment", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Started", "4 March 2024"),
+             ("Contract", "permanent, 35 hours a week"),
+             ("Notice", "one month either way"),
+             ("Annual leave year", "April to March"),
+             ("GDC registration", "renewed July 2027, paid by the "
+                                  "practice"),
+         ]},
+        {"heading": "Privacy", "kind": "text", "weight": 3.8,
+         "paragraphs": [
+             "Payroll records are kept for six years after you leave, as "
+             "HMRC requires, and shared only with HMRC, NEST and the "
+             "Student Loans Company.",
+         ]},
     ],
 }

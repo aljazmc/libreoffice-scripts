@@ -182,5 +182,34 @@ DOCUMENT = {
                                                  for r in ROWS],
                       "colors": ["bad" if r[7] == "Check" else 0
                                  for r in ROWS]}]}]},
+        {"heading": "How the reconciliation works", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Every fill-up on the Keyfuels statement is matched to the "
+             "truck's telematics: the tank level before and after, the "
+             "place and the time. Card litres are then compared with the "
+             "litres the engine used over the month, from the engine "
+             "data.",
+             "Differences within 2 % are accepted as meter and "
+             "temperature tolerance. Anything over is an exception and "
+             "is explained by the driver and the transport manager "
+             "before the statement is paid.",
+         ]},
+        {"heading": "Exception follow-up", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Truck", 1), ("Question", 2.6), ("Answer due", 1.2),
+                     ("Owner", 1)],
+         "rows": [["NB20", "Second fill at Doncaster on 14 Feb",
+                   "6 Mar", "L. Grant"],
+                  ["NB24", "Idling over 14 % of engine hours",
+                   "13 Mar", "driver trainer"]]},
+        {"heading": "Fuel saving programme", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "Speed limiters set to 53 mph on the long-distance fleet "
+             "from April.",
+             "Monthly coaching for the three drivers with the lowest "
+             "mpg.",
+             "Tyre pressures checked weekly by the yard team.",
+             "Bunkered fuel at the depot used for local work first.",
+         ]},
     ],
 }

@@ -224,5 +224,27 @@ DOCUMENT = {
              ["Spot checks on the wards", "Super users",
               "After go-live, first 48 hours"],
          ]},
+        {"heading": "Data owners", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Patients and encounters", "head of health records"),
+             ("Lab results", "laboratory manager"),
+             ("Medicines", "chief pharmacist"),
+             ("Appointments", "outpatients manager"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.3,
+         "step": 0.1, "items": [
+             ("Trial load", "a full migration into a test copy of "
+                            "Meridian"),
+             ("Rejected", "a record that failed a rule and was not "
+                          "loaded"),
+             ("Dress rehearsal", "the final load, timed as for the "
+                                 "cutover weekend"),
+         ]},
+        {"heading": "Next load", "kind": "text", "weight": 3.0,
+         "paragraphs": [
+             "The dress rehearsal on 17 – 18 October repeats the full "
+             "load with the cutover team, timed against the runbook. "
+             "Its report goes to the go / no-go meeting.",
+         ]},
     ],
 }

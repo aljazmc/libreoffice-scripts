@@ -195,5 +195,35 @@ DOCUMENT = {
                  {"label": "School visits", "value": 12, "status": 3,
                   "display": "12 · Northlight"},
              ]}]},
+        {"heading": "Next steps", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Step", 3), ("Date", 1.4)],
+         "rows": [["Steering group approval", "12 March"],
+                  ["Standstill letters to all bidders", "13 March"],
+                  ["End of standstill", "24 March"],
+                  ["Contract signed", "31 March"],
+                  ["Start on site, floor 9", "19 April"]]},
+        {"heading": "Feedback to unsuccessful bidders", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Each bidder gets its own scores and the winner's, by "
+             "criterion.",
+             "A call with the procurement lead is offered to each.",
+             "Comments refer to the bid as written, not to "
+             "presentations.",
+         ]},
+        {"heading": "Conflicts of interest", "kind": "text",
+         "weight": 3.6, "paragraphs": [
+             "Every panel member signed a declaration before reading "
+             "the bids. One member had worked with Cobalt five years "
+             "ago and declared it; the panel agreed it did not need "
+             "them to stand down.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.9,
+         "step": 0.1, "items": [
+             ("Standstill", "ten days after the decision before the "
+                            "contract is signed"),
+             ("Moderation", "the panel agreeing one score from each "
+                            "member's own"),
+         ]},
     ],
 }

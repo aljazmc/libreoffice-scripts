@@ -236,5 +236,39 @@ DOCUMENT = {
              "Any change that touches traffic is agreed with Highways "
              "before it is instructed.",
          ]},
+        {"heading": "Change by cause", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Cause", 2.6), ("Meaning", 3.4)],
+         "rows": [["Hidden condition", "found when the old paint or "
+                   "deck came off: corrosion, cracks, seized parts"],
+                  ["Client change", "the city asked for something not in "
+                   "the scope"],
+                  ["Design", "an error or a gap in the tender design"],
+                  ["Third party", "utilities, the port or the police "
+                   "changed what we could do"],
+                  ["Weather", "beyond the weather the contract allows "
+                   "for"]]},
+        {"heading": "Lessons for the next contract", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Survey more of the steel before tender: blast-cleaning "
+             "trial patches on each span would have found most of the "
+             "corrosion.",
+             "Agree rates for likely extra work, such as plating per "
+             "square metre, in the contract.",
+             "Give the project manager authority for small changes "
+             "under €25,000, to cut the time to decide.",
+             "Keep a weekly change meeting with the contractor from "
+             "the first week.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Compensation event", "NEC4's name for a change that may "
+                                    "entitle the contractor to more time "
+                                    "or money"),
+             ("Quotation", "the contractor's price and time for an "
+                           "event, within three weeks"),
+             ("Option C", "a target cost contract: savings and "
+                          "overruns are shared"),
+         ]},
     ],
 }

@@ -165,5 +165,41 @@ DOCUMENT = {
                            ("University", 3)],
               "center": ("18", "passes")},
          ]},
+        {"heading": "Changes since PDR", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Change", 2.8), ("Mass", 1, "end"),
+                     ("Power", 1, "end")],
+         "rows": [["Larger deployable solar array", "+0.31 kg",
+                   "+6.8 W"],
+                  ["Altimeter electronics redesign", "+0.12 kg",
+                   "+1.5 W"],
+                  ["Lighter structure, machined rails", "−0.18 kg", "—"],
+                  ["Second battery pack removed", "−0.24 kg", "—"],
+                  ["Reaction wheels from a new supplier", "+0.05 kg",
+                   "−0.4 W"]]},
+        {"heading": "How the budgets are kept", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Every item has a current best estimate and a margin set by "
+             "how mature it is: estimated, calculated, measured on a "
+             "model or weighed as flight hardware. The budgets are "
+             "updated at every design review and whenever an item is "
+             "weighed or its power measured.",
+             "The system margin is held by the systems engineer; "
+             "subsystems can draw on it only with a change request.",
+         ]},
+        {"heading": "Owners", "kind": "tags", "weight": 2.6, "step": 0.1,
+         "items": [
+             ("Mass budget", "Jonas Berg, systems engineer"),
+             ("Power budget", "electrical power subsystem lead"),
+             ("Review", "at CDR close-out and before shipping"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("CBE", "current best estimate"),
+             ("Margin", "the share added to the estimate for what is "
+                        "not yet known"),
+             ("Beta angle", "the angle between the orbit and the Sun"),
+             ("Duty cycle", "the share of time a unit is switched on"),
+         ]},
     ],
 }

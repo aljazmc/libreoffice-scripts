@@ -176,5 +176,50 @@ DOCUMENT = {
              ("Reviewed by", "Tom Rowe, finance director"),
              ("Adviser", "Penhallow & Co, chartered accountants"),
          ]},
+        {"heading": "How the return is prepared", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Step", 0.6), ("What", 3.4), ("Who", 1.2)],
+         "rows": [["1", "Close the sales and purchase ledgers for "
+                   "October", "finance team"],
+                  ["2", "Reconcile marketplace sales to their payout "
+                   "reports", "finance team"],
+                  ["3", "Check zero-rated children's clothing against "
+                   "the product list", "N. Okafor"],
+                  ["4", "Review imports against the postponed VAT "
+                   "statements", "N. Okafor"],
+                  ["5", "Submit through the accounting software and "
+                   "save the receipt", "N. Okafor"]]},
+        {"heading": "Points to note", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Marketplace sales to UK customers are taxed by Tidewear, "
+             "not by the marketplace, because the goods ship from our "
+             "own warehouse.",
+             "Bad debt relief is claimed on a stockist's invoice more "
+             "than six months overdue and written off.",
+             "Postage charged to customers follows the VAT of the goods "
+             "it carries.",
+             "The next return, period 11/27, is due on 7 March 2028.",
+         ]},
+        {"heading": "Records", "kind": "text", "weight": 2.6,
+         "paragraphs": [
+             "Digital records and the links between the ledgers and the "
+             "return are kept for six years, as Making Tax Digital "
+             "requires.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Output VAT", "VAT charged on sales, box 1"),
+             ("Input VAT", "VAT reclaimed on purchases, box 4"),
+             ("Postponed VAT", "import VAT declared on the return "
+                               "instead of paid at the border"),
+             ("Making Tax Digital", "the rule that VAT records are "
+                                    "kept and filed digitally"),
+         ]},
+        {"heading": "Reviewed", "kind": "tags", "weight": 4.0,
+         "step": 0.1, "items": [
+             ("Prepared", "finance team, 24 November 2027"),
+             ("Reviewed", "Nadia Okafor, 28 November 2027"),
+             ("Submitted", "29 November 2027, receipt saved"),
+         ]},
     ],
 }

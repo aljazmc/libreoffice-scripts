@@ -188,5 +188,52 @@ DOCUMENT = {
                                         + FG_OPENING),
                              k(-RAW_CLOSING - WIP_CLOSING - FG_CLOSING)],
                    "style": "total"}]},
+        {"heading": "Year in review", "kind": "bullets", "weight": 2.0,
+         "step": 0.1, "items": [
+             "3,420 bicycles made, 6 % more than in 2026, with the same "
+             "workforce.",
+             "Steel and groupset prices rose early in the year; most of "
+             "the rise was passed on to dealers in the April price list.",
+             "Finished stock rose to £246,500 ahead of the spring season, "
+             "as planned.",
+             "Direct labour was 24 % of the cost of production, down from "
+             "26 %.",
+         ]},
+        {"heading": "Cost of production by element", "kind": "table",
+         "weight": 2.3, "step": 0.05,
+         "columns": [("Element", 2.4), ("£", 1, "end"),
+                     ("Per bike", 1, "end"), ("Share", 1, "end")],
+         "rows": [["Raw materials used", "£1,395,100", "£408", "52 %"],
+                  ["Carriage inwards", "£38,600", "£11", "1 %"],
+                  ["Direct labour", "£642,300", "£188", "24 %"],
+                  ["Factory overheads", "£594,400", "£174", "22 %"],
+                  ["Change in work in progress", "-£9,300", "-£3", "0 %"],
+                  {"cells": ["Cost of production", "£2,661,100", "£778",
+                             "100 %"], "style": "total"}]},
+        {"heading": "Accounting policies", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "Factory overheads are those of the works in Shrewsbury: "
+             "rent, power, maintenance, supervision and the depreciation "
+             "of the plant. Selling and administration costs are charged "
+             "in the profit and loss account and not added to stock.",
+             "Plant is depreciated over eight years on a straight line; "
+             "jigs and tooling over three.",
+         ]},
+        {"heading": "Looking ahead", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("2028 volume", "3,700 bicycles, with the welding cell"),
+             ("Materials", "groupsets hedged for 600 units"),
+             ("Labour", "pay award of 4 % from April"),
+         ]},
+        {"heading": "Factory overheads", "kind": "table", "weight": 3.5,
+         "step": 0.05,
+         "columns": [("£", 2.6), ("2027", 1, "end")],
+         "rows": [["Rent and rates of the works", "£148,200"],
+                  ["Power and gas", "£96,700"],
+                  ["Supervision and quality", "£164,300"],
+                  ["Maintenance and consumables", "£82,600"],
+                  ["Depreciation of plant", "£102,600"],
+                  {"cells": ["Factory overheads", "£594,400"],
+                   "style": "total"}]},
     ],
 }

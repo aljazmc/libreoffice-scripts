@@ -168,5 +168,57 @@ DOCUMENT = {
          "text": "the croissant price rises by 3 cents from 1 December, "
                  "the first change in eighteen months, after two butter "
                  "price rises from the creamery."},
+        {"heading": "Ordering", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Standing order", "changed by 14:00 the day before "
+                                "delivery"),
+             ("Extra orders", "by phone or in the app, before 14:00"),
+             ("Delivery window", "05:30 to 07:00, Tuesday to Sunday"),
+             ("Bank holidays", "deliveries the day before, with a "
+                               "double order"),
+             ("Contact", "the wholesale desk, 09:00 to 15:00"),
+         ]},
+        {"heading": "Our flour and our bread", "kind": "text",
+         "weight": 2.3, "step": 0.1, "paragraphs": [
+             "Every loaf is made with organic flour stone-milled at "
+             "Ashby Mill, levain from the mother starter we have kept "
+             "since 2014, sea salt and water. Sourdough proves for 18 "
+             "hours before it is baked.",
+             "Pastries are laminated by hand with cultured butter from "
+             "a dairy in the valley. Nothing has preservatives, so the "
+             "bread is best on the day and makes excellent toast on the "
+             "second.",
+         ]},
+        {"heading": "Credits and returns", "kind": "bullets",
+         "weight": 2.6, "step": 0.1, "items": [
+             "Missing or damaged items are credited on the next invoice "
+             "if reported by 10:00 on the day of delivery.",
+             "Unsold bread is not taken back, but we can lower a "
+             "standing order at a day's notice.",
+             "A credit note is issued for every correction, with its "
+             "own number.",
+         ]},
+        {"heading": "Allergens", "kind": "text", "weight": 2.9,
+         "paragraphs": [
+             "All products contain gluten and are made in a bakery that "
+             "handles milk, eggs, nuts and sesame. The full allergen "
+             "sheet for each product is on the wholesale portal, and "
+             "must be shown to your customers on request.",
+         ]},
+        {"heading": "Your account", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Account", "HC-014, Harbour Café"),
+             ("Credit limit", "€6,000"),
+             ("Terms", "14 days"),
+             ("Statements", "monthly, by email"),
+         ]},
+        {"heading": "Christmas deliveries", "kind": "table",
+         "weight": 4.0, "step": 0.05,
+         "columns": [("Date", 1.6), ("Delivery", 3)],
+         "rows": [["Wed 24 Dec", "as usual, double bread order"],
+                  ["Thu 25 Dec", "closed"],
+                  ["Fri 26 Dec", "closed"],
+                  ["Sat 27 Dec", "as usual"],
+                  ["Thu 1 Jan", "closed"]]},
     ],
 }

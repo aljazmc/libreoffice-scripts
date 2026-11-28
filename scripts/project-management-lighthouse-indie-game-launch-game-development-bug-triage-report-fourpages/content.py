@@ -173,5 +173,45 @@ DOCUMENT = {
           "series": [{"name": "Crashes", "color": "bad", "area": True,
                       "values": [9.4, 7.8, 5.6, 4.1, 3.3, 2.6, 1.9,
                                  1.4]}]}]},
+        {"heading": "Severity levels", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Level", 0.6), ("Means", 3), ("Target", 1.6)],
+         "rows": [["A", "crash, save loss, blocked progress, fails "
+                   "certification", "0 at release"],
+                  ["B", "serious, a player would notice and complain",
+                   "under 20"],
+                  ["C", "minor: visual, text or audio glitches",
+                   "fix if time"],
+                  ["D", "polish and wishes", "after launch"]]},
+        {"heading": "Where the bugs come from", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "External QA at the publisher, about half of all reports.",
+             "The team's own play sessions every Friday afternoon.",
+             "Beta players through the in-game bug button.",
+             "Crash reports sent automatically from the PC builds.",
+         ]},
+        {"heading": "Risks to the date", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "The six A bugs are understood and have owners; only the "
+             "save corruption on Switch is not yet reproduced reliably. "
+             "If it is still open on 5 January, the team will ship the "
+             "release candidate with the cloud save disabled on Switch "
+             "and fix it in the day-one patch.",
+         ]},
+        {"heading": "Fix rate", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Week", 1), ("Opened", 1, "end"),
+                     ("Fixed", 1, "end"), ("Open at end", 1, "end")],
+         "rows": [["46", "58", "49", "201"],
+                  ["47", "61", "55", "207"],
+                  ["48", "45", "61", "191"],
+                  ["49", "44", "71", "164"]]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("RC", "release candidate: the build sent for "
+                    "certification"),
+             ("Certification", "the platform holders' checks before "
+                               "release"),
+         ]},
     ],
 }

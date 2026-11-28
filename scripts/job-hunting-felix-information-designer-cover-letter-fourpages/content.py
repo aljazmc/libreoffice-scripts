@@ -179,6 +179,62 @@ DOCUMENT = {
              "slows it down?",
              "Who decides what not to say?",
          ]},
+        {"heading": "A project I am proud of", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "In 2025 one of the cantonal health departments asked me "
+             "for a film about heat. Their brief listed eleven facts. I "
+             "asked to spend a morning at a care home in Winterthur "
+             "first, and came back with one: older people do not feel "
+             "thirsty, so they must drink before they are. The film "
+             "became thirty seconds of a glass filling on a kitchen "
+             "table while the thermometer outside climbs, with a single "
+             "line of text at the end.",
+             "The department showed it in pharmacies and on the screens "
+             "of the regional trains. Calls to their heat line from "
+             "relatives doubled in the first week of July, and the "
+             "nursing service asked for a version in Albanian and "
+             "Portuguese, which I made in two days because the film had "
+             "almost no words to translate.",
+         ]},
+        {"heading": "How I work with experts", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Most of my best work has started with a disagreement with "
+             "a scientist. Epidemiologists want every caveat on the "
+             "screen; viewers need one idea they can act on. I have "
+             "learned to treat the caveats as a second layer rather "
+             "than a compromise: the main film says what to do, and a "
+             "page on the website, or a longer cut for doctors, carries "
+             "the uncertainty and the sources.",
+             "I bring the experts in early, show them sketches rather "
+             "than finished frames, and ask them to mark what is wrong "
+             "rather than what they would add. It makes the reviews "
+             "shorter and the films more accurate.",
+         ]},
+        {"heading": "What I would do in my first months", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "I would start by listening: sitting with the colleagues "
+             "who answer the public's questions, reading what people "
+             "send in, and "
+             "going through the Institute's materials with the "
+             "audiences they are meant for. I suspect that a handful of "
+             "recurring questions explain most of the calls, and that "
+             "each of them deserves one clear picture.",
+             "Then I would like to build a small library of reusable "
+             "pieces, in the three national languages: icons, chart "
+             "templates and short animated loops that colleagues can "
+             "put together quickly when a new campaign is needed, "
+             "without waiting for a designer each time.",
+         ]},
+        {"heading": "What I am still learning", "kind": "text",
+         "weight": 6.2, "step": 0.3, "paragraphs": [
+             "I have worked mostly on short pieces with tight deadlines. "
+             "Your campaigns run for months, with evaluation built in, "
+             "and I want to learn how to design for that: testing "
+             "versions with real audiences, reading the results honestly "
+             "and changing course. The CAS in health communication gave "
+             "me the methods; I have not yet used them on a campaign of "
+             "your size.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for your time. I would be glad to show you the "
             "pandemic charts, the heat wave animation and, if you are "

@@ -198,5 +198,21 @@ DOCUMENT = {
              ("sensing", "depth cameras, LiDAR, chest bands, river "
                          "gauges"),
          ]},
+        {"heading": "how a sketch becomes a piece", "kind": "entries",
+         "weight": 5.0, "step": 0.3, "inner": 0.05, "entries": [
+             {"title": "1 · a question", "text": [
+                 "One sentence, written at the top of the file. If I "
+                 "cannot write it, I am not ready to code."]},
+             {"title": "2 · two hundred lines", "text": [
+                 "The smallest program that answers it, usually in one "
+                 "night. Ugly is fine; slow is fine."]},
+             {"title": "3 · a stranger", "text": [
+                 "Someone who has never seen it tries it while I keep "
+                 "quiet. If they do not understand in thirty seconds, "
+                 "back to step 2."]},
+             {"title": "4 · a soak test", "text": [
+                 "72 hours running in the studio with logs. Most "
+                 "sketches die here, and that is the point."]},
+         ]},
     ],
 }

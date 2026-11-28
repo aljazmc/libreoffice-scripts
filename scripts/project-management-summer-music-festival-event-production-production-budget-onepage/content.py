@@ -187,5 +187,30 @@ DOCUMENT = {
              ["Bars operator", "none", "Takes 22 % of bar sales",
               "Minimum guarantee of €480k"],
          ]},
+        {"heading": "Income lines", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Line", 2.6), ("2027 budget", 1, "end"),
+                     ("Share", 1, "end")],
+         "rows": [["Tickets", "€3.72m", "75 %"],
+                  ["Bars", "€0.62m", "13 %"],
+                  ["Sponsorship", "€0.33m", "7 %"],
+                  ["Traders' pitch fees", "€0.18m", "4 %"],
+                  ["Merchandise", "€0.10m", "2 %"]]},
+        {"heading": "How the budget is controlled", "kind": "bullets",
+         "weight": 3.3, "step": 0.1, "items": [
+             "Each department lead owns their line and approves its "
+             "orders.",
+             "Orders over €25,000 need the festival director as well.",
+             "Contingency is released only by the director, with a "
+             "note to the board.",
+             "Actuals against budget are reported to the board every "
+             "month until the accounts close.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.6,
+         "step": 0.1, "items": [
+             ("Margin", "income less costs, before tax"),
+             ("Contingency", "money held for what nobody planned"),
+             ("Break-even", "the tickets that cover every cost"),
+         ]},
     ],
 }

@@ -226,5 +226,42 @@ DOCUMENT = {
               "note": "+€0.2m, longer ageing"},
              {"label": "Cash", "value": "€162k", "status": "warn",
               "note": "−€79k after barrels"}]}]},
+        {"heading": "The year in brief", "kind": "bullets", "weight": 2.0,
+         "step": 0.1, "items": [
+             "The 2026 vintage was the largest yet, so wine stock and the "
+             "creditors for bottles and barrels both rose at the year "
+             "end.",
+             "The vineyard was revalued by an independent agent; the "
+             "gain went to the revaluation reserve, not to profit.",
+             "The bank loan was repaid on schedule and the overdraft was "
+             "not used after March.",
+             "No dividend was paid: profits stay in the business while "
+             "the sparkling wines age on lees.",
+         ]},
+        {"heading": "Accounting policies", "kind": "text", "weight": 2.3,
+         "step": 0.1, "paragraphs": [
+             "The financial statements are prepared under FRS 102, the "
+             "financial reporting standard for small and medium-sized "
+             "companies, on the historical cost basis except for the "
+             "vineyard land, which is carried at valuation.",
+             "Vines are bearer plants and depreciated over 30 years from "
+             "their first commercial harvest. Wine stock includes the "
+             "cost of growing the grapes, so it rises each year the "
+             "sparkling wines stay in the cellar.",
+             "Amounts are in euros because most sales and the bank loan "
+             "are in euros.",
+         ]},
+        {"heading": "Commitments", "kind": "table", "weight": 2.6,
+         "step": 0.05,
+         "columns": [("Commitment", 3), ("€ thousands", 1, "end")],
+         "rows": [["Oak barrels for the 2027 vintage", "31.8"],
+                  ["Fifth gyropalette, ordered June 2027", "38.0"],
+                  ["Glass for 2028 bottling", "46.5"],
+                  ["Lease of the tasting room", "18.0 a year"]]},
+        {"heading": "Auditor", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Firm", "Weald & Downs Audit LLP"),
+             ("Opinion", "unqualified, 18 October 2027"),
+         ]},
     ],
 }

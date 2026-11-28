@@ -181,5 +181,43 @@ DOCUMENT = {
          "min_pages": 4, "text": "Take the final investment decision: the "
          "project clears the hurdle in every scenario but the combined "
          "downside, and secures 40 % of our 2030 target."},
+        {"heading": "Financial case in figures", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Measure", 2.6), ("Base case", 1.4, "end")],
+         "rows": [["Capacity", "1,200 MW"],
+                  ["Capital expenditure", "€3.9bn"],
+                  ["Expected output a year", "about 5.1 TWh"],
+                  ["Capacity factor", "about 48 %"],
+                  ["Operating life", "30 years"]]},
+        {"heading": "What the board is asked to approve", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "The final investment decision and the capital budget.",
+             "Signing the turbine, foundation and cable contracts.",
+             "The financing plan and the guarantees it needs.",
+             "The execution organisation and its first-year budget.",
+         ]},
+        {"heading": "If the board does not decide in May", "kind": "text",
+         "weight": 2.6, "paragraphs": [
+             "The turbine slot reservation expires at the end of June, "
+             "and the next slots are two years later. A delay of a year "
+             "would also move the first power past the grid connection "
+             "date and its guaranteed capacity.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("FID", "final investment decision"),
+             ("NPV", "net present value at the group's hurdle rate"),
+             ("CfD", "contract for difference, a fixed price for the "
+                     "power"),
+         ]},
+        {"heading": "Benefits to the region", "kind": "bullets",
+         "weight": 4.5, "step": 0.1, "items": [
+             "About 1,100 jobs during construction and 120 for the life "
+             "of the wind farm.",
+             "An operations base in Eastport, with a training programme "
+             "for local technicians.",
+             "A community fund of €1.5m a year from first power.",
+             "Survey data shared with the marine research institute.",
+         ]},
     ],
 }

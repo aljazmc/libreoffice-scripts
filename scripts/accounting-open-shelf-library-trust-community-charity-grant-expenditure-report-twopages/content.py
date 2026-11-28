@@ -150,5 +150,45 @@ DOCUMENT = {
               "series": [{"name": "Visits", "values": [9_810, 2_140,
                                                        6_690]}]},
          ]},
+        {"heading": "Activities this year", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Activity", 2.4), ("Planned", 1, "end"),
+                     ("Delivered", 1, "end")],
+         "rows": [["After-school reading sessions", "320", "344"],
+                  ["Summer reading challenge sign-ups", "900", "1,240"],
+                  ["Homework club places a week", "60", "52"],
+                  ["Family story mornings", "48", "45"],
+                  ["Volunteers trained", "30", "36"]]},
+        {"heading": "Risks for year 3", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "Westfield opens later than planned: fit-out is booked and "
+             "the room opens in May.",
+             "Volunteer numbers drop in exam season; two paid sessional "
+             "staff cover the gaps.",
+             "Book prices rise: the trust has a three-year agreement "
+             "with its supplier.",
+         ]},
+        {"heading": "Request to the foundation", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "We ask the foundation to agree that the £49,000 not spent "
+             "in year 2 is carried forward into year 3, for the "
+             "Westfield fit-out and its first year of staffing. No "
+             "change to the total grant is asked for.",
+             "The final report, with the evaluation by the university's "
+             "education department, will follow in May 2028.",
+         ]},
+        {"heading": "Evaluation", "kind": "bullets", "weight": 3.5,
+         "step": 0.1, "items": [
+             "Reading ages tested at the start and end of each term for "
+             "children who come weekly.",
+             "A short survey of parents in March each year.",
+             "Visits counted by the door sensors in each room.",
+             "Teachers at three partner schools interviewed in June.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.8,
+         "step": 0.1, "items": [
+             ("Grant holder", "Sophie Marlowe, director"),
+             ("Finance", "Raj Patel, treasurer"),
+         ]},
     ],
 }

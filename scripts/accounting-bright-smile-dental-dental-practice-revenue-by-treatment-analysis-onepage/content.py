@@ -193,5 +193,51 @@ DOCUMENT = {
                         ("Plan accepted", 145),
                         ("Treatment completed", 131),
                         ("Joined a membership plan", 88)]}]},
+        {"heading": "Fees and costs per treatment", "kind": "table",
+         "weight": 2.0, "step": 0.05,
+         "columns": [("Treatment", 2), ("Chair minutes", 1, "end"),
+                     ("Lab and materials", 1, "end"),
+                     ("Chair cost", 1, "end")],
+         "rows": [["Check-up", "20", "£2", "£53"],
+                  ["Hygiene visit", "30", "£4", "£80"],
+                  ["Filling, composite", "45", "£12", "£120"],
+                  ["Root canal, molar", "90", "£35", "£240"],
+                  ["Crown", "75", "£180", "£200"],
+                  ["Implant, placed and restored", "150", "£760", "£400"],
+                  ["Aligners, full course", "180", "£1,150", "£480"]]},
+        {"heading": "Questions for the dentists' meeting", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Do we move the hygiene fee to £75 in January, in line with "
+             "the local average?",
+             "Should check-ups for plan patients be booked in a block on "
+             "Monday mornings to free afternoon chairs?",
+             "Is a second implant day worth the extra nurse cover?",
+             "Which treatments should the website promote this winter?",
+         ]},
+        {"heading": "Limits of the analysis", "kind": "text",
+         "weight": 2.6, "step": 0.1, "paragraphs": [
+             "Chair time is charged at one rate, £160 an hour, for every "
+             "surgery; the implant surgery costs more to equip, so its "
+             "margins are a little flattering.",
+             "NHS treatment is left out: its income is a fixed contract "
+             "paid in units, and comparing it fee by fee would mislead. "
+             "Plan patients are counted at the fees they would have paid "
+             "as private patients.",
+         ]},
+        {"heading": "Next steps", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("November", "fee list review with the associates"),
+             ("December", "decide on the second implant day"),
+             ("January", "new fees in the practice software and on the "
+                         "website"),
+         ]},
+        {"heading": "Recall intervals", "kind": "table", "weight": 3.5,
+         "step": 0.05,
+         "columns": [("Patient group", 2.6), ("Check-up", 1),
+                     ("Hygiene", 1)],
+         "rows": [["Adults, low risk", "12 months", "12 months"],
+                  ["Adults, gum disease", "6 months", "3 months"],
+                  ["Children", "6 months", "—"],
+                  ["Implant patients", "6 months", "4 months"]]},
     ],
 }

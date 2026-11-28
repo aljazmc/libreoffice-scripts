@@ -188,5 +188,24 @@ DOCUMENT = {
                              "scores improved."),
              ]},
          ]},
+        {"heading": "How I write an entry", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "Before I build anything I write one sentence that the "
+             "prototype could prove wrong, and the smallest test that "
+             "would do it. After the test I write the verdict in one "
+             "word: keep, change or kill. I never edit an entry after "
+             "the verdict, even when I am embarrassed by it.",
+             "The log has 63 entries. Twenty-one were killed, and four "
+             "of those would have saved Halo XR if I had believed them "
+             "sooner.",
+         ]},
+        {"heading": "Prototypes I still want to build", "kind": "bullets",
+         "weight": 5.3, "step": 0.1, "items": [
+             "A tracked ultrasound probe for central line training.",
+             "A theatre team mode, where a scrub nurse and a resident "
+             "practise the same procedure together.",
+             "A ten-minute warm-up for surgeons before the first case of "
+             "the day.",
+         ]},
     ],
 }

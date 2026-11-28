@@ -192,6 +192,21 @@ DOCUMENT = {
              "modular synthesizers and fixing other people's broken "
              "lamps.",
          ]},
+        {"heading": "Workshops", "kind": "bullets", "weight": 6.6,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Creative coding for science teachers, a five-day course, "
+             "2025: 24 teachers from 18 schools.",
+             "Light and code for teenagers, summer school, 2023 and "
+             "2024.",
+             "TouchDesigner for theatre technicians, 2022.",
+         ]},
+        {"heading": "How I Build", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "72-hour soak test in the studio before every install.",
+             "A watchdog, a remote log and a hidden reset on every "
+             "piece.",
+             "A one-page manual for the technicians who keep it running.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Tanja Rihtar", "org": "Festival of Lights",

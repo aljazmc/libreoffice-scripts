@@ -205,5 +205,49 @@ DOCUMENT = {
                "status": 1, "note": "covered by the credit"},
               {"label": "Expected", "value": "Jun 2027", "status": 2,
                "note": "about 40 days after filing"}]}]},
+        {"heading": "N · Costs left out", "kind": "table", "weight": 2.0, "min_pages": 4,
+         "step": 0.05, "min_pages": 2,
+         "columns": [("Cost", 2.4), ("Amount", 1, "end"),
+                     ("Why left out", 2.4)],
+         "rows": [["Sales engineers' time", "£148,200",
+                   "customer support, not R&D"],
+                  ["Office rent", "£96,000", "not a qualifying cost"],
+                  ["Routine bug fixes", "£71,500",
+                   "no technological uncertainty"],
+                  ["Product design research", "£38,900",
+                   "about users, not technology"]]},
+        {"heading": "O · Timetable", "kind": "tags", "weight": 2.3, "min_pages": 4,
+         "step": 0.1, "items": [
+             ("Claim notification", "sent to HMRC 12 May 2026"),
+             ("CT600 filed", "with this claim, by 31 December 2027"),
+             ("Credit expected", "within 40 days of filing"),
+             ("Enquiry window", "12 months from the filing date"),
+         ]},
+        {"heading": "P · Glossary", "kind": "tags", "weight": 2.6, "min_pages": 4,
+         "step": 0.1, "min_pages": 4, "items": [
+             ("RDEC", "the R&D expenditure credit, 20 % of qualifying "
+                      "spend, taxable"),
+             ("Qualifying expenditure", "staff, contractors, software "
+                                        "and cloud costs of R&D "
+                                        "projects"),
+             ("Externally provided workers", "contractors, counted at "
+                                             "65 % of their cost"),
+         ]},
+        {"heading": "Q · Next year's claim", "kind": "bullets", "min_pages": 4,
+         "weight": 3.5, "step": 0.1, "items": [
+             "Timesheets by project from January 2027, replacing the "
+             "quarterly surveys.",
+             "Cloud costs tagged by project in the billing console.",
+             "A short technical log kept for each project, month by "
+             "month.",
+             "Contractor agreements to name the R&D project they work "
+             "on.",
+         ]},
+        {"heading": "R · Contacts", "kind": "tags", "weight": 3.8, "min_pages": 4,
+         "step": 0.1, "items": [
+             ("Company", "Tomás Lind, CFO"),
+             ("Adviser", "Fenwick Tax LLP, R&D team"),
+             ("Competent professional", "the head of data science"),
+         ]},
     ],
 }

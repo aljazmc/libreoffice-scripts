@@ -185,5 +185,30 @@ DOCUMENT = {
              "children who can find themselves, and pictures made by "
              "people who are paid and credited properly.",
          ]},
+        {"heading": "On reading aloud", "kind": "text", "weight": 5.0,
+         "step": 0.3, "paragraphs": [
+             "A picture book is performed, not read. I test every "
+             "spread by reading it aloud to a child, or failing that to "
+             "my neighbour's dog, and I watch where the eyes go while "
+             "the words are spoken. If a picture repeats the words, it "
+             "is wasting the page; if it says something the words do "
+             "not, the child will find it, usually before the adult.",
+         ]},
+        {"heading": "On kitchens", "kind": "text", "weight": 5.2,
+         "step": 0.3, "paragraphs": [
+             "People ask why there are so many kitchens in my books. "
+             "Kitchens are where children watch adults work, where "
+             "families argue and make up, and where most of the world's "
+             "stories are told. They are also full of things to draw: "
+             "steam, jars, a dog under the table, a grandmother's hands.",
+         ]},
+        {"heading": "Commissions I turned down", "kind": "bullets",
+         "weight": 5.4, "step": 0.1, "items": [
+             "A series that wanted every child to have the same face.",
+             "A book that asked me to trace my own earlier work for a "
+             "lower fee.",
+             "A cover that would have been finished by an image "
+             "generator.",
+         ]},
     ],
 }

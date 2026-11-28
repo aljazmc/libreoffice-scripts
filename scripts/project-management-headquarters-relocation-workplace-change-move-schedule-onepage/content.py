@@ -155,5 +155,11 @@ DOCUMENT = {
              ("Movers", "Harbour Removals, 0800 555 0167"),
              ("Building", "Wharf Street reception, ext. 1000"),
          ]},
+        {"heading": "Contingency", "kind": "bullets", "weight": 3.0,
+         "step": 0.1, "items": [
+             "A spare weekend after each wave if a floor is not signed "
+             "off.",
+             "Crates for 200 extra people in store.",
+         ]},
     ],
 }

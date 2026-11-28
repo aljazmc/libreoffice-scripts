@@ -198,5 +198,56 @@ DOCUMENT = {
              ["D-14", "Ground segment ready", "Aug 27"],
              ["D-16", "Level 2 sea-ice thickness product", "L+3 mo"],
          ]},
+        {"heading": "Work package example", "kind": "entries",
+         "weight": 2.0, "step": 0.3, "inner": 0.05, "entries": [
+             {"title": "1.2.1 Radar altimeter", "dates": "owner: partner "
+              "institute", "fields": [
+                 ("Deliverable", "flight altimeter, tested and "
+                                 "calibrated"),
+                 ("Inputs", "payload requirements, interface control "
+                            "document"),
+                 ("Done when", "acceptance test report signed and the "
+                               "unit delivered to integration"),
+                 ("Effort", "about a fifth of the mission's "
+                            "person-months")]},
+             {"title": "1.5 Assembly, integration and test", "fields": [
+                 ("Deliverable", "the flight model, ready to ship"),
+                 ("Inputs", "every subsystem's flight unit"),
+                 ("Done when", "the flight acceptance review passes")]},
+         ]},
+        {"heading": "How the WBS is used", "kind": "bullets",
+         "weight": 2.4, "step": 0.1, "items": [
+             "Cost and time are booked to work packages, so the "
+             "monthly report shows each one against its budget.",
+             "The schedule has one summary task per package.",
+             "Risks and changes name the packages they affect.",
+             "A new package needs the project manager's approval and a "
+             "new revision of this document.",
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 2.7,
+         "step": 0.1, "items": [
+             ("WBS", "work breakdown structure: all the work, broken into "
+                     "packages"),
+             ("Work package", "the smallest unit with one owner and one "
+                              "deliverable"),
+             ("Person-month", "one person working full time for a "
+                              "month"),
+             ("CDR", "critical design review"),
+         ]},
+        {"heading": "Change history", "kind": "table", "weight": 3.0,
+         "step": 0.05,
+         "columns": [("Rev.", 0.6), ("Date", 1.2), ("Change", 3.6)],
+         "rows": [["A", "Mar 2025", "first issue at the mission "
+                   "definition review"],
+                  ["B", "Jan 2026", "ground segment split into station "
+                   "and operations"],
+                  ["C", "Oct 2026", "launch campaign added as its own "
+                   "package"]]},
+        {"heading": "Approval", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Prepared by", "Dr Kaisa Virtanen, project manager"),
+             ("Reviewed by", "Jonas Berg, systems engineer"),
+             ("Next revision", "after the test readiness review"),
+         ]},
     ],
 }

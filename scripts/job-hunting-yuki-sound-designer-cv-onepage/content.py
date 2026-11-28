@@ -182,6 +182,38 @@ DOCUMENT = {
              "roofs, Swabian bakeries, long train journeys with "
              "headphones and the sound of the Stuttgart funicular.",
          ]},
+        {"heading": "Selected Sound Work", "kind": "entries",
+         "weight": 6.6, "step": 0.2, "inner": 0.05, "min_pages": 2,
+         "entries": [
+             {"title": "Electric vehicle audio", "org": "Autobahn Nights, "
+              "2025", "text": [
+                 "Sounds for nine electric cars, built from the inverter "
+                 "whine and tyre noise, tested for hours of play."]},
+             {"title": "Footstep system", "org": "Shrine of Ash, 2019",
+              "text": [
+                 "Eighteen surfaces with recorded variations, so players "
+                 "could tell where they were by ear."]},
+             {"title": "Street listening tests", "org": "TU Berlin "
+              "course, 2025", "text": [
+                 "Twenty listeners at a crossing, comparing alerting "
+                 "sounds for detection and location."]},
+         ]},
+        {"heading": "Tools Built", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "A parameter-driven engine model in C++ for Wwise.",
+             "A Python pipeline that renders every sound variant for "
+             "review.",
+             "A phone app that plays test sounds at calibrated levels "
+             "for street tests.",
+         ]},
+        {"heading": "Field Recording Kit", "kind": "tags", "weight": 6.9,
+         "step": 0.1, "min_pages": 2, "items": [
+             ("Recorders", "two eight-track field recorders, time-coded"),
+             ("Vehicles", "contact microphones and a pass-by rig for "
+                          "test tracks"),
+             ("Calibration", "a sound level meter, class 1, checked "
+                             "yearly"),
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Jan Becker", "org": "Audio director, Rheinwerk "

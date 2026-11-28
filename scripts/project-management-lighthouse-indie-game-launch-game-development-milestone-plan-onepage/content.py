@@ -185,5 +185,30 @@ DOCUMENT = {
                            "Portuguese, Japanese, Korean, Chinese"),
              ("Price", "€19.99, 10 % launch discount"),
          ]},
+        {"heading": "Milestone reviews", "kind": "text", "weight": 2.0,
+         "step": 0.1, "paragraphs": [
+             "Each milestone ends with a review with the publisher: a "
+             "playable build, the exit criteria checked one by one, and "
+             "the plan for the next milestone. The milestone payment is "
+             "released when the publisher signs the review.",
+         ]},
+        {"heading": "Tools", "kind": "tags", "weight": 2.3, "step": 0.1,
+         "items": [
+             ("Engine", "Godot, with a custom water shader"),
+             ("Tasks", "a shared board, reviewed every Monday"),
+             ("Builds", "nightly for PC and Switch"),
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 3.0,
+         "step": 0.1, "items": [
+             ("Producer", "Mira Okonkwo"),
+             ("Publisher producer", "weekly call on Mondays"),
+         ]},
+        {"heading": "Glossary", "kind": "tags", "weight": 3.3,
+         "step": 0.1, "items": [
+             ("Vertical slice", "one island, finished to release "
+                                "quality"),
+             ("Alpha", "every feature in, not yet polished"),
+             ("Beta", "content complete, bug fixing"),
+         ]},
     ],
 }

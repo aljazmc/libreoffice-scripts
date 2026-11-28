@@ -164,5 +164,47 @@ DOCUMENT = {
                                   "15"],
           "series": [{"name": "Chance", "values": [72, 78, 81, 80, 76, 83,
                                                    85]}]}]},
+        {"heading": "Roles on the campaign", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Campaign manager", "Dr Kaisa Virtanen"),
+             ("Integration lead", "Jonas Berg, systems engineer"),
+             ("Ground station", "the university station in Tromsø, with "
+                                "a backup network for the first week"),
+             ("Mission operations", "two shifts of two operators for "
+                                    "the first 14 days"),
+             ("Range liaison", "the rideshare provider's mission "
+                               "manager"),
+         ]},
+        {"heading": "Travel and logistics", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "The flight model travels as hand-carried cargo with two "
+             "team members from Helsinki to Los Angeles.",
+             "Export licence and the shipping documents checked by the "
+             "university's export control officer before L−45.",
+             "Integration team of three on site from L−32 to L−25; "
+             "nobody stays for the launch itself.",
+             "Ground support equipment shipped by sea freight at L−70.",
+         ]},
+        {"heading": "Checks at the integration site", "kind": "table",
+         "weight": 2.6, "step": 0.05,
+         "columns": [("Check", 2.8), ("When", 1), ("Pass criterion", 2.2)],
+         "rows": [["Visual inspection after transport", "L−31",
+                   "no damage, logger within limits"],
+                  ["Functional test on battery", "L−30",
+                   "all subsystems respond"],
+                  ["Battery charge to launch state", "L−29",
+                   "8.1 V ± 0.05 V"],
+                  ["Remove-before-flight items", "L−28",
+                   "all tags counted and logged"],
+                  ["Fit check in the dispenser", "L−27",
+                   "deployment switches confirmed"]]},
+        {"heading": "Lessons from other missions", "kind": "text",
+         "weight": 2.9, "step": 0.1, "paragraphs": [
+             "Two of the last ten university CubeSats on rideshares "
+             "were never heard from; both had batteries discharged by a "
+             "longer than planned wait in the dispenser. FROSTBYTE-1 "
+             "keeps its battery isolated until deployment and is tested "
+             "for 90 days of storage.",
+         ]},
     ],
 }

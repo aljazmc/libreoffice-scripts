@@ -214,6 +214,44 @@ DOCUMENT = {
              "the only kind), Lake Zurich swimming in summer and "
              "collecting badly designed medicine leaflets.",
          ]},
+        {"heading": "More Projects", "kind": "entries", "weight": 6.6,
+         "step": 0.2, "inner": 0.05, "min_pages": 2, "entries": [
+             {"title": "Drink before you are thirsty", "org": "Cantonal "
+              "health department, 2025",
+              "text": ["A 30-second heat film for pharmacies and trains, "
+                       "built on one fact from a morning at a care home. "
+                       "Calls from relatives to the heat line doubled in "
+                       "the first week."]},
+             {"title": "The vaccination calendar", "org": "Cantonal "
+              "health department, 2024",
+              "text": ["An animated calendar for parents: which vaccine, "
+                       "at what age, in eight languages. Used by "
+                       "paediatric practices across the canton."]},
+             {"title": "Election night graphics", "org": "SRF, 2019 – "
+              "2023",
+              "text": ["Live results templates for four national and "
+                       "cantonal votes, updated from the data feed in "
+                       "under a minute."]},
+             {"title": "Where the water goes", "org": "NGO, 2024",
+              "text": ["A two-minute film on water use in agriculture, "
+                       "for a campaign in three countries; one chart, "
+                       "one map, no narrator."]},
+         ]},
+        {"heading": "Tools I Built", "kind": "bullets", "weight": 6.8,
+         "step": 0.1, "min_pages": 2, "items": [
+             "A template system at SRF that turned a spreadsheet into "
+             "broadcast graphics in fifteen minutes.",
+             "A small library of chart animations in Cavalry, shared "
+             "with two cantonal teams.",
+             "A subtitling workflow for three languages from one script.",
+         ]},
+        {"heading": "Volunteering", "kind": "bullets", "weight": 6.9,
+         "step": 0.1, "min_pages": 2, "items": [
+             "Patient representative, long COVID support group, Zurich, "
+             "2023 – now.",
+             "Mentor for young designers, Swiss Design Network, 2022 – "
+             "now.",
+         ]},
         {"heading": "References", "kind": "entries", "weight": 7,
          "min_pages": 4, "entries": [
              {"title": "Regula Baumann", "org": "Head of graphics, SRF",

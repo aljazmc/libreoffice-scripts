@@ -162,5 +162,52 @@ DOCUMENT = {
                        ("Inspections", 720)],
           "format": "£{:,.0f}", "center": (gbp(GROSS)[:-3],
                                            "this run")}]},
+        {"heading": "Payment details", "kind": "tags", "weight": 2.0,
+         "step": 0.1, "items": [
+             ("Method", "BACS, value date 1 March 2028"),
+             ("Reference on your statement", "NBF-2028-09"),
+             ("From", "Northbound Freight Ltd, Barclays, account "
+                      "••••4102"),
+             ("Next payment run", "15 March 2028"),
+         ]},
+        {"heading": "Please send", "kind": "bullets", "weight": 2.3,
+         "step": 0.1, "items": [
+             "A credit note or a corrected invoice for TS-88119 once the "
+             "call-out rate is agreed.",
+             "Your statement at the end of each month, to "
+             "payables@northbound.example.",
+             "Job sheets signed by our drivers with every invoice.",
+             "Notice of any change of bank details by letter, confirmed "
+             "by phone.",
+         ]},
+        {"heading": "How we pay", "kind": "text", "weight": 2.6,
+         "step": 0.1, "paragraphs": [
+             "We pay twice a month, on the 1st and the 15th. An invoice "
+             "is paid in the first run after it is approved by the "
+             "workshop manager and matched to the job sheet.",
+             "Where an early payment discount is offered we take it, "
+             "and we deduct it only when the payment is made inside the "
+             "discount period.",
+             "Queries are raised within five working days of receiving "
+             "an invoice, and the rest of the invoices on the account "
+             "are paid as normal.",
+         ]},
+        {"heading": "Contacts", "kind": "tags", "weight": 2.9,
+         "step": 0.1, "items": [
+             ("Accounts payable", "Gemma Wright, 0113 555 0148"),
+             ("Workshop", "Pete Lowe, workshop manager"),
+             ("Finance director", "Raj Mehta"),
+         ]},
+        {"heading": "Fraud warning", "kind": "callout", "weight": 3.5,
+         "tone": "warn", "label": "Bank details never change by email.",
+         "text": "If you receive a message asking us to pay a new "
+                 "account, call accounts payable on the number above "
+                 "before acting on it."},
+        {"heading": "Remittance by email", "kind": "text", "weight": 4.0,
+         "paragraphs": [
+             "From April, remittance advices will be sent by email only, "
+             "to the address on your supplier form. Please tell us if it "
+             "should change.",
+         ]},
     ],
 }

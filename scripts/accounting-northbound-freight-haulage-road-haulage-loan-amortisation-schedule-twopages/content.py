@@ -123,5 +123,20 @@ DOCUMENT = {
              "amounts due within one year and after one year; interest "
              f"of {gbp(YEARLY[0][1])} is charged in the first year.",
          ]},
+        {"heading": "Trucks financed", "kind": "table", "weight": 2.0,
+         "step": 0.05,
+         "columns": [("Reg.", 1), ("Model", 2.4), ("Price", 1, "end")],
+         "rows": [["NB28 AAA", "Volvo FH 500, 6x2 tractor", "£108,000"],
+                  ["NB28 AAB", "Volvo FH 500, 6x2 tractor", "£108,000"],
+                  ["NB28 AAC", "Volvo FH 500, 6x2 tractor", "£108,000"],
+                  ["NB28 AAD", "Volvo FH 500, 6x2 tractor", "£108,000"],
+                  ["NB28 AAE", "Volvo FH 500, 6x2 tractor", "£108,000"],
+                  ["NB28 AAF", "Volvo FH 500, 6x2 tractor", "£108,000"]]},
+        {"heading": "Early settlement", "kind": "text", "weight": 2.3,
+         "paragraphs": [
+             "The agreement can be settled early at any time for the "
+             "balance outstanding plus one month's interest; there is no "
+             "other fee.",
+         ]},
     ],
 }

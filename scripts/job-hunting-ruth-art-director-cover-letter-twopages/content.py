@@ -162,6 +162,49 @@ DOCUMENT = {
              "illustration work, with your agreement, as it keeps my "
              "hand and my eye honest.",
          ]},
+        {"heading": "A brief I am proud of", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "For the “First Light” anthology I briefed six illustrators, "
+             "four of them debut artists. Instead of describing the "
+             "pictures, I sent each of them the story, a photograph of "
+             "the place it was written about and one question: what "
+             "would the child in this story notice first? Two of the "
+             "debut illustrators have since been signed for picture "
+             "books of their own.",
+             "The anthology taught me that art direction is mostly "
+             "listening, and that the most useful thing I can give an "
+             "illustrator is time to make a mistake early.",
+         ]},
+        {"heading": "Working with designers and editors", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "I have spent twenty-five years on the illustrator's side "
+             "of the table, so I know what a late change costs and how "
+             "it feels. As art director I would protect the decisions "
+             "made at roughs, ask editorial for comments in one round "
+             "rather than four, and make sure every illustrator knows "
+             "who decides.",
+             "I also know how much a good designer adds. The best books "
+             "I have drawn were the ones where the designer and I met "
+             "before the roughs, agreed the type and the trim, and "
+             "argued about the gutter.",
+         ]},
+        {"heading": "Diversity on the list", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "Children in Bristol schools ask me why the people in my "
+             "books look like them, and too often it is because they "
+             "have not seen it before. I would like Bramble & Quill to "
+             "find and support illustrators from the communities that "
+             "are still missing from children's shelves, with paid "
+             "portfolio reviews, a mentoring scheme and a fair chance "
+             "at the first commission.",
+         ]},
+        {"heading": "Keeping my own hand in", "kind": "text",
+         "weight": 6.2, "step": 0.3, "paragraphs": [
+             "I would keep drawing, a little, outside work: one picture "
+             "book a year at most, with your agreement, and never for a "
+             "competing list. An art director who still struggles with "
+             "a blank page every year is, I think, a kinder one.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for reading. I would love to bring my sketchbooks "
             "and the forty kitchens, and to hear which books you wish "

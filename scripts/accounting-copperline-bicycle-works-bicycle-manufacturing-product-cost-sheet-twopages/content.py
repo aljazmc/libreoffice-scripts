@@ -178,5 +178,37 @@ DOCUMENT = {
                           ("Japan (Shimano)", 198),
                           ("Made in house", 86 + 12.8 + 9.5 + 6.2)],
              "center": (f"£{MATERIALS:,.0f}", "materials")}]},
+        {"heading": "How the standard is set", "kind": "text",
+         "weight": 2.0, "step": 0.1, "paragraphs": [
+             "Material prices are the supplier prices agreed for 2028, "
+             "with carriage. Labour minutes come from time studies of the "
+             "last 200 frames, rounded to the nearest five minutes, at "
+             "the 2028 rate including employer's costs.",
+             "Overhead is charged at £11.62 per labour hour: the factory "
+             "overhead budget for 2028 divided by the budgeted direct "
+             "labour hours.",
+         ]},
+        {"heading": "Variances to watch", "kind": "bullets",
+         "weight": 2.3, "step": 0.1, "items": [
+             "Groupset price: hedged for 600 groupsets, then at the "
+             "spot price.",
+             "Paint: powder coating rises with gas prices.",
+             "Brazing minutes on the large sizes run about 8 % over "
+             "standard.",
+         ]},
+        {"heading": "Assumptions", "kind": "tags", "weight": 3.5,
+         "step": 0.1, "items": [
+             ("Batch size", "24 frames"),
+             ("Labour rate", "£28.22 an hour with employer's costs"),
+             ("Scrap allowance", "2 % on tubing"),
+             ("Exchange rate", "£1 = $1.26 for the Shimano parts"),
+             ("Carriage", "included in the part costs"),
+         ]},
+        {"heading": "Who uses this sheet", "kind": "bullets",
+         "weight": 3.8, "step": 0.1, "items": [
+             "Finance, to value stock at the month end.",
+             "Sales, to quote dealers and check margins.",
+             "Production, to compare actual minutes with the standard.",
+         ]},
     ],
 }

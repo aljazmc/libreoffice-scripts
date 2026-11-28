@@ -147,6 +147,53 @@ DOCUMENT = {
              "Porto and come to the studio every week. I would bring my "
              "own Aseprite licence and, if allowed, bread on Mondays.",
          ]},
+        {"heading": "The hardest screen I made", "kind": "text",
+         "weight": 5.0, "step": 0.3, "paragraphs": [
+             "The ticket machine in Saudade Station took me four months. "
+             "Players buy tickets to towns they have not seen yet, so "
+             "the screen has to make a choice feel exciting without "
+             "explaining what is there. My first version was a list; "
+             "nobody chose anything. The final one is a departure board "
+             "that flips its letters like the old ones in Porto São "
+             "Bento, with a single hand-drawn stamp for each town. "
+             "Players told me they chose towns by the stamp.",
+             "It taught me that a menu can carry the mood of a game as "
+             "much as a landscape can, and that the smallest animation, "
+             "a letter flipping, is worth more than a big one.",
+         ]},
+        {"heading": "Working with others", "kind": "text",
+         "weight": 5.4, "step": 0.3, "paragraphs": [
+             "Although I made Saudade Station alone, I did not make it "
+             "in a vacuum. Lumo Games' porting team in Braga rebuilt my "
+             "UI for the Switch with me over three months, and I learned "
+             "to hand over art the way a programmer needs it: named "
+             "layers, nine-slice panels, every state of every button. "
+             "At Pixel Porto I give and take criticism every month, "
+             "which has made me quick to let go of a drawing I love "
+             "when it does not work.",
+             "I would like to learn the rest in a studio: how to keep "
+             "a style consistent across five artists, and how to work "
+             "from a design document someone else wrote.",
+         ]},
+        {"heading": "What I would like to try at Moonfish", "kind": "text",
+         "weight": 5.8, "step": 0.3, "paragraphs": [
+             "Your next game is set underwater, if the job advert gives "
+             "the right hints. Water is a gift for interfaces: light "
+             "that bends, things that float up when they are new, "
+             "sounds that are muffled until you surface. I would love "
+             "to prototype a journal that fills with drawings the way "
+             "a diver's slate does, smudged at the edges, and to test "
+             "with your players whether it helps them remember where "
+             "things are.",
+         ]},
+        {"heading": "Why now", "kind": "text", "weight": 6.2,
+         "step": 0.3, "paragraphs": [
+             "After two years alone I know what I can do by myself, and "
+             "I want to find out what I can do with a team. Saudade "
+             "Station sold well enough to pay my debts and buy me a "
+             "year; I would rather spend that year learning in a studio "
+             "I admire than starting another game on my own.",
+         ]},
         {"kind": "text", "weight": 0.2, "step": 6, "paragraphs": [
             "Thank you for reading. My portfolio and the Tidepool "
             "redesign are at inesduarte.itch.io, and I would love to "

@@ -83,6 +83,10 @@ MARGIN_TOP = 42
 MARGIN_BOTTOM = 32
 FOOTER_HEIGHT = 12
 FOOTER_SPACING = 10
+# the size of the body text of every document, in points, unless its
+# design names a body_size; the density changes the line height and the
+# title, never the body text
+BODY_SIZE = 10
 
 # the estimate of the lines of text is made this much longer for its
 # errors, and this much of every page is kept free; figures have exact
@@ -1643,8 +1647,10 @@ def stylesheet(design):
     right).
 
     The design names the accent, ink (text), muted and page (background)
-    colors, the body font and heading_font, the density, the side margin,
-    the orientation, the header ("rule", "band", "bar", "centered" or
+    colors, the body font and heading_font, the body_size (BODY_SIZE
+    points by default; the other sizes are derived from it), the density
+    (the line height and the title size), the side margin, the
+    orientation, the header ("rule", "band", "bar", "centered" or
     "frame"), the heading ("rule", "bar", "tint", "box", "slab", "center"
     or "plain", in heading_case "upper" or "lower"), the body_align and
     the table style ("lines", "grid", "zebra" or "slab").
@@ -1665,7 +1671,8 @@ def stylesheet(design):
     width = text_width(design)
     scale = {"compact": 0.95, "regular": 1, "airy": 1.05,
              "spacious": 1.1}[design.get("density", "regular")]
-    size, line = round(10 * scale * 2) / 2, round(14 * scale * 2) / 2
+    size = design.get("body_size", BODY_SIZE)
+    line = round(size * 1.4 * scale * 2) / 2
     align = "center" if header in ("centered", "frame") else "start"
 
     capitals = design.get("capitals")
