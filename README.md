@@ -40,27 +40,45 @@ four.
 
 ## Gallery
 
-Eight of the one-page documents. Click a page to open its PDF.
+Twelve of the one-page documents. Click a page to open its PDF.
+
+**Accounting**: statements, orders and returns, set like the real thing.
 
 <p align="center">
-  <a href="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.pdf"><img src="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.png" width="48%" alt="Ticket sales dashboard of a music festival"></a>
-  <a href="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.pdf"><img src="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.png" width="48%" alt="Capital investment appraisal of a bicycle maker"></a>
-  <br><sub><b>Ticket sales dashboard</b> · music festival &nbsp;&nbsp;|&nbsp;&nbsp; <b>Capital investment appraisal</b> · bicycle maker</sub>
+  <a href="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-manufacturing-account-onepage.pdf"><img src="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-manufacturing-account-onepage.png" width="48%" alt="Manufacturing account of a bicycle maker"></a>
+  <a href="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-sales-order-confirmation-onepage.pdf"><img src="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-sales-order-confirmation-onepage.png" width="48%" alt="Sales order confirmation of a bicycle maker"></a>
+  <br><sub><b>Manufacturing account</b> · bicycle maker &nbsp;&nbsp;|&nbsp;&nbsp; <b>Sales order confirmation</b> · bicycle maker</sub>
 </p>
 <p align="center">
-  <a href="gallery/accounting-lumen-analytics-saas-software-subscription-cash-flow-statement-onepage.pdf"><img src="gallery/accounting-lumen-analytics-saas-software-subscription-cash-flow-statement-onepage.png" width="48%" alt="Statement of cash flows of a software company"></a>
-  <a href="gallery/accounting-lumen-analytics-saas-software-subscription-burn-and-runway-report-onepage.pdf"><img src="gallery/accounting-lumen-analytics-saas-software-subscription-burn-and-runway-report-onepage.png" width="48%" alt="Burn and runway report of a software company"></a>
-  <br><sub><b>Statement of cash flows</b> · SaaS company &nbsp;&nbsp;|&nbsp;&nbsp; <b>Burn and runway</b> · SaaS company</sub>
+  <a href="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-income-statement-by-channel-onepage.pdf"><img src="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-income-statement-by-channel-onepage.png" width="48%" alt="Income statement by channel of an outdoor clothing brand"></a>
+  <a href="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-vat-return-onepage.pdf"><img src="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-vat-return-onepage.png" width="48%" alt="VAT return of an outdoor clothing brand"></a>
+  <br><sub><b>Income statement by channel</b> · outdoor clothing &nbsp;&nbsp;|&nbsp;&nbsp; <b>VAT return</b> · outdoor clothing</sub>
+</p>
+
+**Charts**: gauges, dashboards, progress bars and donuts, drawn as SVG.
+
+<p align="center">
+  <a href="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.pdf"><img src="gallery/accounting-copperline-bicycle-works-bicycle-manufacturing-capital-investment-appraisal-onepage.png" width="48%" alt="Capital investment appraisal of a bicycle maker"></a>
+  <a href="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.pdf"><img src="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.png" width="48%" alt="Ticket sales dashboard of a music festival"></a>
+  <br><sub><b>Capital investment appraisal</b> · bicycle maker &nbsp;&nbsp;|&nbsp;&nbsp; <b>Ticket sales dashboard</b> · music festival</sub>
 </p>
 <p align="center">
   <a href="gallery/project-management-mobile-banking-app-relaunch-agile-software-okr-scorecard-onepage.pdf"><img src="gallery/project-management-mobile-banking-app-relaunch-agile-software-okr-scorecard-onepage.png" width="48%" alt="OKR scorecard of a banking app relaunch"></a>
-  <a href="gallery/job-hunting-nika-creative-technologist-cover-letter-onepage.pdf"><img src="gallery/job-hunting-nika-creative-technologist-cover-letter-onepage.png" width="48%" alt="Cover letter of a creative technologist"></a>
-  <br><sub><b>OKR scorecard</b> · banking app &nbsp;&nbsp;|&nbsp;&nbsp; <b>Cover letter</b> · creative technologist</sub>
+  <a href="gallery/project-management-summer-music-festival-event-production-production-budget-onepage.pdf"><img src="gallery/project-management-summer-music-festival-event-production-production-budget-onepage.png" width="48%" alt="Production budget of a music festival"></a>
+  <br><sub><b>OKR scorecard</b> · banking app &nbsp;&nbsp;|&nbsp;&nbsp; <b>Production budget</b> · music festival</sub>
+</p>
+
+**Creative**: CVs and portfolio pieces with a look of their own.
+
+<p align="center">
+  <a href="gallery/job-hunting-ines-ui-artist-cv-onepage.pdf"><img src="gallery/job-hunting-ines-ui-artist-cv-onepage.png" width="48%" alt="CV of a pixel artist, styled as a game title screen"></a>
+  <a href="gallery/job-hunting-kai-visualisation-artist-cv-onepage.pdf"><img src="gallery/job-hunting-kai-visualisation-artist-cv-onepage.png" width="48%" alt="CV of a 3D visualisation artist, styled as a blueprint"></a>
+  <br><sub><b>CV</b> · pixel artist &nbsp;&nbsp;|&nbsp;&nbsp; <b>CV</b> · 3D visualisation artist</sub>
 </p>
 <p align="center">
-  <a href="gallery/job-hunting-ines-ui-artist-cv-onepage.pdf"><img src="gallery/job-hunting-ines-ui-artist-cv-onepage.png" width="48%" alt="CV of a pixel artist"></a>
-  <a href="gallery/job-hunting-kai-visualisation-artist-cv-onepage.pdf"><img src="gallery/job-hunting-kai-visualisation-artist-cv-onepage.png" width="48%" alt="CV of a 3D visualisation artist"></a>
-  <br><sub><b>CV</b> · pixel artist &nbsp;&nbsp;|&nbsp;&nbsp; <b>CV</b> · 3D visualisation artist</sub>
+  <a href="gallery/job-hunting-nika-creative-technologist-cv-onepage.pdf"><img src="gallery/job-hunting-nika-creative-technologist-cv-onepage.png" width="48%" alt="CV of a creative technologist, styled as a terminal"></a>
+  <a href="gallery/job-hunting-nika-creative-technologist-code-sketchbook-onepage.pdf"><img src="gallery/job-hunting-nika-creative-technologist-code-sketchbook-onepage.png" width="48%" alt="Code sketchbook of a creative technologist"></a>
+  <br><sub><b>CV</b> · creative technologist &nbsp;&nbsp;|&nbsp;&nbsp; <b>Code sketchbook</b> · creative technologist</sub>
 </p>
 
 ## Quick start
