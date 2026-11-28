@@ -22,12 +22,18 @@ from typesetting.report import (
     BODY_SIZE,
     FOOTER_HEIGHT,
     MONOSPACED,
+    default_styles,
+    density,
+    document_root,
     element,
+    header_align,
+    master_footer,
     mix,
+    page_layout,
     pt,
-    qualified,
     roman,
     runs,
+    write_paragraph,
 )
 
 # the average advance of a character of English prose, spaces included, in
@@ -87,22 +93,14 @@ def stylesheet(kind, design):
     ("rule", "bar", "tint", "box", "slab", "center" or "plain", in
     heading_case "upper" or "lower"), and the body_align.
     """
-    accent = design["accent"]
-    muted = design.get("muted", "#4b5563")
-    ink = design.get("ink", "#1f2328")
-    page = design.get("page", "#ffffff")
     body = design["font"]
-    heading_font = design.get("heading_font", body)
-    header = design.get("header", "rule")
-    heading = design.get("heading", "rule")
     width = text_width(design)
-    scale = {"compact": 0.95, "regular": 1, "airy": 1.05,
-             "spacious": 1.1}[design.get("density", "regular")]
     size = design.get("body_size", BODY_SIZE)
     # letters are set with more air between the lines
     leading = {"cv": 1.35, "letter": 1.45, "doc": 1.4}[kind]
-    line = round(size * leading * scale * 2) / 2
-    align = "center" if header in ("centered", "frame") else "start"
+    line = round(size * leading * density(design) * 2) / 2
+    ink = design.get("ink", "#1f2328")
+    muted = design.get("muted", "#4b5563")
 
     sheet = {}
 
@@ -111,7 +109,34 @@ def stylesheet(kind, design):
                        "before": 0, "after": 0, "color": ink,
                        "width": width, **spec}
 
-    name_size = {"cv": 26, "letter": 21, "doc": 13}[kind] * scale
+    header_styles(add, kind, design, line)
+    heading_style(add, design, line)
+    text_roles(add, design, line)
+    if kind == "letter":
+        letter_styles(sheet, add, design, line)
+    elif kind == "doc":
+        doc_styles(sheet, add, design, line)
+
+    add("footer", size=7.5, line=FOOTER_HEIGHT, color=muted, align="center")
+    if design.get("body_align"):
+        sheet["field"]["align"] = design["body_align"]
+
+    # entries without lines of their own end without keeping with the next
+    for role in ("entry", "meta"):
+        sheet[role + "-end"] = {**sheet[role], "keep": False}
+    return sheet
+
+
+def header_styles(add, kind, design, line):
+    """The styles of the name, the headline and the contact line, in the
+    look of the header of the design."""
+    accent = design["accent"]
+    muted = design.get("muted", "#4b5563")
+    heading_font = design.get("heading_font", design["font"])
+    header = design.get("header", "rule")
+    size = design.get("body_size", BODY_SIZE)
+    align = header_align(design)
+    name_size = {"cv": 26, "letter": 21, "doc": 13}[kind] * density(design)
     if kind != "doc":
         name_size *= design.get("display", 1)
     name = dict(font=heading_font, size=name_size, line=name_size * 1.2,
@@ -141,6 +166,15 @@ def stylesheet(kind, design):
     add("headline", **headline)
     add("contact", **contact)
 
+
+def heading_style(add, design, line):
+    """The style of the headings of the sections, in the look of the
+    heading of the design."""
+    accent = design["accent"]
+    page = design.get("page", "#ffffff")
+    heading_font = design.get("heading_font", design["font"])
+    heading = design.get("heading", "rule")
+    size = design.get("body_size", BODY_SIZE)
     common = dict(font=heading_font, size=size + 1.5, line=line + 2,
                   before=14, after=6, bold=True, color=accent, keep=True,
                   case=design.get("heading_case"))
@@ -162,6 +196,14 @@ def stylesheet(kind, design):
     else:
         add("heading", **{**common, "size": size + 3, "line": line + 5})
 
+
+def text_roles(add, design, line):
+    """The styles of the text of the sections: entries, body, bullets,
+    dividers, tags and mottos."""
+    accent = design["accent"]
+    muted = design.get("muted", "#4b5563")
+    heading_font = design.get("heading_font", design["font"])
+    size = design.get("body_size", BODY_SIZE)
     add("entry", size=size + 0.5, line=line + 0.5, before=8, bold=True,
         keep=True, tab=True)
     add("meta", size=size - 0.5, line=line - 0.5, after=2, italic=True,
@@ -178,33 +220,38 @@ def stylesheet(kind, design):
         background=mix(accent, "#ffffff", 0.92), pad=(6, 6, 10, 10),
         align="center")
 
-    if kind == "letter":
-        sheet["body"].update(after=9)
-        sheet["heading"].update(caps=False, before=10, after=5)
-        add("date", before=14, after=10, align="end")
-        add("address", line=line - 1.5)
-        add("subject", before=16, after=12, bold=True, color=accent)
-        add("salutation", after=9)
-        add("signoff", before=6)
-        add("signature", font=heading_font, before=30, bold=True,
-            color=accent)
-    elif kind == "doc":
-        add("title", font=heading_font, size=24 * scale, line=30 * scale,
-            before=4, bold=True, color=accent, align=align)
-        add("subtitle", font=heading_font, size=size + 2, line=line + 4,
-            after=6, italic=True, color=muted, align=align)
-        sheet["heading"].update(size=sheet["heading"]["size"] + 1.5,
-                                line=sheet["heading"]["line"] + 3, before=18)
-        sheet["entry"].update(size=size + 1, line=line + 1, before=10)
 
-    add("footer", size=7.5, line=FOOTER_HEIGHT, color=muted, align="center")
-    if design.get("body_align"):
-        sheet["field"]["align"] = design["body_align"]
+def letter_styles(sheet, add, design, line):
+    """The date, the address, the subject, the salutation and the sign-off
+    of a letter, with more room around its paragraphs and headings."""
+    accent = design["accent"]
+    heading_font = design.get("heading_font", design["font"])
+    sheet["body"].update(after=9)
+    sheet["heading"].update(caps=False, before=10, after=5)
+    add("date", before=14, after=10, align="end")
+    add("address", line=line - 1.5)
+    add("subject", before=16, after=12, bold=True, color=accent)
+    add("salutation", after=9)
+    add("signoff", before=6)
+    add("signature", font=heading_font, before=30, bold=True, color=accent)
 
-    # entries without lines of their own end without keeping with the next
-    for role in ("entry", "meta"):
-        sheet[role + "-end"] = {**sheet[role], "keep": False}
-    return sheet
+
+def doc_styles(sheet, add, design, line):
+    """The title and the subtitle of a document, with larger headings and
+    entries."""
+    accent = design["accent"]
+    muted = design.get("muted", "#4b5563")
+    heading_font = design.get("heading_font", design["font"])
+    size = design.get("body_size", BODY_SIZE)
+    scale = density(design)
+    align = header_align(design)
+    add("title", font=heading_font, size=24 * scale, line=30 * scale,
+        before=4, bold=True, color=accent, align=align)
+    add("subtitle", font=heading_font, size=size + 2, line=line + 4,
+        after=6, italic=True, color=muted, align=align)
+    sheet["heading"].update(size=sheet["heading"]["size"] + 1.5,
+                            line=sheet["heading"]["line"] + 3, before=18)
+    sheet["entry"].update(size=size + 1, line=line + 1, before=10)
 
 
 def paragraph_style(parent, name, spec):
@@ -504,72 +551,23 @@ def typeset(persona, document, design, pages):
     """The flat ODT document of the pages."""
     sheet, blocks, _ = compose(persona, document, design, pages)
     title = document["title"]
-
-    root = ET.Element(qualified("office:document"))
-    root.set(qualified("office:version"), "1.3")
-    root.set(qualified("office:mimetype"),
-             "application/vnd.oasis.opendocument.text")
-    meta = element(root, "office:meta")
-    element(meta, "dc:title").text = f"{persona['name']} – {title}"
-    element(meta, "dc:creator").text = persona["name"]
-
-    faces = element(root, "office:font-face-decls")
-    for font in sorted({spec["font"] for spec in sheet.values()}):
-        element(faces, "style:font-face", style__name=font,
-                svg__font_family=f"'{font}'")
-
-    styles = element(root, "office:styles")
-    default = element(styles, "style:default-style",
-                      style__family="paragraph")
-    element(default, "style:text-properties", style__font_name=design["font"],
-            fo__language="en", fo__country="GB", fo__hyphenate="false")
+    root = document_root(f"{persona['name']} – {title}", persona["name"])
+    styles = default_styles(root, sheet, design)
     for role, spec in sheet.items():
         paragraph_style(styles, role, spec)
     text_styles(styles, design)
 
     automatic = element(root, "office:automatic-styles")
-    layout = element(automatic, "style:page-layout", style__name="page")
-    margin = design.get("margin", MARGIN_X)
-    # LibreOffice paints the page from its fill, the background is for others
-    page = ({"fo__background_color": design["page"], "draw__fill": "solid",
-             "draw__fill_color": design["page"]} if design.get("page") else {})
-    element(layout, "style:page-layout-properties",
-            fo__page_width=pt(PAGE_WIDTH), fo__page_height=pt(PAGE_HEIGHT),
-            fo__margin_top=pt(MARGIN_TOP), fo__margin_bottom=pt(MARGIN_BOTTOM),
-            fo__margin_left=pt(margin), fo__margin_right=pt(margin),
-            style__print_orientation="portrait", **page)
-    element(element(layout, "style:footer-style"),
-            "style:header-footer-properties",
-            fo__min_height=pt(FOOTER_HEIGHT), fo__margin_top=pt(FOOTER_SPACING))
-
-    master = element(element(root, "office:master-styles"),
-                     "style:master-page", style__name="Standard",
-                     style__page_layout_name="page")
-    footer = element(element(master, "style:footer"), "text:p",
-                     text__style_name="footer")
-    footer.text = design.get("footer", f"{persona['name']} · {title}")
-    if pages > 1:
-        footer.text += " · "
-        number = element(footer, "text:page-number",
-                         text__select_page="current")
-        number.text = "1"
-        number.tail = " / "
-        element(footer, "text:page-count").text = str(pages)
+    page_layout(automatic, {**design, "orientation": "portrait"},
+                (PAGE_WIDTH, PAGE_HEIGHT),
+                (MARGIN_TOP, MARGIN_BOTTOM, design.get("margin", MARGIN_X)),
+                FOOTER_SPACING)
+    master_footer(root, design.get("footer", f"{persona['name']} · {title}"),
+                  pages)
 
     body = element(element(root, "office:body"), "office:text")
     for role, content in blocks:
-        paragraph = element(body, "text:p", text__style_name=role)
-        last = None
-        for part, style in content:
-            if style in ("tab", "indent"):
-                last = element(paragraph, "text:tab")
-            elif style:
-                last = element(paragraph, "text:span", text__style_name=style)
-                last.text = part
-            elif last is None:
-                paragraph.text = (paragraph.text or "") + part
-            else:
-                last.tail = (last.tail or "") + part
+        write_paragraph(body, role, content)
     return ET.tostring(root, encoding="unicode", xml_declaration=True)
 
 

@@ -425,76 +425,112 @@ def gantt(canvas, chart, x, y, w, h):
         return left + (value - start) / (end - start) * (right - left)
 
     body_top = y + top + header
-    if "columns" in chart:
-        for index, label in enumerate(chart["columns"]):
-            if index % 2:
-                canvas.rect(at(index), body_top, at(index + 1) - at(index),
-                            row * len(tasks), theme.tint(theme.grid, 0.7))
-            canvas.text((at(index) + at(index + 1)) / 2, body_top - 4,
-                        label, 6.5, theme.muted, "middle")
-    for position, label in chart.get("ticks", []):
-        canvas.line(at(position), body_top - 2, at(position),
-                    body_top + row * len(tasks), theme.grid, 0.5)
-        canvas.text(at(position), body_top - 4, label, 6.5, theme.muted,
-                    "middle")
-    canvas.line(left, body_top, right, body_top, theme.grid, 0.75)
+    body = row * len(tasks)
+    gantt_grid(canvas, chart, at, body_top, body, (left, right))
 
     centers = []
     for index, task in enumerate(tasks):
         top_y = body_top + index * row
         middle = top_y + row / 2
         centers.append(middle)
-        bold = task.get("section", False)
-        label = task["label"]
-        while canvas.width(label, size, bold) > label_width - 8:
-            label = label[:-2] + "…"
-        canvas.text(x + (0 if bold else 6 * bool(chart.get("indent"))),
-                    middle + size * 0.35, label, size,
-                    theme.ink if bold else theme.muted if task.get("muted")
-                    else theme.ink, bold=bold)
+        gantt_label(canvas, chart, task, x, middle, label_width)
         if index:
             canvas.line(x, top_y, right, top_y, theme.tint(theme.grid, 0.5),
                         0.4)
-        color = (theme.status["bad"] if task.get("critical")
-                 else theme.color(task.get("group", 0)))
-        if task.get("milestone"):
-            cx, r = at(task["start"]), min(row * 0.34, 5)
-            canvas.polygon([(cx, middle - r), (cx + r, middle),
-                            (cx, middle + r), (cx - r, middle)],
-                           theme.ink if task.get("done") else color)
-            if task.get("text"):
-                canvas.text(cx + r + 3, middle + 2.5, task["text"], 6.5,
-                            theme.muted)
-            continue
-        x1, x2 = at(task["start"]), at(task["end"])
-        bar = min(row * (0.4 if bold else 0.62), 11)
-        if bold:
-            canvas.rect(x1, middle - bar / 2, x2 - x1, bar, theme.ink)
-            canvas.polygon([(x1, middle + bar / 2), (x1 + 4, middle + bar / 2),
-                            (x1, middle + bar / 2 + 3)], theme.ink)
-            canvas.polygon([(x2, middle + bar / 2), (x2 - 4, middle + bar / 2),
-                            (x2, middle + bar / 2 + 3)], theme.ink)
-            continue
-        progress = task.get("progress")
-        if progress is not None and progress < 1:
-            canvas.rect(x1, middle - bar / 2, x2 - x1, bar,
-                        theme.tint(color, 0.6), radius=theme.radius)
-            canvas.rect(x1, middle - bar / 2, (x2 - x1) * progress, bar,
-                        color, radius=theme.radius)
-        else:
-            canvas.rect(x1, middle - bar / 2, x2 - x1, bar, color,
-                        radius=theme.radius)
+        gantt_bar(canvas, task, at, middle, row, right)
+    gantt_links(canvas, chart, at, centers)
+    if chart.get("today") is not None:
+        gantt_today(canvas, chart, at(chart["today"]), body_top, body)
+
+
+def gantt_grid(canvas, chart, at, body_top, body, span):
+    """The labels of the periods, shaded every other column, the ticks
+    and the line under them."""
+    theme = canvas.theme
+    if "columns" in chart:
+        for index, label in enumerate(chart["columns"]):
+            if index % 2:
+                canvas.rect(at(index), body_top, at(index + 1) - at(index),
+                            body, theme.tint(theme.grid, 0.7))
+            canvas.text((at(index) + at(index + 1)) / 2, body_top - 4,
+                        label, 6.5, theme.muted, "middle")
+    for position, label in chart.get("ticks", []):
+        canvas.line(at(position), body_top - 2, at(position),
+                    body_top + body, theme.grid, 0.5)
+        canvas.text(at(position), body_top - 4, label, 6.5, theme.muted,
+                    "middle")
+    canvas.line(span[0], body_top, span[1], body_top, theme.grid, 0.75)
+
+
+def gantt_label(canvas, chart, task, x, middle, label_width):
+    """The label of a task, shortened to the width of the labels."""
+    theme = canvas.theme
+    size = chart.get("size", 7.5)
+    bold = task.get("section", False)
+    label = task["label"]
+    while canvas.width(label, size, bold) > label_width - 8:
+        label = label[:-2] + "…"
+    canvas.text(x + (0 if bold else 6 * bool(chart.get("indent"))),
+                middle + size * 0.35, label, size,
+                theme.ink if bold else theme.muted if task.get("muted")
+                else theme.ink, bold=bold)
+
+
+def gantt_bar(canvas, task, at, middle, row, right):
+    """The bar of a task: a diamond for a milestone, a bracket for a
+    section, or a bar filled as far as its progress, with its text."""
+    theme = canvas.theme
+    bold = task.get("section", False)
+    color = (theme.status["bad"] if task.get("critical")
+             else theme.color(task.get("group", 0)))
+    if task.get("milestone"):
+        cx, r = at(task["start"]), min(row * 0.34, 5)
+        canvas.polygon([(cx, middle - r), (cx + r, middle),
+                        (cx, middle + r), (cx - r, middle)],
+                       theme.ink if task.get("done") else color)
         if task.get("text"):
-            inside = canvas.width(task["text"], 6.5) * 1.1 < x2 - x1 - 8
-            if inside:
-                canvas.text(x1 + 3, middle + 2.3, task["text"], 6.5,
-                            theme.on(color))
-            elif x2 + canvas.width(task["text"], 6.5) + 3 < right:
-                canvas.text(x2 + 3, middle + 2.3, task["text"], 6.5,
-                            theme.muted)
-            else:
-                canvas.text(x1 - 3, middle + 2.3, task["text"], 6.5,
-                            theme.muted, "end")
+            canvas.text(cx + r + 3, middle + 2.5, task["text"], 6.5,
+                        theme.muted)
+        return
+    x1, x2 = at(task["start"]), at(task["end"])
+    bar = min(row * (0.4 if bold else 0.62), 11)
+    if bold:
+        canvas.rect(x1, middle - bar / 2, x2 - x1, bar, theme.ink)
+        canvas.polygon([(x1, middle + bar / 2), (x1 + 4, middle + bar / 2),
+                        (x1, middle + bar / 2 + 3)], theme.ink)
+        canvas.polygon([(x2, middle + bar / 2), (x2 - 4, middle + bar / 2),
+                        (x2, middle + bar / 2 + 3)], theme.ink)
+        return
+    progress = task.get("progress")
+    if progress is not None and progress < 1:
+        canvas.rect(x1, middle - bar / 2, x2 - x1, bar,
+                    theme.tint(color, 0.6), radius=theme.radius)
+        canvas.rect(x1, middle - bar / 2, (x2 - x1) * progress, bar,
+                    color, radius=theme.radius)
+    else:
+        canvas.rect(x1, middle - bar / 2, x2 - x1, bar, color,
+                    radius=theme.radius)
+    if task.get("text"):
+        bar_text(canvas, task["text"], (x1, x2), middle, color, right)
+
+
+def bar_text(canvas, text, span, middle, color, right):
+    """The text of a bar from x1 to x2: inside it if it fits, else after
+    it, or before it when there is no room up to right."""
+    theme = canvas.theme
+    x1, x2 = span
+    if canvas.width(text, 6.5) * 1.1 < x2 - x1 - 8:
+        canvas.text(x1 + 3, middle + 2.3, text, 6.5, theme.on(color))
+    elif x2 + canvas.width(text, 6.5) + 3 < right:
+        canvas.text(x2 + 3, middle + 2.3, text, 6.5, theme.muted)
+    else:
+        canvas.text(x1 - 3, middle + 2.3, text, 6.5, theme.muted, "end")
+
+
+def gantt_links(canvas, chart, at, centers):
+    """The arrows from the end of a task to the start of the next."""
+    theme = canvas.theme
+    tasks = chart["tasks"]
     for a, b in chart.get("deps", []):
         ax = at(tasks[a].get("end", tasks[a]["start"]))
         bx = at(tasks[b]["start"])
@@ -504,17 +540,20 @@ def gantt(canvas, chart, x, y, w, h):
                          (bx - 1, by)], theme.muted, 0.6)
         canvas.polygon([(bx - 1, by), (bx - 4, by - 2), (bx - 4, by + 2)],
                        theme.muted)
-    if chart.get("today") is not None:
-        tx = at(chart["today"])
-        canvas.line(tx, body_top - 2, tx, body_top + row * len(tasks),
-                    theme.accent, 1, "3,2")
-        label = chart.get("today_label", "today")
-        canvas.rect(tx - canvas.width(label, 6.5, True) / 2 - 3,
-                    body_top + row * len(tasks) - 1,
-                    canvas.width(label, 6.5, True) + 6, 9, theme.accent,
-                    radius=2)
-        canvas.text(tx, body_top + row * len(tasks) + 6, label, 6.5,
-                    theme.on(theme.accent), "middle", bold=True)
+
+
+def gantt_today(canvas, chart, tx, body_top, body):
+    """The line of today at tx, with its label under the tasks."""
+    theme = canvas.theme
+    canvas.line(tx, body_top - 2, tx, body_top + body,
+                theme.accent, 1, "3,2")
+    label = chart.get("today_label", "today")
+    canvas.rect(tx - canvas.width(label, 6.5, True) / 2 - 3,
+                body_top + body - 1,
+                canvas.width(label, 6.5, True) + 6, 9, theme.accent,
+                radius=2)
+    canvas.text(tx, body_top + body + 6, label, 6.5,
+                theme.on(theme.accent), "middle", bold=True)
 
 
 def axis_frame(canvas, chart, x, y, w, h, low, high, left_pad=None):
@@ -562,37 +601,15 @@ def line_chart(canvas, chart, x, y, w, h):
         low -= (high - low) * 0.1
     box, scale = axis_frame(canvas, chart, x, y + top + 4, w,
                             h - top - 18, low, high * 1.04)
-    labels = chart["x"]
-    count = len(labels)
-    # the last x label is centered on the last point and the end labels
-    # follow it, so the plot ends where they still fit in the box
-    right = max(6, canvas.width(labels[-1], 6.5) / 2 + 1)
-    if chart.get("end_labels"):
-        right = max([right] + [
-            canvas.width(number([v for v in s["values"]
-                                 if v is not None][-1], chart),
-                         6.5, True) + 6
-            for s in series if any(v is not None for v in s["values"])])
+    count = len(chart["x"])
+    right = end_room(canvas, chart)
 
     def at(index):
         return box[0] + 6 + index * (box[2] - 6 - right) / max(count - 1, 1)
 
     if chart.get("band"):
-        b_low, b_high, b_label = chart["band"]
-        canvas.rect(box[0], scale(b_high), box[2], scale(b_low) -
-                    scale(b_high), theme.tint(theme.status["good"], 0.85))
-        canvas.text(box[0] + box[2] - 2, scale(b_high) + 8, b_label, 6.5,
-                    theme.status["good"], "end")
-    every = max(1, math.ceil(count * canvas.width(max(labels, key=len), 6.5)
-                             / (box[2] * 0.8)))
-    for index, label in enumerate(labels):
-        if index % every == 0 or index == count - 1 and every == 1:
-            canvas.text(at(index), box[1] + box[3] + 10, label, 6.5,
-                        theme.muted, "middle")
-    for index, label in chart.get("marks", []):
-        canvas.line(at(index), box[1], at(index), box[1] + box[3],
-                    theme.muted, 0.6, "2,2")
-        canvas.text(at(index) + 3, box[1] + 7, label, 6.5, theme.muted)
+        line_band(canvas, chart["band"], box, scale)
+    line_axis(canvas, chart, box, at)
     for i, s in enumerate(series):
         color = theme.color(s.get("color"), i)
         points = [(at(j), scale(v)) for j, v in enumerate(s["values"])
@@ -604,12 +621,7 @@ def line_chart(canvas, chart, x, y, w, h):
                            theme.tint(color, 0.8))
     # the target over the areas, so they never hide it, under the lines
     if chart.get("target") is not None:
-        ty = scale(chart["target"])
-        canvas.line(box[0], ty, box[0] + box[2], ty, theme.status["bad"],
-                    0.9, "4,2")
-        canvas.text(box[0] + box[2] - 2, ty - 3,
-                    chart.get("target_label", "target"), 6.5,
-                    theme.status["bad"], "end")
+        line_target(canvas, chart, box, scale(chart["target"]))
     for i, s in enumerate(series):
         color = theme.color(s.get("color"), i)
         points = [(at(j), scale(v)) for j, v in enumerate(s["values"])
@@ -625,6 +637,56 @@ def line_chart(canvas, chart, x, y, w, h):
                         number(last, chart), 6.5, color, bold=True)
 
 
+def end_room(canvas, chart):
+    """The room right of the last point of a line chart. The last x label
+    is centered on it and the end labels follow it, so the plot ends
+    where they still fit in the box."""
+    right = max(6, canvas.width(chart["x"][-1], 6.5) / 2 + 1)
+    if chart.get("end_labels"):
+        right = max([right] + [
+            canvas.width(number([v for v in s["values"]
+                                 if v is not None][-1], chart),
+                         6.5, True) + 6
+            for s in chart["series"]
+            if any(v is not None for v in s["values"])])
+    return right
+
+
+def line_band(canvas, band, box, scale):
+    """The band (low, high, label) of good values behind the lines."""
+    theme = canvas.theme
+    b_low, b_high, b_label = band
+    canvas.rect(box[0], scale(b_high), box[2], scale(b_low) -
+                scale(b_high), theme.tint(theme.status["good"], 0.85))
+    canvas.text(box[0] + box[2] - 2, scale(b_high) + 8, b_label, 6.5,
+                theme.status["good"], "end")
+
+
+def line_axis(canvas, chart, box, at):
+    """The x labels under the plot, as many as fit, and the marks."""
+    theme = canvas.theme
+    labels = chart["x"]
+    count = len(labels)
+    every = max(1, math.ceil(count * canvas.width(max(labels, key=len), 6.5)
+                             / (box[2] * 0.8)))
+    for index, label in enumerate(labels):
+        if index % every == 0 or index == count - 1 and every == 1:
+            canvas.text(at(index), box[1] + box[3] + 10, label, 6.5,
+                        theme.muted, "middle")
+    for index, label in chart.get("marks", []):
+        canvas.line(at(index), box[1], at(index), box[1] + box[3],
+                    theme.muted, 0.6, "2,2")
+        canvas.text(at(index) + 3, box[1] + 7, label, 6.5, theme.muted)
+
+
+def line_target(canvas, chart, box, ty):
+    """The target of a line chart, across the plot at ty."""
+    bad = canvas.theme.status["bad"]
+    canvas.line(box[0], ty, box[0] + box[2], ty, bad, 0.9, "4,2")
+    canvas.text(box[0] + box[2] - 2, ty - 3,
+                chart.get("target_label", "target"), 6.5, bad, "end")
+
+
 def bar_chart(canvas, chart, x, y, w, h):
     """Bars of the series over the categories, grouped or stacked,
     vertical or horizontal. A series has name, values and color, or colors
@@ -632,98 +694,135 @@ def bar_chart(canvas, chart, x, y, w, h):
     theme = canvas.theme
     top = chart_title(canvas, chart, x, y, w)
     series = chart["series"]
-    categories = chart["categories"]
-    stacked = chart.get("stacked", False)
     entries = [(s["name"], theme.color(s.get("color"), i))
                for i, s in enumerate(series)]
     top = max(top, series_legend(canvas, chart, x, y, w, entries))
-    if stacked:
+    if chart.get("stacked", False):
         sums = [sum(s["values"][j] for s in series)
-                for j in range(len(categories))]
+                for j in range(len(chart["categories"]))]
         high, low = max(sums), min([0] + [v for s in series
                                           for v in s["values"]])
     else:
+        sums = None
         flat = [v for s in series for v in s["values"] if v is not None]
         high, low = max(flat + [0]), min(flat + [0])
     if chart.get("target") is not None:
         high = max(high, chart["target"])
-    show = chart.get("values", True)
-    size = chart.get("size", 7)
-
-    def value_color(s, i, j):
-        if s.get("colors"):
-            return theme.color(s["colors"][j])
-        return theme.color(s.get("color"), i)
-
     if chart.get("horizontal"):
-        label_width = min(max(canvas.width(c, size) for c in categories) + 12,
-                          w * 0.4)
-        value_room = 30 if show else 4
-        plot_x, plot_w = x + label_width, w - label_width - value_room
-        plot_top = y + top + 2
-        rows = len(categories)
-        row = (h - top - 14) / rows
-        span = high - low
+        horizontal_bars(canvas, chart, (x, y + top, w, h - top), low, high,
+                        sums)
+    else:
+        vertical_bars(canvas, chart, (x, y, w, h), top, (low, high), sums)
 
-        def at(value):
-            return plot_x + (value - low) / span * plot_w
 
-        for tick in nice_ticks(low, high, 4):
-            if tick > high * 1.001:
-                continue
-            canvas.line(at(tick), plot_top, at(tick), plot_top + rows * row,
-                        theme.grid, 0.5, "1.5,1.5")
-            canvas.text(at(tick), plot_top + rows * row + 9,
-                        number(tick, chart), 6.5, theme.muted, "middle")
-        thickness = row * chart.get("thickness", 0.66)
-        for j, category in enumerate(categories):
-            middle = plot_top + j * row + row / 2
-            canvas.text(x, middle + size * 0.35, category, size, theme.ink)
-            if stacked:
-                left = at(max(low, 0))
-                for i, s in enumerate(series):
-                    value = s["values"][j]
-                    color = value_color(s, i, j)
-                    width = value / span * plot_w
-                    canvas.rect(left, middle - thickness / 2, width,
-                                thickness, color)
-                    label = (s.get("labels") or [None] * len(categories))[j]
-                    if label is None and chart.get("inside") and value:
-                        label = number(value, chart)
-                    if label and canvas.width(label, 6.5) < width - 4:
-                        canvas.text(left + width / 2, middle + 2.3, label,
-                                    6.5, theme.on(color), "middle")
-                    left += width
-                if show:
-                    canvas.text(left + 3, middle + 2.3,
-                                number(sums[j], chart), 6.5, theme.ink,
-                                bold=True)
-            else:
-                band = thickness / len(series)
-                for i, s in enumerate(series):
-                    value = s["values"][j]
-                    if value is None:
-                        continue
-                    top_y = middle - thickness / 2 + i * band
-                    x0, x1 = sorted((at(max(low, 0)), at(value)))
-                    canvas.rect(x0, top_y, x1 - x0, band * 0.9,
-                                value_color(s, i, j), radius=theme.radius)
-                    if show and value < 0:
-                        canvas.text(x0 - 3, top_y + band * 0.45 + 2.3,
-                                    number(value, chart), 6.5, theme.ink,
-                                    "end")
-                    elif show:
-                        canvas.text(x1 + 3, top_y + band * 0.45 + 2.3,
-                                    number(value, chart), 6.5, theme.ink)
-        if chart.get("target") is not None:
-            tx = at(chart["target"])
-            canvas.line(tx, plot_top - 2, tx, plot_top + rows * row,
-                        theme.status["bad"], 1, "3,2")
-            canvas.text(tx + 2, plot_top + 5,
-                        chart.get("target_label", "target"), 6.5,
-                        theme.status["bad"])
-        return
+def value_color(theme, s, i, j):
+    """The color of bar j of series i: its own, or the series'."""
+    if s.get("colors"):
+        return theme.color(s["colors"][j])
+    return theme.color(s.get("color"), i)
 
+
+def horizontal_bars(canvas, chart, area, low, high, sums):
+    """The bars of a bar chart as rows in the area under its title, from
+    the category labels on the left; sums are those of stacked bars."""
+    theme = canvas.theme
+    x, y, w, h = area
+    categories = chart["categories"]
+    size = chart.get("size", 7)
+    label_width = min(max(canvas.width(c, size) for c in categories) + 12,
+                      w * 0.4)
+    value_room = 30 if chart.get("values", True) else 4
+    plot_x, plot_w = x + label_width, w - label_width - value_room
+    plot_top = y + 2
+    rows = len(categories)
+    row = (h - 14) / rows
+    span = high - low
+
+    def at(value):
+        return plot_x + (value - low) / span * plot_w
+
+    for tick in nice_ticks(low, high, 4):
+        if tick > high * 1.001:
+            continue
+        canvas.line(at(tick), plot_top, at(tick), plot_top + rows * row,
+                    theme.grid, 0.5, "1.5,1.5")
+        canvas.text(at(tick), plot_top + rows * row + 9,
+                    number(tick, chart), 6.5, theme.muted, "middle")
+    thickness = row * chart.get("thickness", 0.66)
+    for j, category in enumerate(categories):
+        middle = plot_top + j * row + row / 2
+        canvas.text(x, middle + size * 0.35, category, size, theme.ink)
+        bar = (j, middle, thickness)
+        if sums is not None:
+            row_stack(canvas, chart, bar, at(max(low, 0)), (span, plot_w),
+                      sums[j])
+        else:
+            row_group(canvas, chart, bar, at, at(max(low, 0)))
+    if chart.get("target") is not None:
+        tx = at(chart["target"])
+        canvas.line(tx, plot_top - 2, tx, plot_top + rows * row,
+                    theme.status["bad"], 1, "3,2")
+        canvas.text(tx + 2, plot_top + 5,
+                    chart.get("target_label", "target"), 6.5,
+                    theme.status["bad"])
+
+
+def row_stack(canvas, chart, bar, left, scale, total):
+    """The stacked bar (category j, middle, thickness) of a horizontal bar
+    chart from left, plot_w points per span of values, with the labels
+    that fit in its parts and the total after it."""
+    theme = canvas.theme
+    j, middle, thickness = bar
+    span, plot_w = scale
+    for i, s in enumerate(chart["series"]):
+        value = s["values"][j]
+        color = value_color(theme, s, i, j)
+        width = value / span * plot_w
+        canvas.rect(left, middle - thickness / 2, width, thickness, color)
+        label = (s.get("labels") or [None] * len(chart["categories"]))[j]
+        if label is None and chart.get("inside") and value:
+            label = number(value, chart)
+        if label and canvas.width(label, 6.5) < width - 4:
+            canvas.text(left + width / 2, middle + 2.3, label,
+                        6.5, theme.on(color), "middle")
+        left += width
+    if chart.get("values", True):
+        canvas.text(left + 3, middle + 2.3, number(total, chart), 6.5,
+                    theme.ink, bold=True)
+
+
+def row_group(canvas, chart, bar, at, zero):
+    """The grouped bars (category j, middle, thickness) of a horizontal
+    bar chart, one band each, from zero, with their values."""
+    theme = canvas.theme
+    j, middle, thickness = bar
+    series = chart["series"]
+    band = thickness / len(series)
+    for i, s in enumerate(series):
+        value = s["values"][j]
+        if value is None:
+            continue
+        top_y = middle - thickness / 2 + i * band
+        x0, x1 = sorted((zero, at(value)))
+        canvas.rect(x0, top_y, x1 - x0, band * 0.9,
+                    value_color(theme, s, i, j), radius=theme.radius)
+        if not chart.get("values", True):
+            continue
+        if value < 0:
+            canvas.text(x0 - 3, top_y + band * 0.45 + 2.3,
+                        number(value, chart), 6.5, theme.ink, "end")
+        else:
+            canvas.text(x1 + 3, top_y + band * 0.45 + 2.3,
+                        number(value, chart), 6.5, theme.ink)
+
+
+def vertical_bars(canvas, chart, area, top, limits, sums):
+    """The bars of a bar chart as columns over a value axis, top points
+    under the top of the area; sums are those of stacked bars."""
+    theme = canvas.theme
+    x, y, w, h = area
+    low, high = limits
+    categories = chart["categories"]
     box, scale = axis_frame(canvas, chart, x, y + top + 6, w,
                             h - top - 22, low, high * 1.08)
     count = len(categories)
@@ -736,37 +835,11 @@ def bar_chart(canvas, chart, x, y, w, h):
         if j % every == 0:
             canvas.text(center, box[1] + box[3] + 10, category, 6.5,
                         theme.muted, "middle")
-        if stacked:
-            bottom = scale(0)
-            for i, s in enumerate(series):
-                value = s["values"][j]
-                height = scale(0) - scale(value) if value > 0 else 0
-                color = value_color(s, i, j)
-                canvas.rect(center - thickness / 2, bottom - height,
-                            thickness, height, color)
-                if chart.get("inside") and height > 11 and value:
-                    canvas.text(center, bottom - height / 2 + 2.3,
-                                number(value, chart), 6, theme.on(color),
-                                "middle")
-                bottom -= height
-            if show:
-                canvas.text(center, bottom - 3, number(sums[j], chart), 6.5,
-                            theme.ink, "middle", bold=True)
+        bar = (j, center, thickness)
+        if sums is not None:
+            column_stack(canvas, chart, bar, scale, sums[j])
         else:
-            band = thickness / len(series)
-            for i, s in enumerate(series):
-                value = s["values"][j]
-                if value is None:
-                    continue
-                left = center - thickness / 2 + i * band
-                y0, y1 = sorted((scale(0), scale(value)))
-                canvas.rect(left, y0, band * 0.92, y1 - y0,
-                            value_color(s, i, j), radius=theme.radius)
-                if show:
-                    label_y = y0 - 3 if value >= 0 else y1 + 8
-                    canvas.text(left + band * 0.46, label_y,
-                                number(value, chart), 6.5, theme.ink,
-                                "middle")
+            column_group(canvas, chart, bar, scale)
     if chart.get("target") is not None:
         ty = scale(chart["target"])
         canvas.line(box[0], ty, box[0] + box[2], ty, theme.status["bad"], 1,
@@ -774,6 +847,49 @@ def bar_chart(canvas, chart, x, y, w, h):
         canvas.text(box[0] + box[2], ty - 3,
                     chart.get("target_label", "target"), 6.5,
                     theme.status["bad"], "end")
+
+
+def column_stack(canvas, chart, bar, scale, total):
+    """The stacked column (category j, center, thickness) of a vertical
+    bar chart, with the values that fit in its parts and the total over
+    it."""
+    theme = canvas.theme
+    j, center, thickness = bar
+    bottom = scale(0)
+    for i, s in enumerate(chart["series"]):
+        value = s["values"][j]
+        height = scale(0) - scale(value) if value > 0 else 0
+        color = value_color(theme, s, i, j)
+        canvas.rect(center - thickness / 2, bottom - height, thickness,
+                    height, color)
+        if chart.get("inside") and height > 11 and value:
+            canvas.text(center, bottom - height / 2 + 2.3,
+                        number(value, chart), 6, theme.on(color), "middle")
+        bottom -= height
+    if chart.get("values", True):
+        canvas.text(center, bottom - 3, number(total, chart), 6.5,
+                    theme.ink, "middle", bold=True)
+
+
+def column_group(canvas, chart, bar, scale):
+    """The grouped columns (category j, center, thickness) of a vertical
+    bar chart, one band each, with their values."""
+    theme = canvas.theme
+    j, center, thickness = bar
+    series = chart["series"]
+    band = thickness / len(series)
+    for i, s in enumerate(series):
+        value = s["values"][j]
+        if value is None:
+            continue
+        x0 = center - thickness / 2 + i * band
+        y0, y1 = sorted((scale(0), scale(value)))
+        canvas.rect(x0, y0, band * 0.92, y1 - y0,
+                    value_color(theme, s, i, j), radius=theme.radius)
+        if chart.get("values", True):
+            label_y = y0 - 3 if value >= 0 else y1 + 8
+            canvas.text(x0 + band * 0.46, label_y, number(value, chart),
+                        6.5, theme.ink, "middle")
 
 
 def arc(cx, cy, radius, inner, start, end):
@@ -823,20 +939,36 @@ def donut(canvas, chart, x, y, w, h):
                     theme.page, 1)
         angle += sweep
     if chart.get("center"):
-        big, small = chart["center"]
-        size = min(15, radius * 0.42)
-        while size > 6 and canvas.width(big, size, True) > hole * 1.7:
-            size -= 0.5
-        canvas.text(cx, cy + 2, big, size, theme.ink, "middle", bold=True)
-        if hole > 18:
-            canvas.text(cx, cy + 11, small, 6.5, theme.muted, "middle")
+        donut_center(canvas, chart["center"], cx, cy, radius, hole)
     if stacked:
         lx, ly = x + 2, cy + radius + 12
     else:
         lx = cx + radius + 14
         row = min(14, (h - top) / len(segments))
         ly = cy - row * len(segments) / 2 + row * 0.7
-    value_x = x + w
+    donut_legend(canvas, chart, (lx, ly), row, x + w, shares)
+
+
+def donut_center(canvas, center, cx, cy, radius, hole):
+    """The big and the small text in the hole of a donut."""
+    theme = canvas.theme
+    big, small = center
+    size = min(15, radius * 0.42)
+    while size > 6 and canvas.width(big, size, True) > hole * 1.7:
+        size -= 0.5
+    canvas.text(cx, cy + 2, big, size, theme.ink, "middle", bold=True)
+    if hole > 18:
+        canvas.text(cx, cy + 11, small, 6.5, theme.muted, "middle")
+
+
+def donut_legend(canvas, chart, start, row, value_x, shares):
+    """The legend of a donut from start, a row per segment: its swatch,
+    its label, shortened to fit, its value ending at value_x and its
+    share."""
+    theme = canvas.theme
+    segments = chart["segments"]
+    total = sum(s[1] for s in segments)
+    lx, ly = start
     values_width = max(canvas.width(number(s[1], chart), 7, True)
                        for s in segments)
     for index, segment in enumerate(segments):
@@ -869,33 +1001,8 @@ def risk_matrix(canvas, chart, x, y, w, h):
         len(r) > 3 for r in chart["risks"]) else 1))
     cell = side / levels
     mx, my = x + axis + 10, y + top
-    for row in range(levels):
-        impact = levels - row
-        for col in range(levels):
-            likelihood = col + 1
-            score = impact * likelihood
-            if score >= 15:
-                color = theme.status["bad"]
-            elif score >= 10:
-                color = theme.tint(theme.status["bad"], 0.45)
-            elif score >= 5:
-                color = theme.tint(theme.status["warn"], 0.35)
-            else:
-                color = theme.tint(theme.status["good"], 0.45)
-            canvas.rect(mx + col * cell, my + row * cell, cell, cell, color,
-                        theme.page, 1.5)
-    canvas.parts.append(
-        f'<text x="{x + 6:.2f}" y="{my + side / 2:.2f}" '
-        f'font-family="{theme.font}" font-size="6.5" fill="{theme.muted}" '
-        f'text-anchor="middle" transform="rotate(-90 {x + 6:.2f} '
-        f'{my + side / 2:.2f})">impact</text>')
-    for index in range(levels):
-        canvas.text(mx - 4, my + index * cell + cell / 2 + 2.3,
-                    str(levels - index), 6.5, theme.muted, "end")
-        canvas.text(mx + index * cell + cell / 2, my + side + 9,
-                    str(index + 1), 6.5, theme.muted, "middle")
-    canvas.text(mx + side / 2, my + side + 18, "likelihood", 6.5,
-                theme.muted, "middle")
+    risk_grid(canvas, levels, (mx, my), cell)
+    risk_axes(canvas, levels, x, (mx, my), cell, side)
     occupied = {}
     pill = min(cell * 0.42, 15)
 
@@ -920,21 +1027,67 @@ def risk_matrix(canvas, chart, x, y, w, h):
         canvas.circle(px, py, pill / 2, theme.ink)
         canvas.text(px, py + 2.2, risk[0], min(6, pill * 0.45), theme.page,
                     "middle", bold=True)
-    described = [r for r in chart["risks"] if len(r) > 3]
-    if described:
-        lx = mx + side + 18
-        ly = my + 8
-        for risk in described:
-            canvas.text(lx, ly, risk[0], 7, theme.accent, bold=True)
-            used = canvas.lines(lx + 20, ly, risk[3], 7, x + w - lx - 20,
-                                theme.ink, limit=2)
-            ly += used * 8.4 + 4
-            if ly > y + h - 4:
-                break
-        if chart.get("residual"):
-            canvas.circle(lx + 3, y + h - 6, 3, theme.page, theme.ink, 1)
-            canvas.text(lx + 10, y + h - 4, "after treatment", 6.5,
-                        theme.muted)
+    if any(len(r) > 3 for r in chart["risks"]):
+        risk_list(canvas, chart, (mx + side + 18, my + 8), x + w, y + h)
+
+
+def risk_grid(canvas, levels, origin, cell):
+    """The cells of a risk matrix from origin, colored by their score,
+    the highest impact on top."""
+    theme = canvas.theme
+    mx, my = origin
+    for row in range(levels):
+        impact = levels - row
+        for col in range(levels):
+            likelihood = col + 1
+            score = impact * likelihood
+            if score >= 15:
+                color = theme.status["bad"]
+            elif score >= 10:
+                color = theme.tint(theme.status["bad"], 0.45)
+            elif score >= 5:
+                color = theme.tint(theme.status["warn"], 0.35)
+            else:
+                color = theme.tint(theme.status["good"], 0.45)
+            canvas.rect(mx + col * cell, my + row * cell, cell, cell, color,
+                        theme.page, 1.5)
+
+
+def risk_axes(canvas, levels, x, origin, cell, side):
+    """The impact axis, rotated, at x and the likelihood axis of a risk
+    matrix, with the numbers of the levels."""
+    theme = canvas.theme
+    mx, my = origin
+    canvas.parts.append(
+        f'<text x="{x + 6:.2f}" y="{my + side / 2:.2f}" '
+        f'font-family="{theme.font}" font-size="6.5" fill="{theme.muted}" '
+        f'text-anchor="middle" transform="rotate(-90 {x + 6:.2f} '
+        f'{my + side / 2:.2f})">impact</text>')
+    for index in range(levels):
+        canvas.text(mx - 4, my + index * cell + cell / 2 + 2.3,
+                    str(levels - index), 6.5, theme.muted, "end")
+        canvas.text(mx + index * cell + cell / 2, my + side + 9,
+                    str(index + 1), 6.5, theme.muted, "middle")
+    canvas.text(mx + side / 2, my + side + 18, "likelihood", 6.5,
+                theme.muted, "middle")
+
+
+def risk_list(canvas, chart, start, right, bottom):
+    """The ids and descriptions of the described risks from start, as
+    many as fit above bottom, and the key of the residual rings."""
+    theme = canvas.theme
+    lx, ly = start
+    for risk in (r for r in chart["risks"] if len(r) > 3):
+        canvas.text(lx, ly, risk[0], 7, theme.accent, bold=True)
+        used = canvas.lines(lx + 20, ly, risk[3], 7, right - lx - 20,
+                            theme.ink, limit=2)
+        ly += used * 8.4 + 4
+        if ly > bottom - 4:
+            break
+    if chart.get("residual"):
+        canvas.circle(lx + 3, bottom - 6, 3, theme.page, theme.ink, 1)
+        canvas.text(lx + 10, bottom - 4, "after treatment", 6.5,
+                    theme.muted)
 
 
 def heatmap(canvas, chart, x, y, w, h):
@@ -1047,7 +1200,6 @@ def timeline(canvas, chart, x, y, w, h):
     """Events (at, label, sub, status: done, now or planned) along a line
     from start to end, with phases (start, end, label) as bands under it
     and ticks (at, label)."""
-    theme = canvas.theme
     top = chart_title(canvas, chart, x, y, w)
     start, end = chart["start"], chart["end"]
     left, right = x + 6, x + w - 6
@@ -1055,8 +1207,29 @@ def timeline(canvas, chart, x, y, w, h):
     def at(value):
         return left + (value - start) / (end - start) * (right - left)
 
-    phases = chart.get("phases", [])
     line_y = y + top + (h - top) * chart.get("line", 0.5)
+    band = 12
+    timeline_axis(canvas, chart, at, line_y, (left, right))
+    events = sorted(chart["events"], key=lambda e: e["at"])
+    room = (h - top) * 0.5 - band / 2 - 4
+    for index, event in enumerate(events):
+        up = event.get("side", "up" if index % 2 == 0 else "down") == "up"
+        stem = room - event.get("lift", 0) - 24
+        if not up and chart.get("ticks"):
+            stem -= 10
+        stem = max(stem * event.get("length", 1), 10)
+        y1 = line_y - band / 2 if up else line_y + band / 2
+        y2 = y1 - stem if up else y1 + stem
+        timeline_event(canvas, chart, event, (at(event["at"]), line_y),
+                       (y1, y2), (left, right))
+
+
+def timeline_axis(canvas, chart, at, line_y, span):
+    """The line of a timeline at line_y, or its phases as bands, and the
+    ticks under it."""
+    theme = canvas.theme
+    left, right = span
+    phases = chart.get("phases", [])
     band = 12
     for index, (p_start, p_end, label) in enumerate(phases):
         color = theme.color(None, index)
@@ -1074,47 +1247,46 @@ def timeline(canvas, chart, x, y, w, h):
                   if at(position) > right - 12 else "middle")
         canvas.text(at(position), line_y + band / 2 + 11, label, 6.5,
                     theme.muted, anchor)
-    events = sorted(chart["events"], key=lambda e: e["at"])
-    room = (h - top) * 0.5 - band / 2 - 4
-    for index, event in enumerate(events):
-        ex = at(event["at"])
-        up = event.get("side", "up" if index % 2 == 0 else "down") == "up"
-        stem = room - event.get("lift", 0) - 24
-        if not up and chart.get("ticks"):
-            stem -= 10
-        stem = max(stem * event.get("length", 1), 10)
-        status = event.get("status", "planned")
-        color = (theme.ink if status == "done" else theme.accent
-                 if status == "now" else theme.muted)
-        y1 = line_y - band / 2 if up else line_y + band / 2
-        y2 = y1 - stem if up else y1 + stem
-        canvas.line(ex, y1, ex, y2, color, 0.6)
-        if status == "done":
-            canvas.circle(ex, line_y, 3.5, theme.ink, theme.page, 1)
-        elif status == "now":
-            canvas.circle(ex, line_y, 4.5, theme.page, theme.accent, 2)
-        else:
-            canvas.circle(ex, line_y, 3.5, theme.page, theme.muted, 1)
-        anchor = ("start" if ex < left + 40 else "end" if ex > right - 40
-                  else "middle")
-        width = chart.get("label_width", 90)
-        if up:
-            sub_y = y2 - 3
-            lines_count = len(wrap(event["label"], 7, width, theme.bold_font,
-                                   True))
-            if event.get("sub"):
-                canvas.text(ex, sub_y, event["sub"], 6.5, theme.muted, anchor)
-                sub_y -= 8.5
-            canvas.lines(ex, sub_y - (lines_count - 1) * 8.2, event["label"],
-                         7, width, color if status != "planned" else
-                         theme.ink, anchor, True, 1.17)
-        else:
-            used = canvas.lines(ex, y2 + 8, event["label"], 7, width,
-                                color if status != "planned" else theme.ink,
-                                anchor, True, 1.17)
-            if event.get("sub"):
-                canvas.text(ex, y2 + 8 + used * 8.2, event["sub"], 6.5,
-                            theme.muted, anchor)
+
+
+def timeline_event(canvas, chart, event, point, stem, span):
+    """An event at point (x, line_y): its dot on the line, its stem from
+    y1 to y2 and its label and sub at the end of the stem, kept inside
+    the span of the line."""
+    theme = canvas.theme
+    ex, line_y = point
+    y1, y2 = stem
+    left, right = span
+    up = y2 < y1
+    status = event.get("status", "planned")
+    color = (theme.ink if status == "done" else theme.accent
+             if status == "now" else theme.muted)
+    canvas.line(ex, y1, ex, y2, color, 0.6)
+    if status == "done":
+        canvas.circle(ex, line_y, 3.5, theme.ink, theme.page, 1)
+    elif status == "now":
+        canvas.circle(ex, line_y, 4.5, theme.page, theme.accent, 2)
+    else:
+        canvas.circle(ex, line_y, 3.5, theme.page, theme.muted, 1)
+    anchor = ("start" if ex < left + 40 else "end" if ex > right - 40
+              else "middle")
+    width = chart.get("label_width", 90)
+    ink = color if status != "planned" else theme.ink
+    if up:
+        sub_y = y2 - 3
+        lines_count = len(wrap(event["label"], 7, width, theme.bold_font,
+                               True))
+        if event.get("sub"):
+            canvas.text(ex, sub_y, event["sub"], 6.5, theme.muted, anchor)
+            sub_y -= 8.5
+        canvas.lines(ex, sub_y - (lines_count - 1) * 8.2, event["label"],
+                     7, width, ink, anchor, True, 1.17)
+    else:
+        used = canvas.lines(ex, y2 + 8, event["label"], 7, width, ink,
+                            anchor, True, 1.17)
+        if event.get("sub"):
+            canvas.text(ex, y2 + 8 + used * 8.2, event["sub"], 6.5,
+                        theme.muted, anchor)
 
 
 def waterfall(canvas, chart, x, y, w, h):
@@ -1318,58 +1490,69 @@ def tree(canvas, chart, x, y, w, h):
     gap = 6
     col_w = (w - gap * (len(children) - 1)) / len(children)
     size = chart.get("size", 6.8)
-
-    def node(nx, ny, nw, item, level):
-        label = (f"{item['code']}  " if item.get("code") else "") + \
-            item["label"]
-        rows = wrap(label, size, nw - 10, theme.bold_font if level < 2
-                    else theme.font, level < 2)
-        nh = len(rows) * size * 1.2 + 7 + (8 if item.get("note") else 0)
-        status = theme.color(item.get("status", "accent" if level == 0
-                                      else 0 if level == 1 else "grid"))
-        if level == 0:
-            fill, ink = theme.ink, theme.page
-        elif level == 1:
-            fill, ink = status, theme.on(status)
-        else:
-            fill, ink = theme.page, theme.ink
-        canvas.rect(nx, ny, nw, nh, fill,
-                    theme.tint(status, 0.3) if level > 1 else None, 0.75,
-                    theme.radius)
-        if level > 1 and item.get("status"):
-            canvas.rect(nx, ny, 2.5, nh, status)
-        canvas.lines(nx + nw / 2 if level < 2 else nx + 6, ny + size + 2,
-                     label, size, nw - 10, ink,
-                     "middle" if level < 2 else "start", level < 2)
-        if item.get("note"):
-            canvas.text(nx + (nw / 2 if level < 2 else 6), ny + nh - 3,
-                        item["note"], 6, theme.muted if level > 1 else ink,
-                        "middle" if level < 2 else "start")
-        return nh
-
     root_w = min(w * 0.4, 200)
-    root_h = node(x + (w - root_w) / 2, y + top, root_w, root, 0)
+    root_h = tree_node(canvas, root, (x + (w - root_w) / 2, y + top, root_w),
+                       0, size)
     bus = y + top + root_h + 8
     canvas.line(x + w / 2, y + top + root_h, x + w / 2, bus, theme.muted, 0.75)
     first = x + col_w / 2
     last = x + (len(children) - 1) * (col_w + gap) + col_w / 2
     canvas.line(first, bus, last, bus, theme.muted, 0.75)
     for index, child in enumerate(children):
-        cx = x + index * (col_w + gap)
-        canvas.line(cx + col_w / 2, bus, cx + col_w / 2, bus + 7,
-                    theme.muted, 0.75)
-        ch = node(cx, bus + 7, col_w, child, 1)
-        cy = bus + 7 + ch + 5
-        spine = cx + 4
-        for grandchild in child.get("children", []):
-            gh = node(cx + 9, cy, col_w - 9, grandchild, 2)
-            canvas.line(spine, cy + gh / 2, cx + 9, cy + gh / 2,
-                        theme.muted, 0.6)
-            last_mid = cy + gh / 2
-            cy += gh + 4
-        if child.get("children"):
-            canvas.line(spine, bus + 7 + ch, spine, last_mid, theme.muted,
-                        0.6)
+        tree_branch(canvas, child, x + index * (col_w + gap), bus, col_w,
+                    size)
+
+
+def tree_branch(canvas, child, cx, bus, col_w, size):
+    """A child of the root of a tree hanging from the bus at cx, over
+    the column of its own children joined by a spine."""
+    theme = canvas.theme
+    canvas.line(cx + col_w / 2, bus, cx + col_w / 2, bus + 7,
+                theme.muted, 0.75)
+    ch = tree_node(canvas, child, (cx, bus + 7, col_w), 1, size)
+    cy = bus + 7 + ch + 5
+    spine = cx + 4
+    for grandchild in child.get("children", []):
+        gh = tree_node(canvas, grandchild, (cx + 9, cy, col_w - 9), 2, size)
+        canvas.line(spine, cy + gh / 2, cx + 9, cy + gh / 2,
+                    theme.muted, 0.6)
+        last_mid = cy + gh / 2
+        cy += gh + 4
+    if child.get("children"):
+        canvas.line(spine, bus + 7 + ch, spine, last_mid, theme.muted, 0.6)
+
+
+def tree_node(canvas, item, place, level, size):
+    """A node of a tree at place (x, y, width), in the look of its
+    level; returns its height."""
+    theme = canvas.theme
+    nx, ny, nw = place
+    label = (f"{item['code']}  " if item.get("code") else "") + \
+        item["label"]
+    rows = wrap(label, size, nw - 10, theme.bold_font if level < 2
+                else theme.font, level < 2)
+    nh = len(rows) * size * 1.2 + 7 + (8 if item.get("note") else 0)
+    status = theme.color(item.get("status", "accent" if level == 0
+                                  else 0 if level == 1 else "grid"))
+    if level == 0:
+        fill, ink = theme.ink, theme.page
+    elif level == 1:
+        fill, ink = status, theme.on(status)
+    else:
+        fill, ink = theme.page, theme.ink
+    canvas.rect(nx, ny, nw, nh, fill,
+                theme.tint(status, 0.3) if level > 1 else None, 0.75,
+                theme.radius)
+    if level > 1 and item.get("status"):
+        canvas.rect(nx, ny, 2.5, nh, status)
+    canvas.lines(nx + nw / 2 if level < 2 else nx + 6, ny + size + 2,
+                 label, size, nw - 10, ink,
+                 "middle" if level < 2 else "start", level < 2)
+    if item.get("note"):
+        canvas.text(nx + (nw / 2 if level < 2 else 6), ny + nh - 3,
+                    item["note"], 6, theme.muted if level > 1 else ink,
+                    "middle" if level < 2 else "start")
+    return nh
 
 
 def tree_height(chart, w):
@@ -1468,7 +1651,6 @@ def sankey(canvas, chart, x, y, w, h):
     """Flows between nodes in columns. Nodes have id, label, col and color;
     links are (source id, target id, value). A node is as tall as the
     larger of what flows in and what flows out."""
-    theme = canvas.theme
     top = chart_title(canvas, chart, x, y, w)
     nodes = {node["id"]: dict(node) for node in chart["nodes"]}
     order = [node["id"] for node in chart["nodes"]]
@@ -1506,6 +1688,15 @@ def sankey(canvas, chart, x, y, w, h):
             node["h"] = max(node["value"] * scale, 1)
             node["in_at"] = node["out_at"] = cursor
             cursor += node["h"] + gap
+    sankey_links(canvas, chart, nodes, scale, node_w)
+    for index, key in enumerate(order):
+        sankey_node(canvas, chart, nodes[key], index, columns, node_w)
+
+
+def sankey_links(canvas, chart, nodes, scale, node_w):
+    """The flows of a sankey, from the right of each source to the left
+    of its target, each under the ones before it."""
+    theme = canvas.theme
     for index, (source, target, value, *rest) in enumerate(chart["links"]):
         a, b = nodes[source], nodes[target]
         color = theme.color(rest[0] if rest else b.get("color", index))
@@ -1521,27 +1712,32 @@ def sankey(canvas, chart, x, y, w, h):
                     f"{y2 + thick:.2f} {middle:.2f},{y1 + thick:.2f} "
                     f"{x1:.2f},{y1 + thick:.2f} Z",
                     theme.tint(color, chart.get("tint", 0.62)))
-    for index, key in enumerate(order):
-        node = nodes[key]
-        color = theme.color(node.get("color", index))
-        canvas.rect(node["x"], node["y"], node_w, node["h"], color)
-        middle = node["y"] + node["h"] / 2
-        value = number(node["value"], chart)
-        if node["col"] == 0:
-            canvas.text(node["x"] - 4, middle - 1, node["label"], size,
-                        theme.ink, "end", bold=True)
-            canvas.text(node["x"] - 4, middle + 7, value, size - 0.5,
-                        theme.muted, "end")
-            continue
-        label_x = node["x"] + node_w + 4
-        if node["col"] != columns - 1:
-            box = max(canvas.width(node["label"], size, True),
-                      canvas.width(value, size - 0.5)) + 6
-            canvas.rect(label_x - 2, middle - 9, box, 19, theme.page,
-                        radius=2)
-        canvas.text(label_x, middle - 1, node["label"], size, theme.ink,
-                    bold=True)
-        canvas.text(label_x, middle + 7, value, size - 0.5, theme.muted)
+
+
+def sankey_node(canvas, chart, node, index, columns, node_w):
+    """A node of a sankey with its label and value: on its left in the
+    first column, on its right, over a plate in the middle ones, in the
+    others."""
+    theme = canvas.theme
+    size = chart.get("size", 7)
+    color = theme.color(node.get("color", index))
+    canvas.rect(node["x"], node["y"], node_w, node["h"], color)
+    middle = node["y"] + node["h"] / 2
+    value = number(node["value"], chart)
+    if node["col"] == 0:
+        canvas.text(node["x"] - 4, middle - 1, node["label"], size,
+                    theme.ink, "end", bold=True)
+        canvas.text(node["x"] - 4, middle + 7, value, size - 0.5,
+                    theme.muted, "end")
+        return
+    label_x = node["x"] + node_w + 4
+    if node["col"] != columns - 1:
+        box = max(canvas.width(node["label"], size, True),
+                  canvas.width(value, size - 0.5)) + 6
+        canvas.rect(label_x - 2, middle - 9, box, 19, theme.page, radius=2)
+    canvas.text(label_x, middle - 1, node["label"], size, theme.ink,
+                bold=True)
+    canvas.text(label_x, middle + 7, value, size - 0.5, theme.muted)
 
 
 def gauges(canvas, chart, x, y, w, h):
@@ -1659,20 +1855,10 @@ def stylesheet(design):
     or "plain", in heading_case "upper" or "lower"), the body_align and
     the table style ("lines", "grid", "zebra" or "slab").
     """
-    accent = design["accent"]
-    muted = design.get("muted", "#5b6470")
-    ink = design.get("ink", "#1f2328")
-    page = design.get("page", "#ffffff")
     body = design["font"]
-    heading_font = design.get("heading_font", body)
-    header = design.get("header", "rule")
-    heading = design.get("heading", "rule")
     width = text_width(design)
-    scale = {"compact": 0.95, "regular": 1, "airy": 1.05,
-             "spacious": 1.1}[design.get("density", "regular")]
-    size = design.get("body_size", BODY_SIZE)
-    line = round(size * 1.4 * scale * 2) / 2
-    align = "center" if header in ("centered", "frame") else "start"
+    size, line = body_metrics(design)
+    ink = design.get("ink", "#1f2328")
 
     sheet = {}
 
@@ -1681,7 +1867,43 @@ def stylesheet(design):
                        "before": 0, "after": 0, "color": ink,
                        "width": width, **spec}
 
-    title_size = design.get("title_size", 24) * scale
+    header_styles(add, design)
+    heading_style(add, design)
+    text_roles(add, design)
+    cell_styles(sheet, add, design)
+    return sheet
+
+
+def header_align(design):
+    """How the header of the design is aligned."""
+    return ("center" if design.get("header", "rule") in ("centered", "frame")
+            else "start")
+
+
+def density(design):
+    """How much the density of the design scales line heights and titles."""
+    return {"compact": 0.95, "regular": 1, "airy": 1.05,
+            "spacious": 1.1}[design.get("density", "regular")]
+
+
+def body_metrics(design):
+    """The size and the line height of the body text of the design."""
+    size = design.get("body_size", BODY_SIZE)
+    return size, round(size * 1.4 * density(design) * 2) / 2
+
+
+def header_styles(add, design):
+    """The styles of the eyebrow, the title and the subtitle, in the look
+    of the header of the design."""
+    accent = design["accent"]
+    muted = design.get("muted", "#5b6470")
+    ink = design.get("ink", "#1f2328")
+    page = design.get("page", "#ffffff")
+    heading_font = design.get("heading_font", design["font"])
+    header = design.get("header", "rule")
+    size, line = body_metrics(design)
+    align = header_align(design)
+    title_size = design.get("title_size", 24) * density(design)
     eyebrow = dict(font=heading_font, size=size - 1.5, line=line - 2,
                    bold=True, color=accent, caps=True, align=align)
     title = dict(font=heading_font, size=title_size, line=title_size * 1.18,
@@ -1709,6 +1931,15 @@ def stylesheet(design):
     add("title", **title)
     add("subtitle", **subtitle)
 
+
+def heading_style(add, design):
+    """The style of the headings of the sections, in the look of the
+    heading of the design."""
+    accent = design["accent"]
+    page = design.get("page", "#ffffff")
+    heading_font = design.get("heading_font", design["font"])
+    heading = design.get("heading", "rule")
+    size, line = body_metrics(design)
     common = dict(font=heading_font, size=size + 2.5, line=line + 4,
                   before=14, after=6, bold=True, color=accent, keep=True,
                   case=design.get("heading_case"))
@@ -1730,6 +1961,15 @@ def stylesheet(design):
     else:
         add("heading", **{**common, "size": size + 3.5, "line": line + 6})
 
+
+def text_roles(add, design):
+    """The styles of the text of the sections: entries, body, bullets,
+    tags, mottos, callouts, figures and captions."""
+    accent = design["accent"]
+    muted = design.get("muted", "#5b6470")
+    page = design.get("page", "#ffffff")
+    heading_font = design.get("heading_font", design["font"])
+    size, line = body_metrics(design)
     add("entry", size=size + 0.5, line=line + 0.5, before=8, bold=True,
         keep=True, tab=True)
     add("meta", size=size - 0.5, line=line - 0.5, after=2, italic=True,
@@ -1756,6 +1996,16 @@ def stylesheet(design):
     add("spacer", size=1, line=1)
     add("caption", size=size - 1.5, line=line - 3, after=8, italic=True,
         color=muted, before=-4)
+
+
+def cell_styles(sheet, add, design):
+    """The styles of the cells of tables and of the document control
+    strip, of the footer, and of entries that end their section."""
+    accent = design["accent"]
+    muted = design.get("muted", "#5b6470")
+    page = design.get("page", "#ffffff")
+    size, line = body_metrics(design)
+    align = header_align(design)
     add("cell", size=size - 1, line=line - 2.5, align="start")
     add("cell-head", size=size - 1.5, line=line - 3, bold=True, color=page
         if design.get("table") == "slab" else accent, caps=True,
@@ -1779,7 +2029,6 @@ def stylesheet(design):
     add("footer", size=7.5, line=FOOTER_HEIGHT, color=muted, align="center")
     add("entry-end", **{**sheet["entry"], "keep": False})
     add("meta-end", **{**sheet["meta"], "keep": False})
-    return sheet
 
 
 def paragraph_style(parent, name, spec):
@@ -2022,59 +2271,11 @@ def paginate(blocks, sheet, room, marks=None):
     end."""
     pages, used = 1, 0.0
     page, room = room, room - WRAP_RESERVE
-
-    def need(index):
-        """The height that must go on the page with block index: the block,
-        and the start of the next if it keeps with it."""
-        total, i = 0.0, index
-        while i < len(blocks):
-            block = blocks[i]
-            if block.keep and i + 1 < len(blocks):
-                total += block.height if isinstance(block, Paragraph) else \
-                    block.minimum()
-                i += 1
-            else:
-                # a heading kept with a figure may end the page with it
-                return (total + block.minimum()
-                        - (WRAP_RESERVE if isinstance(block, Figure) else 0))
-        return total
-
     for index, block in enumerate(blocks):
-        if used and used + need(index) > room:
+        if used and used + kept_height(blocks, index) > room:
             pages, used = pages + 1, 0.0
         if isinstance(block, Paragraph):
-            # the space before, unless the paragraph starts a page
-            gap = block.before if used else 0.0
-            if marks is not None:
-                fits = used + block.height <= room or block.split
-                marks.append((pages, used + block.head - block.before + gap)
-                             if fits or not used else
-                             (pages + 1, block.head - block.before))
-            if used + block.height <= room:
-                used += block.height - block.before + gap
-                continue
-            if not block.split:
-                if used:
-                    pages, used = pages + 1, 0.0
-                used += block.height - block.before
-                while used > room:
-                    pages, used = pages + 1, used - room
-                continue
-            remaining = block.count
-            head = block.head - block.before + gap
-            while used + head + remaining * block.line + block.tail > room:
-                fit = int((room - used - head) // block.line)
-                if remaining - fit == 1:
-                    fit -= 1
-                if fit < 2:
-                    fit = 0 if used else max(fit, 1)
-                if fit:
-                    remaining, head = remaining - fit, 0
-                else:
-                    # moved whole to the next page, which it starts
-                    head = block.head - block.before
-                pages, used = pages + 1, 0.0
-            used += head + remaining * block.line + block.tail
+            pages, used = place_paragraph(block, pages, used, room, marks)
         elif isinstance(block, Figure):
             if used and used + block.total > page:
                 pages, used = pages + 1, 0.0
@@ -2082,17 +2283,77 @@ def paginate(blocks, sheet, room, marks=None):
                 marks.append((pages, used + (block.before if used else 0)))
             used += block.total - (0.0 if used else block.before)
         else:
-            if used and used + block.minimum() > room:
-                pages, used = pages + 1, 0.0
-            if marks is not None:
-                marks.append((pages, used))
-            used += block.head
-            for height in block.heights:
-                if used + height > room:
-                    pages, used = pages + 1, block.head
-                used += height
-            used += block.after
+            pages, used = place_table(block, pages, used, room, marks)
     return pages, used
+
+
+def kept_height(blocks, index):
+    """The height that must go on the page with block index: the block,
+    and the start of the next if it keeps with it."""
+    total, i = 0.0, index
+    while i < len(blocks):
+        block = blocks[i]
+        if block.keep and i + 1 < len(blocks):
+            total += block.height if isinstance(block, Paragraph) else \
+                block.minimum()
+            i += 1
+        else:
+            # a heading kept with a figure may end the page with it
+            return (total + block.minimum()
+                    - (WRAP_RESERVE if isinstance(block, Figure) else 0))
+    return total
+
+
+def place_paragraph(block, pages, used, room, marks):
+    """The page and the height used after a paragraph that starts at used
+    on page pages: one that does not fit is split between its lines,
+    keeping two on each page, or moved whole to the next page."""
+    # the space before, unless the paragraph starts a page
+    gap = block.before if used else 0.0
+    if marks is not None:
+        fits = used + block.height <= room or block.split
+        marks.append((pages, used + block.head - block.before + gap)
+                     if fits or not used else
+                     (pages + 1, block.head - block.before))
+    if used + block.height <= room:
+        return pages, used + (block.height - block.before + gap)
+    if not block.split:
+        if used:
+            pages, used = pages + 1, 0.0
+        used += block.height - block.before
+        while used > room:
+            pages, used = pages + 1, used - room
+        return pages, used
+    remaining = block.count
+    head = block.head - block.before + gap
+    while used + head + remaining * block.line + block.tail > room:
+        fit = int((room - used - head) // block.line)
+        if remaining - fit == 1:
+            fit -= 1
+        if fit < 2:
+            fit = 0 if used else max(fit, 1)
+        if fit:
+            remaining, head = remaining - fit, 0
+        else:
+            # moved whole to the next page, which it starts
+            head = block.head - block.before
+        pages, used = pages + 1, 0.0
+    return pages, used + (head + remaining * block.line + block.tail)
+
+
+def place_table(block, pages, used, room, marks):
+    """The page and the height used after a table that starts at used on
+    page pages; it breaks between rows and repeats its head."""
+    if used and used + block.minimum() > room:
+        pages, used = pages + 1, 0.0
+    if marks is not None:
+        marks.append((pages, used))
+    used += block.head
+    for height in block.heights:
+        if used + height > room:
+            pages, used = pages + 1, block.head
+        used += height
+    return pages, used + block.after
 
 
 # content
@@ -2182,15 +2443,8 @@ def section_items(section, number, design, theme, pages):
     step = section.get("step", 1)
     blocks = []
     if section.get("heading"):
-        title = section["heading"]
-        if design.get("numbered"):
-            title = f"{number:02d} · {title}"
-        if design.get("heading_format"):
-            slug = re.sub(r"[^a-z0-9]+", "-", section["heading"].lower())
-            title = design["heading_format"].format(
-                title=section["heading"], number=number, slug=slug.strip("-"),
-                roman=roman(number))
-        blocks = [Paragraph("heading", runs(title))]
+        blocks = [Paragraph("heading", runs(heading_text(section, number,
+                                                         design)))]
     root = Item(blocks)
 
     kind = section["kind"]
@@ -2214,46 +2468,73 @@ def section_items(section, number, design, theme, pages):
             Item([Paragraph("tag", [(label + ": ", "accent")] + runs(value))],
                  weight + index * step, root)
     elif kind == "entries":
-        inner = section.get("inner", 1)
-        for index, entry in enumerate(section["entries"]):
-            base = weight + index * step
-            parent = Item(entry_blocks(entry, design), base - inner / 2,
-                          root)
-            children = ([Paragraph("body", runs(text))
-                         for text in entry.get("text", [])]
-                        + [Paragraph("field", [(label + ": ", "accent")]
-                                     + runs(value))
-                           for label, value in entry.get("fields", [])]
-                        + [bullet(text, design)
-                           for text in entry.get("items", [])])
-            for line, block in enumerate(children):
-                Item([block], base + line * inner, parent)
-            for line, text in enumerate(entry.get("story", [])):
-                Item([Paragraph("body", runs(text))],
-                     section.get("story", weight + 6) + index * step + line,
-                     parent)
+        entry_items(section, design, root)
     elif kind == "figure":
         Item([figure(section, design, theme, pages)], weight, root)
         if section.get("caption"):
             Item([Paragraph("caption", runs(section["caption"]))],
                  weight + section.get("caption_step", 2), root.children[-1])
     elif kind == "table":
-        # every row is an item of its own, or, for a whole table such as a
-        # balance sheet, all rows are one item: the table is put together
-        # from the rows that go in when the document is written. Rows that
-        # are dicts can have min_pages and max_pages of their own.
-        rows = [row for row in section["rows"] if not isinstance(row, dict)
-                or row.get("min_pages", 1) <= pages
-                <= row.get("max_pages", 4)]
-        if section.get("whole"):
-            Item([("row", section, row) for row in rows], weight, root)
-        else:
-            for index, row in enumerate(rows):
-                Item([("row", section, row)], weight + index * step, root)
-        root.table = section
+        table_items(section, pages, root)
     else:
         raise ValueError(f"unknown section kind: {kind}")
     return root
+
+
+def heading_text(section, number, design):
+    """The heading of a section, numbered or formatted by the design."""
+    title = section["heading"]
+    if design.get("numbered"):
+        title = f"{number:02d} · {title}"
+    if design.get("heading_format"):
+        slug = re.sub(r"[^a-z0-9]+", "-", section["heading"].lower())
+        title = design["heading_format"].format(
+            title=section["heading"], number=number, slug=slug.strip("-"),
+            roman=roman(number))
+    return title
+
+
+def entry_items(section, design, root):
+    """The entries of a section under root: each entry is an item, over
+    an item for each of its lines and of the lines of its story."""
+    weight = section.get("weight", 1)
+    step = section.get("step", 1)
+    inner = section.get("inner", 1)
+    for index, entry in enumerate(section["entries"]):
+        base = weight + index * step
+        parent = Item(entry_blocks(entry, design), base - inner / 2, root)
+        children = ([Paragraph("body", runs(text))
+                     for text in entry.get("text", [])]
+                    + [Paragraph("field", [(label + ": ", "accent")]
+                                 + runs(value))
+                       for label, value in entry.get("fields", [])]
+                    + [bullet(text, design)
+                       for text in entry.get("items", [])])
+        for line, block in enumerate(children):
+            Item([block], base + line * inner, parent)
+        for line, text in enumerate(entry.get("story", [])):
+            Item([Paragraph("body", runs(text))],
+                 section.get("story", weight + 6) + index * step + line,
+                 parent)
+
+
+def table_items(section, pages, root):
+    """The rows of a table section under root. Every row is an item of
+    its own, or, for a whole table such as a balance sheet, all rows are
+    one item: the table is put together from the rows that go in when
+    the document is written. Rows that are dicts can have min_pages and
+    max_pages of their own."""
+    weight = section.get("weight", 1)
+    step = section.get("step", 1)
+    rows = [row for row in section["rows"] if not isinstance(row, dict)
+            or row.get("min_pages", 1) <= pages
+            <= row.get("max_pages", 4)]
+    if section.get("whole"):
+        Item([("row", section, row) for row in rows], weight, root)
+    else:
+        for index, row in enumerate(rows):
+            Item([("row", section, row)], weight + index * step, root)
+    root.table = section
 
 
 def header_blocks(project, document, design):
@@ -2344,10 +2625,7 @@ def table_styles(automatic, design, sheet, name, table, meta=False):
     cells, plain, in the colors of its badges and in the styles of its
     rows. A section can choose its own look, e.g. "plain" for an address
     block."""
-    accent = design["accent"]
     page = design.get("page", "#ffffff")
-    muted = design.get("muted", "#5b6470")
-    ink = design.get("ink", "#1f2328")
     look = "meta" if meta else (table.section or {}).get(
         "look", design.get("table", "lines"))
     width = sheet["cell"]["width"]
@@ -2363,51 +2641,13 @@ def table_styles(automatic, design, sheet, name, table, meta=False):
                          style__family="table-column")
         element(column, "style:table-column-properties",
                 style__column_width=pt(w))
-    rule = f"0.75pt solid {mix(muted, page, 0.55)}"
-    strong = f"1pt solid {accent}"
 
-    def cell(style_name, background=None, head=False, stripe=False,
-             row=None):
+    def cell(style_name, background=None, **kind):
         cell_style = element(automatic, "style:style", style__name=style_name,
                              style__family="table-cell")
-        properties = {"fo__padding_top": pt(3.5 if head else 3),
-                      "fo__padding_bottom": pt(3.5 if head else 3),
-                      "fo__padding_left": "4pt", "fo__padding_right": "4pt"}
-        if look == "plain":
-            properties["fo__border"] = "none"
-            properties["fo__padding_left"] = "0pt"
-        elif look == "grid":
-            properties["fo__border"] = rule
-        elif look == "meta":
-            properties["fo__border_top"] = (f"0.75pt solid {accent}"
-                                            if head else "none")
-            properties["fo__border_bottom"] = ("none" if head else
-                                               f"0.75pt solid {accent}")
-            properties["fo__padding_top"] = "4pt" if head else "0pt"
-            properties["fo__padding_bottom"] = "0pt" if head else "4pt"
-            properties["fo__padding_left"] = "0pt"
-        else:
-            properties["fo__border_bottom"] = strong if head else rule
-        if look == "slab" and head:
-            background = accent
-        if look == "zebra" and stripe and not background:
-            background = mix(accent, page, 0.93)
-        if row in ("section", "highlight"):
-            background = mix(accent, page, 0.88 if row == "section"
-                             else 0.8)
-        if row == "subtotal":
-            properties["fo__border_top"] = f"0.75pt solid {ink}"
-        if row == "total":
-            properties["fo__border_top"] = f"1pt solid {ink}"
-            properties["fo__border_bottom"] = f"2.5pt double {ink}"
-        if background:
-            properties["fo__background_color"] = background
-        if look == "grid" and "fo__border_top" in properties:
-            properties.pop("fo__border")
-            properties.setdefault("fo__border_bottom", rule)
-            properties.update(fo__border_left=rule, fo__border_right=rule)
         element(cell_style, "style:table-cell-properties",
-                style__vertical_align="middle", **properties)
+                style__vertical_align="middle",
+                **cell_properties(design, look, background, **kind))
 
     cell(f"{name}.h", head=True)
     cell(f"{name}.d")
@@ -2418,6 +2658,55 @@ def table_styles(automatic, design, sheet, name, table, meta=False):
     for index, (text, tone) in enumerate(table.badges.items()):
         color = theme.color(tone)
         cell(f"{name}.b{index}", mix(color, page, 0.7))
+
+
+def cell_properties(design, look, background=None, head=False, stripe=False,
+                    row=None):
+    """The borders, paddings and background of the cells of a table in
+    the look, of its head, of a stripe or of a row of a financial
+    statement (section, subtotal, total or highlight)."""
+    accent = design["accent"]
+    page = design.get("page", "#ffffff")
+    muted = design.get("muted", "#5b6470")
+    ink = design.get("ink", "#1f2328")
+    rule = f"0.75pt solid {mix(muted, page, 0.55)}"
+    strong = f"1pt solid {accent}"
+    properties = {"fo__padding_top": pt(3.5 if head else 3),
+                  "fo__padding_bottom": pt(3.5 if head else 3),
+                  "fo__padding_left": "4pt", "fo__padding_right": "4pt"}
+    if look == "plain":
+        properties["fo__border"] = "none"
+        properties["fo__padding_left"] = "0pt"
+    elif look == "grid":
+        properties["fo__border"] = rule
+    elif look == "meta":
+        properties["fo__border_top"] = (f"0.75pt solid {accent}"
+                                        if head else "none")
+        properties["fo__border_bottom"] = ("none" if head else
+                                           f"0.75pt solid {accent}")
+        properties["fo__padding_top"] = "4pt" if head else "0pt"
+        properties["fo__padding_bottom"] = "0pt" if head else "4pt"
+        properties["fo__padding_left"] = "0pt"
+    else:
+        properties["fo__border_bottom"] = strong if head else rule
+    if look == "slab" and head:
+        background = accent
+    if look == "zebra" and stripe and not background:
+        background = mix(accent, page, 0.93)
+    if row in ("section", "highlight"):
+        background = mix(accent, page, 0.88 if row == "section" else 0.8)
+    if row == "subtotal":
+        properties["fo__border_top"] = f"0.75pt solid {ink}"
+    if row == "total":
+        properties["fo__border_top"] = f"1pt solid {ink}"
+        properties["fo__border_bottom"] = f"2.5pt double {ink}"
+    if background:
+        properties["fo__background_color"] = background
+    if look == "grid" and "fo__border_top" in properties:
+        properties.pop("fo__border")
+        properties.setdefault("fo__border_bottom", rule)
+        properties.update(fo__border_left=rule, fo__border_right=rule)
+    return properties
 
 
 def write_table(body, automatic, design, sheet, name, table):
@@ -2487,25 +2776,9 @@ def typeset(project, document, design, pages):
     """The flat ODT document of the pages."""
     sheet, theme, blocks, _, _ = compose(project, document, design, pages)
     title = document["title"]
-
-    root = ET.Element(qualified("office:document"))
-    root.set(qualified("office:version"), "1.3")
-    root.set(qualified("office:mimetype"),
-             "application/vnd.oasis.opendocument.text")
-    meta = element(root, "office:meta")
-    element(meta, "dc:title").text = f"{project['name']} – {title}"
-    element(meta, "dc:creator").text = project.get("author", project["name"])
-
-    faces = element(root, "office:font-face-decls")
-    for font in sorted({spec["font"] for spec in sheet.values()}):
-        element(faces, "style:font-face", style__name=font,
-                svg__font_family=f"'{font}'")
-
-    styles = element(root, "office:styles")
-    default = element(styles, "style:default-style",
-                      style__family="paragraph")
-    element(default, "style:text-properties", style__font_name=design["font"],
-            fo__language="en", fo__country="GB", fo__hyphenate="false")
+    root = document_root(f"{project['name']} – {title}",
+                         project.get("author", project["name"]))
+    styles = default_styles(root, sheet, design)
     for role, spec in sheet.items():
         paragraph_style(styles, role, spec)
         if role in ("cell", "cell-head", "cell-head-plain", "cell-bold",
@@ -2521,35 +2794,11 @@ def typeset(project, document, design, pages):
             fo__padding="0pt", style__wrap="none")
 
     automatic = element(root, "office:automatic-styles")
-    layout = element(automatic, "style:page-layout", style__name="page")
-    margin = design.get("margin", MARGIN_X)
-    width, height = page_size(design)
-    page = ({"fo__background_color": design["page"], "draw__fill": "solid",
-             "draw__fill_color": design["page"]} if design.get("page") else {})
-    element(layout, "style:page-layout-properties",
-            fo__page_width=pt(width), fo__page_height=pt(height),
-            fo__margin_top=pt(MARGIN_TOP), fo__margin_bottom=pt(MARGIN_BOTTOM),
-            fo__margin_left=pt(margin), fo__margin_right=pt(margin),
-            style__print_orientation=design.get("orientation", "portrait"),
-            **page)
-    element(element(layout, "style:footer-style"),
-            "style:header-footer-properties",
-            fo__min_height=pt(FOOTER_HEIGHT),
-            fo__margin_top=pt(FOOTER_SPACING))
-
-    master = element(element(root, "office:master-styles"),
-                     "style:master-page", style__name="Standard",
-                     style__page_layout_name="page")
-    footer = element(element(master, "style:footer"), "text:p",
-                     text__style_name="footer")
-    footer.text = design.get("footer", f"{project['name']} · {title}")
-    if pages > 1:
-        footer.text += " · "
-        number = element(footer, "text:page-number",
-                         text__select_page="current")
-        number.text = "1"
-        number.tail = " / "
-        element(footer, "text:page-count").text = str(pages)
+    page_layout(automatic, design, page_size(design),
+                (MARGIN_TOP, MARGIN_BOTTOM, design.get("margin", MARGIN_X)),
+                FOOTER_SPACING)
+    master_footer(root, design.get("footer", f"{project['name']} · {title}"),
+                  pages)
 
     body = element(element(root, "office:body"), "office:text")
     tables = figures = 0
@@ -2558,22 +2807,90 @@ def typeset(project, document, design, pages):
             write_paragraph(body, block.role, block.content)
         elif isinstance(block, Figure):
             figures += 1
-            paragraph = element(body, "text:p", text__style_name="figure")
-            frame = element(paragraph, "draw:frame", draw__style_name="chart",
-                            draw__name=f"Figure {figures}",
-                            text__anchor_type="as-char",
-                            svg__width=pt(block.width),
-                            svg__height=pt(block.height), draw__z_index=0)
-            image = element(frame, "draw:image",
-                            draw__mime_type="image/svg+xml")
-            element(image, "office:binary-data").text = base64.b64encode(
-                block.svg.encode()).decode()
+            write_figure(body, block, f"Figure {figures}")
         else:
             tables += 1
             write_table(body, automatic, design, sheet, f"Table{tables}",
                         block)
             element(body, "text:p", text__style_name="spacer")
     return ET.tostring(root, encoding="unicode", xml_declaration=True)
+
+
+def document_root(title, creator):
+    """The root of a flat ODT text document with its title and creator."""
+    root = ET.Element(qualified("office:document"))
+    root.set(qualified("office:version"), "1.3")
+    root.set(qualified("office:mimetype"),
+             "application/vnd.oasis.opendocument.text")
+    meta = element(root, "office:meta")
+    element(meta, "dc:title").text = title
+    element(meta, "dc:creator").text = creator
+    return root
+
+
+def default_styles(root, sheet, design):
+    """The font faces of the styles of the sheet and the default paragraph
+    style; returns the office:styles for the other styles."""
+    faces = element(root, "office:font-face-decls")
+    for font in sorted({spec["font"] for spec in sheet.values()}):
+        element(faces, "style:font-face", style__name=font,
+                svg__font_family=f"'{font}'")
+    styles = element(root, "office:styles")
+    default = element(styles, "style:default-style",
+                      style__family="paragraph")
+    element(default, "style:text-properties", style__font_name=design["font"],
+            fo__language="en", fo__country="GB", fo__hyphenate="false")
+    return styles
+
+
+def page_layout(automatic, design, size, margins, spacing):
+    """The layout of the pages: their size (width, height), their margins
+    (top, bottom, sides) and the footer, spacing points under the text."""
+    width, height = size
+    top, bottom, side = margins
+    layout = element(automatic, "style:page-layout", style__name="page")
+    # LibreOffice paints the page from its fill, the background is for others
+    page = ({"fo__background_color": design["page"], "draw__fill": "solid",
+             "draw__fill_color": design["page"]} if design.get("page") else {})
+    element(layout, "style:page-layout-properties",
+            fo__page_width=pt(width), fo__page_height=pt(height),
+            fo__margin_top=pt(top), fo__margin_bottom=pt(bottom),
+            fo__margin_left=pt(side), fo__margin_right=pt(side),
+            style__print_orientation=design.get("orientation", "portrait"),
+            **page)
+    element(element(layout, "style:footer-style"),
+            "style:header-footer-properties",
+            fo__min_height=pt(FOOTER_HEIGHT), fo__margin_top=pt(spacing))
+
+
+def master_footer(root, text, pages):
+    """The master page with its footer: the text, and the page number and
+    count when there is more than one page."""
+    master = element(element(root, "office:master-styles"),
+                     "style:master-page", style__name="Standard",
+                     style__page_layout_name="page")
+    footer = element(element(master, "style:footer"), "text:p",
+                     text__style_name="footer")
+    footer.text = text
+    if pages > 1:
+        footer.text += " · "
+        number = element(footer, "text:page-number",
+                         text__select_page="current")
+        number.text = "1"
+        number.tail = " / "
+        element(footer, "text:page-count").text = str(pages)
+
+
+def write_figure(body, block, name):
+    """A figure as its SVG in a frame of its own paragraph."""
+    paragraph = element(body, "text:p", text__style_name="figure")
+    frame = element(paragraph, "draw:frame", draw__style_name="chart",
+                    draw__name=name, text__anchor_type="as-char",
+                    svg__width=pt(block.width),
+                    svg__height=pt(block.height), draw__z_index=0)
+    image = element(frame, "draw:image", draw__mime_type="image/svg+xml")
+    element(image, "office:binary-data").text = base64.b64encode(
+        block.svg.encode()).decode()
 
 
 def fill(project, document, design, pages):
