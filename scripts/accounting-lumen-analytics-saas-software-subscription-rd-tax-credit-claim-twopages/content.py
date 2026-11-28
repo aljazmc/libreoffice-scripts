@@ -205,7 +205,7 @@ DOCUMENT = {
                "status": 1, "note": "covered by the credit"},
               {"label": "Expected", "value": "Jun 2027", "status": 2,
                "note": "about 40 days after filing"}]}]},
-        {"heading": "N · Costs left out", "kind": "table", "weight": 2.0, "min_pages": 4,
+        {"heading": "N · Costs left out", "kind": "table", "weight": 2.0,
          "step": 0.05, "min_pages": 2,
          "columns": [("Cost", 2.4), ("Amount", 1, "end"),
                      ("Why left out", 2.4)],
@@ -223,7 +223,7 @@ DOCUMENT = {
              ("Credit expected", "within 40 days of filing"),
              ("Enquiry window", "12 months from the filing date"),
          ]},
-        {"heading": "P · Glossary", "kind": "tags", "weight": 2.6, "min_pages": 4,
+        {"heading": "P · Glossary", "kind": "tags", "weight": 2.6,
          "step": 0.1, "min_pages": 4, "items": [
              ("RDEC", "the R&D expenditure credit, 20 % of qualifying "
                       "spend, taxable"),
