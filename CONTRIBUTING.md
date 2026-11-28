@@ -19,7 +19,12 @@ If you have an idea for a new feature or improvement, open an issue to discuss i
 1. **Fork** the repository and create a new branch from `main` (e.g., `git checkout -b fix/your-issue-name`).
 2. **Make your changes** and keep them focused on a single bug or feature.
 3. **Test your code** to make sure everything works and existing tests pass.
-4. **Commit your changes** with a clear, descriptive message.
+4. **Commit your changes** with a clear, descriptive message in the
+   [Conventional Commits](https://www.conventionalcommits.org/) style. Keep
+   `feat:` and `fix:` for changes to the tools (`project.sh`, the exporters and
+   the typesetters), so the history shows what changes behaviour. Add a family
+   of examples, or many projects at once, in one `chore:` commit, not one
+   commit per project.
 5. **Open a Pull Request** against the `main` branch and briefly explain what you changed and why.
 
 ## Code Style
