@@ -1,0 +1,62 @@
+name: Release
+run-name: Release ${{ github.ref_name }} by @${{ github.actor }}
+
+# Push a version tag, e.g. `git tag -a v1.0.0 -m "v1.0.0" && git push origin v1.0.0`,
+# to publish a release of that commit with the gallery attached. The PDFs
+# are built from the tagged commit, so each one records the state of the
+# typesetters that produced it.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          show-progress: false
+      - uses: ./.github/actions/setup-libreoffice
+      - name: Build the gallery and compare pdfinfo with the names
+        run: |
+          status=0
+          for pdf in gallery/*.pdf; do
+            project=$(basename "$pdf" .pdf)
+            ./project.sh "$project" pdf
+            expected=$(case "$project" in
+              *-onepage) echo 1 ;; *-twopages) echo 2 ;; *-fourpages) echo 4 ;;
+            esac)
+            pages=$(pdfinfo "build/$project.pdf" | awk '/^Pages:/{print $2}')
+            if [ "$pages" != "$expected" ]; then
+              echo "::error::$project has $pages pages, not $expected"
+              status=1
+            fi
+          done
+          exit "$status"
+      - name: Package the gallery
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p "release/gallery-$TAG"
+          for pdf in gallery/*.pdf; do
+            cp "build/$(basename "$pdf")" "release/gallery-$TAG/"
+          done
+          # the previews of the README, as committed at the tag
+          cp gallery/*.png "release/gallery-$TAG/"
+          (cd release && zip -qr "gallery-$TAG.zip" "gallery-$TAG")
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "$TAG" \
+            --generate-notes "release/gallery-$TAG.zip" \
+            "release/gallery-$TAG"/*.pdf

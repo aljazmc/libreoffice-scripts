@@ -453,6 +453,21 @@ request, see [.github/workflows/ci.yml](.github/workflows/ci.yml). Its
 `pdf_pages.sh` on the documents the push or pull request changed, and
 checks that their PDFs embed the fonts of their designs.
 
+## Releases
+
+Every release is a tag `v<major>.<minor>.<patch>`. Pushing one runs
+[.github/workflows/release.yml](.github/workflows/release.yml): it builds
+the documents of `gallery/` from the tagged commit, checks that each PDF
+has the pages its name promises, and publishes a GitHub release with
+those PDFs attached, and with `gallery-<tag>.zip` holding them and the
+previews. A PDF from a release therefore tells you which version of the
+typesetters made it.
+
+```sh
+git tag -a v1.0.0 -m "v1.0.0"
+git push origin v1.0.0
+```
+
 ## License
 
 The scripts are licensed under the [MIT License](LICENSE). The files in

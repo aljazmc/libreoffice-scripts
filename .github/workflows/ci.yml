@@ -66,31 +66,7 @@ jobs:
         with:
           fetch-depth: 0
           show-progress: false
-      - name: Install LibreOffice, poppler and the fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libreoffice-writer poppler-utils fontconfig \
-            fonts-lato fonts-liberation fonts-dejavu-core fonts-texgyre \
-            fonts-urw-base35 fonts-quicksand fonts-noto-mono
-          # Ubuntu packages some fonts elsewhere than Debian
-          for font in "Liberation Sans Narrow:fonts-liberation-sans-narrow" \
-                      "DejaVu Sans Mono:fonts-dejavu-mono" \
-                      "Noto Sans Mono:fonts-noto-core"; do
-            fc-list "${font%%:*}" | grep -q . ||
-              sudo apt-get install -y --no-install-recommends "${font#*:}"
-          done
-          soffice --version
-      - name: Check that every font the designs name is installed
-        run: |
-          missing=0
-          for font in "Lato" "Liberation Sans" "Liberation Sans Narrow" \
-                      "DejaVu Sans" "DejaVu Sans Mono" "TeX Gyre Adventor" \
-                      "TeX Gyre Heros" "C059" "Nimbus Sans" "URW Gothic" \
-                      "Quicksand" "Noto Sans Mono"; do
-            fc-list "$font" | grep -q . || { echo "::error::$font is not installed"; missing=1; }
-          done
-          exit "$missing"
+      - uses: ./.github/actions/setup-libreoffice
       - name: Build the changed documents and compare pdfinfo with their names
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
