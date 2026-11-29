@@ -1,0 +1,45 @@
+name: Build
+run-name: Build of every document (${{ github.event_name }})
+
+# Build every document as PDF once a week and check that it has the pages its
+# name promises, and export the documents of the gallery to every format. Both are
+# too slow for every push, where ci.yml builds the changed documents. ubuntu-latest
+# and its LibreOffice change without a push. Run it by hand after a change to
+# scripts/typesetting/: Actions > Build > Run workflow.
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+
+# On GitHub every job runs on ubuntu-latest. act, on localhost, runs the jobs that
+# need LibreOffice in aljazmc/libreoffice-alpine or -debian and the others in
+# aljazmc/actions-alpine or -debian (see .actrc and .github/act.sh).
+jobs:
+  pdf:
+    runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          show-progress: false
+      - uses: ./.github/actions/setup-libreoffice
+      - run: tests/sh/pdf_pages.sh
+      - name: Check that the PDFs embed the fonts of their designs
+        run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts
+
+  exports:
+    runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          show-progress: false
+      - uses: ./.github/actions/setup-libreoffice
+      - run: python3 -m unittest discover tests/py -p test_exports.py

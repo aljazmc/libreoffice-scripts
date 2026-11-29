@@ -1,9 +1,10 @@
 name: Set up LibreOffice
 description: >
-  Install LibreOffice Writer, poppler and every font the designs name, and
+  Install LibreOffice, poppler, Pillow, which the export tests need, and every font the designs name, and
   fail when a font is missing or LibreOffice is older than the minimum, so
   the PDFs keep the pages their names promise.
 
+# act runs the jobs in images that bring all of it, so nothing is installed there
 inputs:
   libreoffice-minimum:
     description: >
@@ -17,18 +18,20 @@ runs:
   using: composite
   steps:
     - name: Install LibreOffice, poppler and the fonts
+      if: ${{ !env.ACT }}
       shell: bash
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
-          libreoffice-writer poppler-utils fontconfig \
+          libreoffice-writer libreoffice-calc libreoffice-draw libreoffice-impress \
+          poppler-utils fontconfig python3-pil \
           fonts-lato fonts-liberation fonts-dejavu-core fonts-texgyre \
           fonts-urw-base35 fonts-quicksand fonts-noto-mono
         # Ubuntu packages some fonts elsewhere than Debian
         for font in "Liberation Sans Narrow:fonts-liberation-sans-narrow" \
                     "DejaVu Sans Mono:fonts-dejavu-mono" \
                     "Noto Sans Mono:fonts-noto-core"; do
-          fc-list "${font%%:*}" | grep -q . ||
+          [ -n "$(fc-list "${font%%:*}")" ] ||
             sudo apt-get install -y --no-install-recommends "${font#*:}"
         done
     - name: Check that LibreOffice is the minimum version or later
@@ -42,7 +45,7 @@ runs:
           echo "::error::soffice --version printed no version"
           exit 1
         fi
-        if ! printf '%s\n%s\n' "$MINIMUM" "$version" | sort -V -C; then
+        if [ "$(printf '%s\n%s\n' "$MINIMUM" "$version" | sort -V | head -n 1)" != "$MINIMUM" ]; then
           echo "::error::LibreOffice $version is older than $MINIMUM"
           exit 1
         fi
@@ -55,6 +58,6 @@ runs:
                     "DejaVu Sans" "DejaVu Sans Mono" "TeX Gyre Adventor" \
                     "TeX Gyre Heros" "C059" "Nimbus Sans" "URW Gothic" \
                     "Quicksand" "Noto Sans Mono"; do
-          fc-list "$font" | grep -q . || { echo "::error::$font is not installed"; missing=1; }
+          [ -n "$(fc-list "$font")" ] || { echo "::error::$font is not installed"; missing=1; }
         done
         exit "$missing"

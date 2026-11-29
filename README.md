@@ -346,7 +346,7 @@ depend on the length, e.g. `{1: 150, 2: 170, 4: 190}`.
 for test in tests/sh/test_*.sh; do bash "$test"; done            # project.sh
 python3 -m unittest discover tests/py                            # all Python tests
 python3 -m unittest discover tests/py -p test_pages.py -k cv-onepage  # the page tests of some projects
-EXPORTS='job-hunting-*' python3 -m unittest discover tests/py -p test_exports.py
+EXPORTS='job-hunting-*-cv-onepage' python3 -m unittest discover tests/py -p test_exports.py
 ```
 
 The tests are split by language: `tests/sh/` tests `project.sh` with bash,
@@ -429,7 +429,8 @@ Python process (see `tests/py/documents.py`):
   drawings carry their format's signature. Every format needs a check of
   its own, so a new format can't go untested. It exports the projects shown
   in `gallery/`, or those `EXPORTS` names (a pattern, or `all`), in about
-  15 seconds each, and needs `soffice` and Pillow, so CI skips it. `apng`
+  15 seconds each, and needs `soffice` and Pillow. CI runs it on one document in
+  its `test-exports` job, and once a week on the gallery. `apng`
   is skipped for its size: LibreOffice's APNG filter ignores the size it
   is asked for.
 
@@ -437,7 +438,7 @@ Lint the code with [ShellCheck](https://www.shellcheck.net/) and
 [Ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-shellcheck project.sh tests/sh/*.sh
+shellcheck project.sh tests/sh/*.sh .github/*.sh
 ruff check .
 ```
 
@@ -458,6 +459,23 @@ checks that their PDFs embed the fonts of their designs. Its
 `console` block must print what it shows. A block after
 `<!-- readme: skip -->`, like the one under Usage, is not run, and the
 quick start clones the commit under test instead of GitHub.
+
+### CI on localhost
+
+[act](https://github.com/nektos/act) runs the same jobs on localhost, e.g. as the
+`gh act` extension of the GitHub CLI:
+
+<!-- readme: skip -->
+```sh
+gh act                    # in the Alpine images
+gh act -j test-python     # one job
+.github/act.sh            # in the Alpine images and, if they fail, in the Debian ones
+```
+
+The jobs that need LibreOffice run in `aljazmc/libreoffice-alpine` or
+`aljazmc/libreoffice-debian`, the others in `aljazmc/actions-alpine` or
+`aljazmc/actions-debian` (see `.actrc`). act can't fall back to another image, so
+only `.github/act.sh` tries Debian. On GitHub every job runs on `ubuntu-latest`.
 
 ## Releases
 
