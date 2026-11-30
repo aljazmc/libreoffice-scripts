@@ -103,6 +103,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 
 <!-- readme: skip -->
 ```sh
+./project.sh new <project>             # make a project from a template
 ./project.sh <project> <format>        # build one format
 ./project.sh <project> all             # build every format
 ./project.sh all <format>              # build every project
@@ -237,6 +238,14 @@ must be a valid Python name. A project needs nothing outside its folder but
 the typesetter of its family: `onepage.py` starts with
 `from typesetting.job_hunting import typeset`.
 
+`./project.sh new example-invoice-onepage` starts a project: it makes
+`scripts/example-invoice-onepage/` with a minimal `onepage.py` and
+`content.py` that build right away (a paragraph and a table, through the
+project management typesetter), to be changed into the real thing. The last
+part of the name sets the length: `twopages`, `fourpages` and `eightpages`
+need more content before they fill their pages, and any other name makes one
+page.
+
 **Exact page counts.** Every paragraph, entry, table row and chart in
 `content.py` has a priority, and the typesetter keeps the most important
 ones that fit, in document order. It estimates line wrapping from each
@@ -360,6 +369,8 @@ so they typeset nothing and never touch `build/` or `odf/`:
 
 - `tests/sh/test_project.sh` checks that `project.sh` rejects bad arguments
   with its usage and exit code 1.
+- `tests/sh/test_new.sh` checks that `project.sh new` makes a valid project and
+  rejects names that can't be one.
 - `tests/sh/test_formats.sh` checks that the formats of `project.sh`, the
   exporters in `scripts/` and this README agree: every format has an
   exporter that writes its own file, every exporter is listed, the Formats
