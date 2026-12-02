@@ -88,7 +88,7 @@ process() {
 clean() {
 
     find . -type d -name __pycache__ -prune -exec rm -rf {} +
-    rm -rf build odf
+    rm -rf build odf .cache .config .ruff_cache
 
 }
 
