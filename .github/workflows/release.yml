@@ -3,9 +3,13 @@ run-name: Release ${{ inputs.tag || github.ref_name }} by @${{ github.actor }}
 
 # Publish a release of a version tag with the gallery attached. The PDFs
 # are built from the tagged commit, so each one records the state of the
-# typesetters that produced it. tag.yml calls it for the tags it makes; a
-# tag pushed by hand, e.g. `git tag -a v1.0.0 -m "v1.0.0" && git push origin
-# v1.0.0`, starts it too.
+# typesetters that produced it, and in aljazmc/libreoffice-debian, pinned by
+# tag and digest, so they record one LibreOffice too: 25.2.3.2, of Debian 13,
+# which the documents are calibrated against. Raise the image by hand, to a
+# tag and digest on Docker Hub. The notes list the Conventional Commits since
+# the version before (see .github/release_notes.sh). tag.yml calls it for the
+# tags it makes; a tag pushed by hand, e.g. `git tag -a v1.0.0 -m "v1.0.0" &&
+# git push origin v1.0.0`, starts it too.
 
 on:
   push:
@@ -22,10 +26,15 @@ permissions:
   contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-26.04
-    permissions:
-      contents: write
+    timeout-minutes: 30
+    container:
+      image: aljazmc/libreoffice-debian:25.2.3.2-20261130@sha256:f6479b447d43aeac777dd8f82fad321b69cfa94af72a44a6649fe3820f186a23
+      # the checkout belongs to the runner's user, whom root can write for
+      options: --user root
+    outputs:
+      libreoffice: ${{ steps.version.outputs.libreoffice }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +42,12 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - uses: ./.github/actions/setup-libreoffice
+      - id: version
+        name: Record the version of LibreOffice
+        # "LibreOffice 25.2.3.2 520(Build:2)"
+        run: echo "libreoffice=$(soffice --version | awk '/^LibreOffice/ {print $2}')" >> "$GITHUB_OUTPUT"
       - name: Build the gallery and compare pdfinfo with the names
+        shell: bash
         run: |
           status=0
           for pdf in gallery/*.pdf; do
@@ -49,6 +63,30 @@ jobs:
             fi
           done
           exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gallery
+          path: build/*.pdf
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          # the notes need the commits since the version before
+          fetch-depth: 0
+          fetch-tags: true
+          show-progress: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: gallery
+          path: build
       - name: Package the gallery
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -60,11 +98,16 @@ jobs:
           # the previews of the README, as committed at the tag
           cp gallery/*.png "release/gallery-$TAG/"
           (cd release && zip -qr "gallery-$TAG.zip" "gallery-$TAG")
+      - name: Write the notes
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          LIBREOFFICE: ${{ needs.build.outputs.libreoffice }}
+        run: .github/release_notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           gh release create "$TAG" --verify-tag --title "$TAG" \
-            --generate-notes "release/gallery-$TAG.zip" \
+            --notes-file "$RUNNER_TEMP/notes.md" "release/gallery-$TAG.zip" \
             "release/gallery-$TAG"/*.pdf

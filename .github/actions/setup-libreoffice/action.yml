@@ -4,7 +4,8 @@ description: >
   fail when a font is missing or LibreOffice is older than the minimum, so
   the PDFs keep the pages their names promise.
 
-# act runs the jobs in images that bring all of it, so nothing is installed there
+# act runs the jobs in images that bring all of it, and so does release.yml:
+# nothing is installed where soffice is
 inputs:
   libreoffice-minimum:
     description: >
@@ -21,6 +22,10 @@ runs:
       if: ${{ !env.ACT }}
       shell: bash
       run: |
+        if command -v soffice > /dev/null; then
+          echo "LibreOffice is installed: $(soffice --version)"
+          exit 0
+        fi
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
           libreoffice-writer libreoffice-calc libreoffice-draw libreoffice-impress \

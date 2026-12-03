@@ -536,12 +536,19 @@ It tags the commit and runs
 builds the documents of `gallery/` from the tagged commit, checks that
 each PDF has the pages its name promises, and publishes a GitHub release
 with those PDFs attached, and with `gallery-<tag>.zip` holding them and
-the previews. A PDF from a release therefore tells you which version of
-the typesetters made it. A tag pushed by hand, such as `v1.0.0` when the
-typesetters are stable, is released the same way.
+the previews. It builds them in
+[aljazmc/libreoffice-debian](https://hub.docker.com/r/aljazmc/libreoffice-debian),
+pinned by tag and digest, with LibreOffice 25.2.3.2 of Debian 13, which the
+documents are calibrated against. A PDF from a release therefore tells you
+which version of the typesetters and of LibreOffice made it. The notes of
+the release list the commits since the last tag, by kind (breaking changes,
+features, fixes and other changes), and name that LibreOffice
+([.github/release_notes.sh](.github/release_notes.sh)). A tag pushed by
+hand, such as `v1.0.0` when the typesetters are stable, is released the
+same way.
 
-`tests/sh/test_next_version.sh` checks the rules of the table in a
-throwaway git repository.
+`tests/sh/test_next_version.sh` checks the rules of the table, and
+`tests/sh/test_release_notes.sh` the notes, in a throwaway git repository.
 
 ## License
 
