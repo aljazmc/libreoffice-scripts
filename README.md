@@ -554,6 +554,13 @@ same way.
 `tests/sh/test_next_version.sh` checks the rules of the table, and
 `tests/sh/test_release_notes.sh` the notes, in a throwaway git repository.
 
+[.github/workflows/pages.yml](.github/workflows/pages.yml) publishes the
+Gallery section of this README as a page on GitHub Pages, with the PDFs of
+`gallery/`, on every push to `main`
+([.github/gallery_page.py](.github/gallery_page.py)). It is skipped until
+Pages is turned on in the settings of the repository (Settings > Pages >
+Source: GitHub Actions).
+
 ## License
 
 The scripts are licensed under the [MIT License](LICENSE). The files in
