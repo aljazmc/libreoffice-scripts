@@ -1,7 +1,9 @@
 # Monthly pull requests that update the actions of the workflows and of
 # .github/actions/. They are pinned by commit, with the version in a comment
 # that Dependabot updates too. Ruff is pinned in ci.yml, which Dependabot
-# doesn't read: raise it by hand, in both places.
+# doesn't read: raise it by hand, in both places. The runner is pinned to
+# ubuntu-26.04 in the workflows, and the images of act by tag and digest in
+# .actrc and .github/act.sh.
 
 version: 2
 updates:

@@ -10,7 +10,7 @@ inputs:
     description: >
       The oldest LibreOffice the PDFs may be built with: 25.2.3.2, the
       version of Debian 13, which the documents are built with locally.
-      ubuntu-latest (Ubuntu 26.04) installs 26.2.7.3 or later. Raise it
+      ubuntu-26.04 installs 26.2.7.3 or later. Raise it
       when the documents are calibrated against a newer Writer.
     default: "25.2.3.2"
 

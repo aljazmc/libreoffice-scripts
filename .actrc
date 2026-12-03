@@ -1,4 +1,4 @@
--P ubuntu-latest=aljazmc/actions-alpine:latest
--P libreoffice=aljazmc/libreoffice-alpine:latest
+-P ubuntu-26.04=aljazmc/actions-alpine:3.24.4-20261130@sha256:dd7cbd2653f18a0cadc32138218ab3c6c84b1cb152ef6892e4f690d28bbba24b
+-P libreoffice=aljazmc/libreoffice-alpine:25.8.7.3-20261130@sha256:63158153830add62b86497f493f95477240ee75c6ac9e002054b1b556bdef261
 -W .github/workflows/ci.yml
 --defaultbranch main

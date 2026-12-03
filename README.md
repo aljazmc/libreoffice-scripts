@@ -95,7 +95,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 
 | Requirement | Notes |
 | --- | --- |
-| LibreOffice | `soffice` on the `PATH`; it runs headless. Version 25.2.3.2 (Debian 13) or later; CI fails on an older one and builds with the version of Ubuntu 26.04 (`ubuntu-latest`), 26.2.7.3 on 28 November 2026 |
+| LibreOffice | `soffice` on the `PATH`; it runs headless. Version 25.2.3.2 (Debian 13) or later; CI fails on an older one and builds with the version of Ubuntu 26.04 (`ubuntu-26.04`), 26.2.7.3 on 28 November 2026 |
 | Python 3 | standard library only |
 | Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/tests/test_pdf_embeds_the_fonts.py` finds them. |
 
@@ -509,8 +509,10 @@ gh act -j test-python     # one job
 
 The jobs that need LibreOffice run in `aljazmc/libreoffice-alpine` or
 `aljazmc/libreoffice-debian`, the others in `aljazmc/actions-alpine` or
-`aljazmc/actions-debian` (see `.actrc`). act can't fall back to another image, so
-only `.github/act.sh` tries Debian. On GitHub every job runs on `ubuntu-latest`.
+`aljazmc/actions-debian` (see `.actrc`), pinned by tag and digest in `.actrc`
+and `.github/act.sh`: raise them there by hand. act can't fall back to another
+image, so only `.github/act.sh` tries Debian. On GitHub every job runs on
+`ubuntu-26.04`, and the actions are pinned by commit.
 
 ## Releases
 
