@@ -71,6 +71,20 @@ remove() {
 
 }
 
+# warn about the fonts the design of a project names that are not installed:
+# LibreOffice would substitute others, and the pages would not be the ones
+# the name promises (see scripts/missing_fonts.py)
+fonts() {
+
+    local missing
+    command -v fc-list > /dev/null || return 0
+    missing=$(python3 -I scripts/missing_fonts.py "$1" 2> /dev/null | paste -sd, - | sed 's/,/, /g')
+    [ -n "$missing" ] &&
+        echo "Warning: $1 names fonts that are not installed: $missing" >&2
+    return 0
+
+}
+
 process() {
 
     local format formats=("$2")
@@ -215,6 +229,7 @@ fi
 [ "$action" = "run" ] && { require soffice; require python3; }
 
 for project in "${targets[@]}"; do
+    [ "$action" = "run" ] && fonts "$project"
     process "$project" "$format" "$action"
 done
 

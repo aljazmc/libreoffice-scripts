@@ -97,7 +97,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 | --- | --- |
 | LibreOffice | `soffice` on the `PATH`; it runs headless. Version 25.2.3.2 (Debian 13) or later; CI fails on an older one and builds with the version of Ubuntu 26.04 (`ubuntu-26.04`), 26.2.7.3 on 28 November 2026 |
 | Python 3 | standard library only |
-| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/tests/test_pdf_embeds_the_fonts.py` finds them. |
+| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change: `project.sh` warns about the fonts a project names that `fc-list` doesn't know, before it builds, and `tests/py/tests/test_pdf_embeds_the_fonts.py` finds them in the PDFs. |
 
 ## Usage
 
@@ -186,7 +186,11 @@ build/job-hunting-nika-creative-technologist-cv-twopages.pdf 2
 
 A wrong count usually means a missing font: LibreOffice substitutes it,
 and the text wraps differently (see Requirements and
-`tests/py/tests/test_pdf_embeds_the_fonts.py`).
+`tests/py/tests/test_pdf_embeds_the_fonts.py`). `project.sh` warns about
+one before it builds, e.g. `Warning: job-hunting-ines-ui-artist-cv-onepage
+names fonts that are not installed: DejaVu Sans Mono`, and builds anyway;
+install the font and build again ([scripts/missing_fonts.py](scripts/missing_fonts.py)
+reads the fonts of the project's `DESIGN`).
 
 **Save the whole suite as ODT.** The same loop with `odf`. The files go
 to `odf/`, not `build/`, and end in `.odt`:
