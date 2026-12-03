@@ -25,7 +25,7 @@ jobs:
       # and with aljazmc/actions-alpine and -debian for
       # self-hosted testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/*.sh .github/*.sh
+      - run: shellcheck project.sh tests/sh/*.sh tests/sh/fake/* .github/*.sh
 
   lint-ruff:
     runs-on: ubuntu-latest
@@ -96,9 +96,15 @@ jobs:
           echo "Changed since $BASE"
           tests/sh/pdf_pages.sh "$BASE"
       - name: Check that the PDFs embed the fonts of their designs
-        run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts
+        run: python3 -m unittest discover tests/py -p test_pdf_embeds_the_fonts.py
       - name: Calibrate the page simulation against Writer
-        run: python3 -m unittest discover tests/py -p test_spacing.py
+        run: |
+          status=0
+          for test in test_repeats_are_as_tall_as_simulated.py \
+              test_headings_that_start_a_page_have_no_space_before.py; do
+            python3 -m unittest discover tests/py -p "$test" || status=1
+          done
+          exit "$status"
 
   test-exports:
     # exports every format of a document and checks the files; build.yml does it
@@ -113,7 +119,7 @@ jobs:
       - uses: ./.github/actions/setup-libreoffice
       - env:
           EXPORTS: job-hunting-nika-creative-technologist-cv-onepage
-        run: python3 -m unittest discover tests/py -p test_exports.py
+        run: python3 -m unittest discover tests/py -p test_exports_are_valid.py
 
   test-readme:
     # runs the commands of README.md as a reader would and compares what

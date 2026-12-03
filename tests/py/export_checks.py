@@ -1,15 +1,8 @@
-"""Every export script writes a valid file of its format, checked by what is
-inside it: Writer formats keep the document's words (and the PDF the pages
-the name promises), office formats carry the right document type, images
-come out at the size the script asks for, and drawings carry their format's
-signature. Run: python3 -m unittest discover tests/py
-
-By default it exports the projects shown in gallery/; set EXPORTS to a
-pattern of projects (fnmatch), or to all. The exports run on a temporary copy
-of scripts/, as project.sh runs them, several at a time, so nothing is
-written into the repository; about 15 seconds a project. Needs soffice on
-the PATH and Pillow; skipped without them, as on CI.
-"""
+"""Checks of every export format by what is inside the file: Writer formats
+keep the document's words (and the PDF the pages the name promises),
+office formats carry the right document type, images come out at the size
+the script asks for, and drawings carry their format's signature: one
+method a format, check_<format>(path, context). Needs Pillow."""
 import fnmatch
 import gzip
 import os
@@ -17,16 +10,12 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
-import unittest
 import xml.etree.ElementTree as ET
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
-from functools import partial
 from pathlib import Path
 
 import documents
-from test_pages import PAGES, pdf_pages
+from pages import pdf_pages
 
 SOFFICE = shutil.which("soffice")
 # LibreOffice's APNG filter ignores PixelWidth and PixelHeight and writes the
@@ -292,37 +281,3 @@ def export(tmp, project, format):
         timeout=600, env={**os.environ, "PROJECT": project, "PYTHONPATH": "scripts",
                           "PYTHONDONTWRITEBYTECODE": "1"})
     return None if result.returncode == 0 else (result.stdout + result.stderr)[-2000:]
-
-
-@unittest.skipUnless(SOFFICE and pillow(), "needs soffice and Pillow")
-class ExportTest(unittest.TestCase):
-
-    def test_every_format_has_a_check(self):
-        missing = [f for f in formats() if not hasattr(Checks, "check_" + f)]
-        self.assertEqual(missing, [], "formats without a check in test_exports.py")
-
-    def test_exports_are_valid(self):
-        checks = Checks(self)
-        projects = chosen()
-        self.assertTrue(projects, f"no project matches EXPORTS={os.environ.get('EXPORTS', '')}")
-        for project in projects:
-            root = documents.parsed(project)
-            context = {"words": words(root), "pages": PAGES[project.rsplit("-", 1)[1]]}
-            with tempfile.TemporaryDirectory() as tmp:
-                shutil.copytree(documents.SCRIPTS, Path(tmp, "scripts"),
-                                ignore=shutil.ignore_patterns("__pycache__"))
-                with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
-                    errors = dict(zip(formats(), pool.map(partial(export, tmp, project), formats())))
-                for format in formats():
-                    with self.subTest(project=project, format=format):
-                        self.assertIsNone(errors[format], errors[format])
-                        path = output(tmp, project, format)
-                        self.assertTrue(path.is_file(), f"no {path.name}")
-                        self.assertGreater(path.stat().st_size, 0, f"{path.name} is empty")
-                        getattr(checks, "check_" + format)(
-                            path, {**context, "size": requested_size(format)
-                                   if format != "odf" else None})
-
-
-if __name__ == "__main__":
-    unittest.main()

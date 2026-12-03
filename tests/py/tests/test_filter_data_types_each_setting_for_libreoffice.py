@@ -1,17 +1,18 @@
-"""Tests for scripts/common.py. Run: python3 -m unittest discover tests/py"""
-import importlib
+"""filter_data() of scripts/common.py types each setting of an export
+filter for LibreOffice: a bool as boolean, an int as long, text as
+string.
+
+Run: python3 -m unittest discover tests/py -p test_filter_data_types_each_setting_for_libreoffice.py
+"""
 import json
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-common = importlib.import_module("common")
+from load_common import common
 
 
-class FilterDataTest(unittest.TestCase):
+class FilterDataTypesEachSettingForLibreofficeTest(unittest.TestCase):
 
-    def test_types_each_setting_for_libreoffice(self):
+    def test_filter_data_types_each_setting_for_libreoffice(self):
         data = json.loads(common.filter_data({
             "ExportNotes": False,  # a bool is also an int, so it comes first
             "SelectPdfVersion": 17,
@@ -22,7 +23,3 @@ class FilterDataTest(unittest.TestCase):
             "SelectPdfVersion": {"type": "long", "value": "17"},
             "PageRange": {"type": "string", "value": "1-2"},
         })
-
-
-if __name__ == "__main__":
-    unittest.main()

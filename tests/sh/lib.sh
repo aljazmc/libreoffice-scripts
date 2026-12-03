@@ -29,13 +29,12 @@ sandbox() {
     mkdir -p scripts/typesetting
     touch scripts/typesetting/report.py
 
-    mkdir bin
-    cat > bin/python3 <<'EOF'
-#!/bin/bash
-echo "PROJECT=$PROJECT PYTHONPATH=$PYTHONPATH python3 $*" >> calls.log
-exit "${PYTHON_EXIT:-0}"
-EOF
-    printf '#!/bin/bash\nexit 0\n' > bin/soffice
+    # what project.sh new runs
+    cp "$ROOT/scripts/name_taken.py" "$ROOT/scripts/template.py" \
+        "$ROOT/scripts/template_content.py" scripts/
+
+    # the stand-ins for python3 and soffice
+    cp -r "$ROOT/tests/sh/fake" bin
     chmod +x bin/*
     PATH="$SANDBOX/bin:$PATH"
     : > calls.log

@@ -31,7 +31,7 @@ jobs:
       - uses: ./.github/actions/setup-libreoffice
       - run: tests/sh/pdf_pages.sh
       - name: Check that the PDFs embed the fonts of their designs
-        run: python3 -m unittest discover tests/py -p test_fonts.py -k pdf_fonts
+        run: python3 -m unittest discover tests/py -p test_pdf_embeds_the_fonts.py
 
   exports:
     runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-latest' }}
@@ -42,4 +42,4 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - uses: ./.github/actions/setup-libreoffice
-      - run: python3 -m unittest discover tests/py -p test_exports.py
+      - run: python3 -m unittest discover tests/py -p test_exports_are_valid.py

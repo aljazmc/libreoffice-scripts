@@ -97,7 +97,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 | --- | --- |
 | LibreOffice | `soffice` on the `PATH`; it runs headless. Version 25.2.3.2 (Debian 13) or later; CI fails on an older one and builds with the version of Ubuntu 26.04 (`ubuntu-latest`), 26.2.7.3 on 28 November 2026 |
 | Python 3 | standard library only |
-| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/test_fonts.py` finds them. |
+| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice substitutes missing fonts, but page counts then change; `tests/py/tests/test_pdf_embeds_the_fonts.py` finds them. |
 
 ## Usage
 
@@ -186,7 +186,7 @@ build/job-hunting-nika-creative-technologist-cv-twopages.pdf 2
 
 A wrong count usually means a missing font: LibreOffice substitutes it,
 and the text wraps differently (see Requirements and
-`tests/py/test_fonts.py`).
+`tests/py/tests/test_pdf_embeds_the_fonts.py`).
 
 **Save the whole suite as ODT.** The same loop with `odf`. The files go
 to `odf/`, not `build/`, and end in `.odt`:
@@ -354,8 +354,8 @@ depend on the length, e.g. `{1: 150, 2: 170, 4: 190}`.
 ```sh
 for test in tests/sh/test_*.sh; do bash "$test"; done            # project.sh
 python3 -m unittest discover tests/py                            # all Python tests
-python3 -m unittest discover tests/py -p test_pages.py -k cv-onepage  # the page tests of some projects
-EXPORTS='job-hunting-*-cv-onepage' python3 -m unittest discover tests/py -p test_exports.py
+python3 -m unittest discover tests/py -p 'test_*_the_pages.py' -k cv-onepage  # the page tests of some projects
+EXPORTS='job-hunting-*-cv-onepage' python3 -m unittest discover tests/py -p test_exports_are_valid.py
 ```
 
 The tests are split by language: `tests/sh/` tests `project.sh` with bash,
@@ -364,13 +364,14 @@ from the export tests, they need only bash and Python's standard library,
 and none of them writes outputs into the repository.
 
 The tests of `project.sh` run it in a temporary sandbox, with a few fake
-projects and stand-ins for `python3` and `soffice` (see `tests/sh/lib.sh`),
-so they typeset nothing and never touch `build/` or `odf/`:
+projects and stand-ins for `python3` and `soffice` (see `tests/sh/lib.sh`
+and `tests/sh/fake/`), so they typeset nothing and never touch `build/` or `odf/`:
 
 - `tests/sh/test_project.sh` checks that `project.sh` rejects bad arguments
   with its usage and exit code 1.
-- `tests/sh/test_new.sh` checks that `project.sh new` makes a valid project and
-  rejects names that can't be one.
+- `tests/sh/test_new.sh` checks that `project.sh new` makes a valid project
+  from `scripts/template.py` and `scripts/template_content.py`, and rejects
+  names that can't be one (see `scripts/name_taken.py`).
 - `tests/sh/test_formats.sh` checks that the formats of `project.sh`, the
   exporters in `scripts/` and this README agree: every format has an
   exporter that writes its own file, every exporter is listed, the Formats
@@ -385,71 +386,94 @@ so they typeset nothing and never touch `build/` or `odf/`:
   any directory; that it skips existing outputs, reports a failed export
   with exit code 1 and stops when `soffice` or `python3` is missing.
 
-The Python tests build each project as `project.sh` does, in a separate
-Python process (see `tests/py/documents.py`):
+The Python tests run on plain Python, one test a file in `tests/py/tests/`,
+so a failure names the one thing that broke; run one with e.g.
+`python3 -m unittest discover tests/py -p test_no_leftovers.py`. They build
+each project as `project.sh` does, in a separate Python process
+(`tests/py/build_project.py`), once per run, several at a time (see
+`tests/py/documents.py`); a project that fails to build fails on its own. The
+code they share lives next to them in `tests/py/`:
 
-- `tests/py/test_common.py` checks that `filter_data()` gives each filter
-  setting the type LibreOffice expects, including booleans, which Python
-  also counts as integers.
-- `tests/py/test_pages.py` gives every project two tests. The estimate test
-  checks that the typesetter's own estimate fills exactly the pages the
-  name promises; it needs no LibreOffice and takes a fraction of a second.
-  The PDF test reads the page count of `build/<project>.pdf`, the document
-  Writer really produced, and is skipped when the PDF is not built or is
-  older than its scripts. Pick projects with `-k`, or only one kind with
-  `-k estimate` or `-k test_pdf`.
-- `tests/py/test_spacing.py` keeps the page simulation of `report.py`
-  calibrated against Writer. Without LibreOffice it checks the rules of the
-  simulation: a paragraph or figure that starts a page has no space before
-  it, as in Writer, lines have their exact height, and text keeps one line
-  of every page free for a wrong guess of its line breaks, which a figure
-  may use. With LibreOffice and pdftotext it typesets repeated paragraphs,
-  headings, bullets, entries, tags and table rows, and checks that the
-  distances between them in the PDF are the simulated ones, and that a
-  heading starting a page has no space above it. CI runs it in the
+- `test_filter_data_types_each_setting_for_libreoffice`: `filter_data()`
+  gives each filter setting the type LibreOffice expects, including
+  booleans, which Python also counts as integers.
+- The pages (`pages.py`), with one test a project, so `-k` picks projects:
+  `test_estimate_fills_the_pages` checks that the typesetter's own
+  estimate fills exactly the pages the name promises; it needs no
+  LibreOffice and takes a fraction of a second. `test_pdf_has_the_pages`
+  reads the page count of `build/<project>.pdf`, the document Writer really
+  produced, and is skipped when the PDF is not built or is older than its
+  scripts.
+- The page simulation of `report.py`, calibrated against Writer
+  (`spacing.py`). Without LibreOffice, the rules of the simulation: a
+  paragraph or figure that starts a page has no space before it, as in
+  Writer (`test_no_space_before_at_the_top_of_a_page`,
+  `test_space_before_after_other_text`,
+  `test_a_paragraph_moved_to_a_new_page_loses_its_space_before`), lines
+  have their exact height (`test_lines_have_their_exact_height`), and text
+  keeps one line of every page free for a wrong guess of its line breaks,
+  which a figure may use (`test_text_leaves_the_wrap_reserve_free`,
+  `test_a_figure_may_use_the_wrap_reserve`). With LibreOffice and
+  pdftotext, `test_repeats_are_as_tall_as_simulated` typesets repeated
+  paragraphs, headings, bullets, entries, tags and table rows, and checks
+  that the distances between them in the PDF are the simulated ones, and
+  `test_headings_that_start_a_page_have_no_space_before` that a heading
+  starting a page has no space above it. CI runs these two in the
   `test-pdf-pages` job.
-- `tests/py/test_fonts.py` checks the fonts. The typesetters' width tables
-  must agree and every font must have a license named in this README;
-  every font a project's `DESIGN` names must have a width in its
-  typesetter; every font must be installed; and every built PDF must embed
-  the body and heading fonts of its design, not a replacement LibreOffice
-  picked for a missing font. The last two use `fc-list` and `pdffonts`
-  (poppler-utils), and are skipped where those, the PDF or, on CI, the
-  fonts are missing.
-- `tests/py/test_fiction.py` checks that the footer of every example project
-  ends with "Fictional example", the notice printed on every page.
-- `tests/py/test_document.py` reads every document's flat ODT without
-  LibreOffice: a text document with a title (the PDF's title) and a
-  language (its hyphenation, and what a screen reader speaks), every style,
-  page layout and font it names defined (LibreOffice quietly replaces a
-  missing one), an A4 or Letter page, either way up, whose margins leave
-  room for the text, tables and charts no wider than the text, charts that
-  are valid SVG inside the document, and the same document on every build.
-- `tests/py/test_readability.py` follows every piece of text to its color,
+- The fonts (`project_fonts.py`): the typesetters' width tables agree
+  (`test_font_tables_agree`, `test_font_widths_are_plausible`,
+  `test_monospaced_fonts`, `test_capitals_name_known_fonts`) and every font
+  has a license named in this README
+  (`test_readme_names_every_font_license`); every font a project's `DESIGN`
+  names has a width in its typesetter (`test_design_fonts_have_widths`, one
+  test a project); every font is installed (`test_every_font_is_installed`);
+  and every built PDF embeds the body and heading fonts of its design, not a
+  replacement LibreOffice picked for a missing font
+  (`test_pdf_embeds_the_fonts`, one test a project). The last two use
+  `fc-list` and `pdffonts` (poppler-utils), and are skipped where those, the
+  PDF or, on CI, the fonts are missing.
+- `test_examples_say_they_are_fictional`: the footer of every example
+  project ends with "Fictional example", the notice printed on every page,
+  and `test_real_documents_are_not_marked_fictional`.
+- Every document's flat ODT, read without LibreOffice
+  (`document_checks.py`): a text document with a title (the PDF's title) and
+  a language (its hyphenation, and what a screen reader speaks)
+  (`test_is_a_text_document_with_a_title_and_a_language`), every style, page
+  layout and font it names defined, as LibreOffice quietly replaces a
+  missing one (`test_names_only_defined_styles_and_fonts`), an A4 or Letter
+  page, either way up, whose margins leave room for the text
+  (`test_page_is_a4_or_letter_with_room_for_text`), tables and charts no
+  wider than the text and charts that are valid SVG inside the document
+  (`test_tables_fit_between_the_margins`,
+  `test_charts_fit_and_are_valid_svg`), and the same document on every build
+  (`test_builds_the_same_document_every_time`).
+- Readability (`readability.py`) follows every piece of text to its color,
   size and what it is printed on (the table cell, the paragraph or the
-  page): its contrast must be at least 2:1, which catches text that can't
-  be read at all (WCAG AA asks 4.5:1 for body text, which a third of the
-  designs don't reach yet); it must be at least 6 pt; and no paragraph may
-  hold an unfilled `{placeholder}`, an unformatted `None` or `nan`, or a
-  `TODO` or lorem ipsum.
-- `tests/py/test_exports.py` runs every export script on a temporary copy
-  of `scripts/` and checks each file by what is inside it: the PDF has the
-  pages the name promises, the Writer formats (`odf`, `docx`, `doc`, `rtf`,
-  `html`, `epub`, `txt`...) keep the document's words and their document
-  type, the images come out at the size their script asks for, and the
-  drawings carry their format's signature. Every format needs a check of
-  its own, so a new format can't go untested. It exports the projects shown
-  in `gallery/`, or those `EXPORTS` names (a pattern, or `all`), in about
-  15 seconds each, and needs `soffice` and Pillow. CI runs it on one document in
-  its `test-exports` job, and once a week on the gallery. `apng`
-  is skipped for its size: LibreOffice's APNG filter ignores the size it
-  is asked for.
+  page): `test_text_stands_out_from_its_background` asks a contrast of at
+  least 2:1, which catches text that can't be read at all (WCAG AA asks
+  4.5:1 for body text, which a third of the designs don't reach yet);
+  `test_text_is_big_enough` at least 6 pt; and `test_no_leftovers` that no
+  paragraph holds an unfilled `{placeholder}`, an unformatted `None` or
+  `nan`, or a `TODO` or lorem ipsum.
+- The exports (`export_checks.py`): `test_exports_are_valid` runs every
+  export script on a temporary copy of `scripts/` and checks each file by
+  what is inside it: the PDF has the pages the name promises, the Writer
+  formats (`odf`, `docx`, `doc`, `rtf`, `html`, `epub`, `txt`...) keep the
+  document's words and their document type, the images come out at the
+  size their script asks for, and the drawings carry their format's
+  signature. It exports the projects shown in `gallery/`, or those
+  `EXPORTS` names (a pattern, or `all`), in about 15 seconds each, and
+  needs `soffice` and Pillow. CI runs it on one document in its
+  `test-exports` job, and once a week on the gallery. `apng` is skipped for
+  its size: LibreOffice's APNG filter ignores the size it is asked for.
+  `test_every_format_has_a_check` makes sure a new format can't go
+  untested.
 
 Lint the code with [ShellCheck](https://www.shellcheck.net/) and
 [Ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-shellcheck project.sh tests/sh/*.sh .github/*.sh
+shellcheck project.sh tests/sh/*.sh tests/sh/fake/* .github/*.sh
 ruff check .
 ```
 

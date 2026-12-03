@@ -96,14 +96,7 @@ taken() {
 
     # needs python3; without it every name passes
     command -v python3 > /dev/null || return 1
-    python3 -I -c '
-import importlib.util, keyword, sys
-name = sys.argv[1]
-sys.path.append("scripts")
-spec = importlib.util.find_spec(name)
-# a folder without __init__.py has no origin and takes no name
-sys.exit(0 if keyword.iskeyword(name) or spec and spec.origin else 1)
-' "$1"
+    python3 -I scripts/name_taken.py "$1"
 
 }
 
@@ -153,44 +146,12 @@ new() {
 
     mkdir "$dir" || exit 1
 
-    cat << EOF > "$dir/content.py"
-"""The project and everything the document could say. The typesetting keeps
-what fits into the pages, the most important (lowest weight) first."""
+    cp scripts/template_content.py "$dir/content.py" || exit 1
 
-PROJECT = {
-    "name": "Example project",
-    "author": "Example author",
-}
-
-DOCUMENT = {
-    "title": "Example document",
-    "subtitle": "A starting point for a new document",
-    "sections": [
-        {"heading": "Summary", "kind": "text", "weight": 0.1, "step": 0.1,
-         "paragraphs": ["A paragraph, with **bold** and *italic* text."]},
-        {"heading": "Costs", "kind": "table", "weight": 0.2,
-         "columns": [("Item", 3), ("Cost", 1, "end")],
-         "rows": [["Design", "1,200"],
-                  ["Printing", "800"],
-                  {"cells": ["Total", "2,000"], "style": "total"}]},
-    ],
-}
-EOF
-
-    cat << EOF > "$dir/$name.py"
-from content import DOCUMENT, PROJECT
-from typesetting.project_management import typeset
-
-DESIGN = {
-    "accent": "#1d4ed8",
-    "font": "Liberation Sans",
-    "footer": "Example project · Fictional example",
-}
-
-
-def $name():
-    return typeset(PROJECT, DOCUMENT, DESIGN, $pages)
-EOF
+    # the template is a module, scripts/template.py, whose function takes the
+    # project's name and whose typeset() call the number of pages
+    sed -e "s/^def template():\$/def $name():/" -e "s/DESIGN, 1)\$/DESIGN, $pages)/" \
+        scripts/template.py > "$dir/$name.py" || exit 1
 
     echo "Created $dir/content.py"
     echo "Created $dir/$name.py"

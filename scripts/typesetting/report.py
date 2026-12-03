@@ -87,7 +87,7 @@ FOOTER_SPACING = 10
 # title, never the body text
 BODY_SIZE = 10
 
-# Measured against Writer's PDFs (tests/py/test_spacing.py): lines of a
+# Measured against Writer's PDFs (tests/py/spacing.py): lines of a
 # fixed height, the space before and after paragraphs, table rows and
 # figures all come out exactly as simulated, so lines get no extra height.
 # What can be wrong is the guess of where a line wraps, about one paragraph

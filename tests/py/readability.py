@@ -1,12 +1,8 @@
-"""Every document can be read: its text stands out from what it is printed on,
-is big enough to read on paper, and holds no leftovers of the Python that
-wrote it (an unfilled {placeholder}, None, nan) or of a template (TODO,
-lorem ipsum). Run: python3 -m unittest discover tests/py
-
-Read from the flat ODT, without LibreOffice, so it runs on CI too.
-"""
+"""What the test_* files about readability read in a flat ODT document:
+every piece of text with its color, background and size, as it
+inherits them, and the limits it is held to."""
+import functools
 import re
-import unittest
 
 import documents
 from documents import q
@@ -97,40 +93,7 @@ def runs(root):
             yield from walk(part, color, page, size)
 
 
-class ReadabilityTest(unittest.TestCase):
-
-    @classmethod
-    def setUpClass(cls):
-        cls.runs = {project: list(runs(documents.parsed(project)))
-                    for project in documents.all_documents()}
-
-    def test_text_stands_out_from_its_background(self):
-        self.assertTrue(self.runs, "no projects")
-        for project, found in self.runs.items():
-            with self.subTest(project=project):
-                worst = min(((contrast(color, background), text, color, background)
-                             for text, color, background, _ in found), default=None)
-                self.assertIsNotNone(worst, "no text")
-                ratio, text, color, background = worst
-                self.assertGreaterEqual(ratio, CONTRAST_MIN,
-                                        f"{text[:40]!r}: {color} on {background}, "
-                                        f"contrast {ratio:.2f}:1")
-
-    def test_text_is_big_enough(self):
-        for project, found in self.runs.items():
-            with self.subTest(project=project):
-                small = sorted({(documents.points(size), text[:30]) for text, _, _, size in found
-                                if size and documents.points(size) is not None
-                                and documents.points(size) < SIZE_MIN})
-                self.assertEqual(small, [], f"text below {SIZE_MIN} pt")
-
-    def test_no_leftovers(self):
-        for project, found in self.runs.items():
-            with self.subTest(project=project):
-                leftovers = sorted({text[:60] for text, _, _, _ in found
-                                    if LEFTOVERS.search(text) or text in VALUES})
-                self.assertEqual(leftovers, [], "placeholders, unformatted values or notes")
-
-
-if __name__ == "__main__":
-    unittest.main()
+@functools.cache
+def text_runs(project):
+    """runs() of the project's document, once per test run."""
+    return list(runs(documents.parsed(project)))

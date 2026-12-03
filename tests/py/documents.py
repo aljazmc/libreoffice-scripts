@@ -1,8 +1,8 @@
 """Helpers for the tests of the documents: the projects, their flat ODT
 documents and the ODF namespaces.
 
-A project is built in its own Python process, as project.sh runs it, with its
-output directory in a temporary folder, so nothing is written into the
+A project is built in its own Python process (see build_project.py), as
+project.sh runs it, with its output directory in a temporary folder, so nothing is written into the
 repository. All documents are built once per test run, several at a time.
 Not a test itself.
 """
@@ -30,13 +30,7 @@ NS = {
     "xlink": "http://www.w3.org/1999/xlink",
 }
 
-BUILD = """
-import sys, tempfile
-sys.path.insert(0, sys.argv[1])
-from common import load_project
-document, _ = load_project(tempfile.mkdtemp())
-sys.stdout.write(document)
-"""
+BUILD_PROJECT = Path(__file__).resolve().parent / "build_project.py"
 
 UNITS = {"pt": 1, "cm": 72 / 2.54, "mm": 72 / 25.4, "in": 72, "px": 0.75, "pc": 12}
 
@@ -64,7 +58,7 @@ def projects():
 def build(project):
     """The project's flat ODT document, as a string, built afresh."""
     result = subprocess.run(
-        [sys.executable, "-c", BUILD, str(SCRIPTS)],
+        [sys.executable, str(BUILD_PROJECT)],
         capture_output=True, text=True, cwd=ROOT, check=False,
         env={**os.environ, "PROJECT": project, "PYTHONDONTWRITEBYTECODE": "1"},
     )
@@ -73,16 +67,40 @@ def build(project):
     return result.stdout
 
 
+def each_project(test):
+    """The projects, failing the test when there are none."""
+    found = projects()
+    test.assertTrue(found, "no projects")
+    return found
+
+
+def build_or_error(project):
+    try:
+        return build(project)
+    except AssertionError as error:
+        return error
+
+
 @functools.cache
 def all_documents():
-    """{project: document} of every project, built once per test run."""
+    """{project: document, or why its build failed} of every project, built
+    once per test run, several at a time."""
     with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
-        return dict(zip(projects(), pool.map(build, projects())))
+        return dict(zip(projects(), pool.map(build_or_error, projects())))
+
+
+def document(project):
+    """The project's document, built once per test run: a project that fails
+    to build fails the tests on its own."""
+    found = all_documents()[project]
+    if isinstance(found, AssertionError):
+        raise found
+    return found
 
 
 @functools.cache
 def parsed(project):
-    return ET.fromstring(all_documents()[project])
+    return ET.fromstring(document(project))
 
 
 def page(root):
