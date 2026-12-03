@@ -554,6 +554,12 @@ same way.
 `tests/sh/test_next_version.sh` checks the rules of the table, and
 `tests/sh/test_release_notes.sh` the notes, in a throwaway git repository.
 
+[.github/gallery.sh](.github/gallery.sh) builds the documents of
+`gallery/` again from the scripts as they are, and renders the first page
+of each as its preview, 600 pixels wide; name projects to add them, then
+link them in the Gallery section. It needs `pdftoppm` (poppler-utils), and
+`tests/sh/test_gallery.sh` checks it with stand-ins.
+
 [.github/workflows/pages.yml](.github/workflows/pages.yml) publishes the
 Gallery section of this README as a page on GitHub Pages, with the PDFs of
 `gallery/`, on every push to `main`
