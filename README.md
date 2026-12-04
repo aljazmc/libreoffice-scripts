@@ -356,7 +356,8 @@ depend on the length, e.g. `{1: 150, 2: 170, 4: 190}`.
 ## Tests
 
 ```sh
-for test in tests/sh/test_*.sh; do bash "$test"; done            # project.sh
+for test in $(find tests/sh -name 'test_*.sh'); do bash "$test"; done   # project.sh
+.github/test_per_fix.sh                                         # every fix since 4 December 2026 has a test
 python3 -m unittest discover tests/py                            # all Python tests
 python3 -m unittest discover tests/py -p 'test_*_the_pages.py' -k cv-onepage  # the page tests of some projects
 EXPORTS='job-hunting-*-cv-onepage' python3 -m unittest discover tests/py -p test_exports_are_valid.py
@@ -389,6 +390,10 @@ and `tests/sh/fake/`), so they typeset nothing and never touch `build/` or `odf/
   for one project and for `all`, never for the shared typesetters, and from
   any directory; that it skips existing outputs, reports a failed export
   with exit code 1 and stops when `soffice` or `python3` is missing.
+- `tests/sh/github/test_per_fix/` checks `.github/test_per_fix.sh`, which CI
+  runs: every `fix:` commit since 4 December 2026 changes a file under
+  `tests/`, the test that failed before the fix. One test a file, in a
+  throwaway git repository (`tests/sh/helpers/history.sh`).
 
 The Python tests run on plain Python, one test a file in `tests/py/tests/`,
 so a failure names the one thing that broke; run one with e.g.
@@ -477,7 +482,8 @@ Lint the code with [ShellCheck](https://www.shellcheck.net/) and
 [Ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-shellcheck project.sh tests/sh/*.sh tests/sh/fake/* .github/*.sh
+shellcheck project.sh tests/sh/fake/* .github/*.sh
+find tests/sh -name '*.sh' -print0 | xargs -0 shellcheck -x
 ruff check .
 ```
 
@@ -490,7 +496,13 @@ tests.
 
 GitHub Actions runs the linters and the tests on every push and pull
 request, see [.github/workflows/ci.yml](.github/workflows/ci.yml). Its
-`test-pdf-pages` job installs LibreOffice and the fonts, runs
+`test-python` job runs the Python tests under
+[coverage.py](https://coverage.readthedocs.io/) (`.github/coverage.sh`), in
+the processes of the builds too, and writes the coverage of the
+typesetters and the shared modules of `scripts/` into its job summary: not
+the content of the projects, the exporters or `saveodf.py` (see
+`.coveragerc`). `tests/py/tests/new/` checks the names
+`scripts/name_taken.py` refuses. Its `test-pdf-pages` job installs LibreOffice and the fonts, runs
 `pdf_pages.sh` on the documents the push or pull request changed, and
 checks that their PDFs embed the fonts of their designs. Its
 `test-readme` job runs the commands of this README with
