@@ -10,8 +10,8 @@ permissions:
 
 
 # On GitHub every job runs on ubuntu-26.04. act, on localhost, runs the jobs that
-# need LibreOffice in aljazmc/libreoffice-alpine or -debian and the others in
-# aljazmc/actions-alpine or -debian (see .actrc and .github/act.sh).
+# need LibreOffice in aljazmc/libreoffice-debian and the others in
+# aljazmc/actions-debian (see .actrc).
 jobs:
   lint-shellcheck:
     runs-on: ubuntu-26.04
@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 1
           show-progress: false
       # shellcheck comes with the ubuntu-26.04 runner
-      # and with aljazmc/actions-alpine and -debian for
+      # and with aljazmc/actions-debian for
       # self-hosted testing with act
       - run: shellcheck --version
       - run: shellcheck project.sh tests/sh/*.sh tests/sh/fake/* .github/*.sh
