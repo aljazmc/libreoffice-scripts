@@ -5,3 +5,8 @@ __pycache__/
 
 ## work in progress
 scripts/aljazmc*
+
+## coverage of the tests (see .github/coverage.sh)
+.coverage
+.coverage.*
+htmlcov/

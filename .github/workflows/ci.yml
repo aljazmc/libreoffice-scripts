@@ -25,7 +25,8 @@ jobs:
       # and with aljazmc/actions-debian for
       # self-hosted testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/*.sh tests/sh/fake/* .github/*.sh
+      - run: shellcheck project.sh tests/sh/fake/* .github/*.sh
+      - run: find tests/sh -name '*.sh' -print0 | xargs -0 shellcheck -x
 
   lint-ruff:
     runs-on: ubuntu-26.04
@@ -50,7 +51,9 @@ jobs:
           show-progress: false
       - run: |
           status=0
-          for test in tests/sh/test_*.sh; do bash "$test" || status=1; done
+          git config --global user.name CI
+          git config --global user.email ci@localhost
+          for test in $(find tests/sh -name 'test_*.sh' | sort); do bash "$test" || status=1; done
           exit "$status"
 
   test-python:
@@ -66,7 +69,17 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           cache: "pip"
-      - run: python3 -m unittest discover tests/py
+      # the Python tests, under coverage.py, with the coverage of scripts/ in
+      # the job summary: from pip for the Python of setup-python, from Debian
+      # in the images of act
+      - name: Install coverage.py
+        run: |
+          if [ -z "${ACT:-}" ]; then python3 -m pip install coverage; exit; fi
+          as_root=sudo
+          if [ "$(id -u)" -eq 0 ]; then as_root=; fi
+          ${as_root:+"$as_root"} apt-get update
+          ${as_root:+"$as_root"} apt-get install -y --no-install-recommends python3-coverage
+      - run: .github/coverage.sh
 
   test-pdf-pages:
     # builds the PDFs of the documents a push or pull request changes and
@@ -146,3 +159,14 @@ jobs:
           # the document whose exports the tests check, as in test-exports
           EXPORTS: job-hunting-nika-creative-technologist-cv-onepage
         run: python3 tests/py/readme_commands.py
+
+  # every fix since 4 December 2026 changes a test, see .github/test_per_fix.sh
+  fixes:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          show-progress: false
+      - run: .github/test_per_fix.sh
