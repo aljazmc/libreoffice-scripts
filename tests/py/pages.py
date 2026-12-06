@@ -17,7 +17,7 @@ sys.path.insert(0, str(SCRIPTS))
 PAGES = {"onepage": 1, "twopages": 2, "fourpages": 4, "eightpages": 8}
 WORDS = {1: "one page", 2: "two pages", 4: "four pages", 8: "eight pages"}
 # what the length scripts pass to typeset() before DOCUMENT
-SUBJECTS = ("BUSINESS", "PERSONA", "PROJECT")
+SUBJECTS = ("BUSINESS", "PERSONA", "PROJECT", "SOFTWARE")
 # the page tree's own count; LibreOffice writes it as plain text
 PAGE_COUNT = re.compile(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)"
                         rb"|/Count\s+(\d+)[^>]*?/Type\s*/Pages\b")

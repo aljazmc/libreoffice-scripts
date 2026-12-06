@@ -217,10 +217,10 @@ project.sh ──> scripts/export<format>.py ──> scripts/common.py
 - `project.sh` checks the arguments and runs `scripts/export<format>.py`
   (or `scripts/saveodf.py`) with `PROJECT=<project>`.
 - `scripts/typesetting/` holds the typesetters the projects share, one per
-  family: `accounting.py`, `job_hunting.py` and `project_management.py`.
-  Accounting and project management both use `report.py`, in the same
-  way. `job_hunting.py` takes only the shared XML and text helpers from
-  `report.py`.
+  family: `accounting.py`, `job_hunting.py`, `project_management.py` and
+  `card.py`. Accounting and project management both use `report.py`,
+  in the same way. `job_hunting.py` and `card.py` take only the
+  shared XML and text helpers from `report.py`.
 - `scripts/common.py` imports the project, calls its function and runs
   LibreOffice with a throwaway profile.
 - Each `scripts/export<format>.py` sets the LibreOffice filter and its
@@ -279,8 +279,8 @@ space between the lines and the size of the title. See `stylesheet()` and `Theme
 `scripts/typesetting/report.py`, or `job_hunting.py` for job hunting, for
 every option.
 
-There are three families of projects, each with three subjects in three
-lengths.
+There are three families of example projects, each with three subjects
+in three lengths, and the cards of programs.
 
 ### Accounting
 
@@ -352,6 +352,32 @@ one or more charts side by side: `gantt`, `line`, `bars`, `donut`, `risk`,
 `board`, `tree`, `funnel` and `chevrons`. Table cells can be coloured by
 `badges`, such as RAG status or RACI letters. A figure's `height` can
 depend on the length, e.g. `{1: 150, 2: 170, 4: 190}`.
+
+### Cards
+
+One-page cards on running a program without a window, named
+`card-<program>-onepage`, for 24 programs: awk, bash, blender, csharp,
+docker, ffmpeg, firefox, fluidsynth, gimp, git, godot, haxe, heaps,
+inkscape, javascript, libreoffice, libvirt_qemu, node, python3, react,
+sed, three, typescript and vim. They describe real programs, so they
+carry no "Fictional example" notice. The header puts the program and its
+version on the line of the title, and under it the author, a link to the
+card's folder on GitHub and the day the card was made.
+The page is cut in quarters: running the program headless, its pitfalls
+and good practices, its headless API, and a fourth quarter that is either
+how to use the program's `<program>-scripts` repository (blender,
+inkscape, gimp, fluidsynth and libreoffice) or recipes, examples tested
+with the program (the others). Each quarter has two or three columns, as
+the `columns` of the `DESIGN` say.
+
+`content.py` defines the `SOFTWARE` (name, version, author, the
+repository where there is one, and the link to the card's folder) and the
+`DOCUMENT`: a title and four quarters of
+chapters, each a `title`, a `weight` and `blocks`: `text`, `code`, `terms`
+(pairs of a term and its meaning) and `bullets`, where `` `code` `` and
+`**bold**` work. Body text is 6 pt and chapter titles 8 pt bold.
+`scripts/typesetting/card.py` puts every block into its column and
+leaves out the least important ones that don't fit.
 
 ## Tests
 
@@ -443,7 +469,8 @@ code they share lives next to them in `tests/py/`:
   PDF or, on CI, the fonts are missing.
 - `test_examples_say_they_are_fictional`: the footer of every example
   project ends with "Fictional example", the notice printed on every page,
-  and `test_real_documents_are_not_marked_fictional`.
+  and `test_real_documents_are_not_marked_fictional`, for the projects of
+  a real person (`aljazmc-*`) and the cards (`card-*`).
 - Every document's flat ODT, read without LibreOffice
   (`document_checks.py`): a text document with a title (the PDF's title) and
   a language (its hyphenation, and what a screen reader speaks)

@@ -1,5 +1,6 @@
-"""Projects whose name starts with "aljazmc" describe a real person and do
-not carry the "Fictional example" notice.
+"""Projects whose name starts with "aljazmc" describe a real person, and
+those starting with "card" real programs: they do not carry the
+"Fictional example" notice.
 
 Run: python3 -m unittest discover tests/py -p test_real_documents_are_not_marked_fictional.py
 """
