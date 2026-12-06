@@ -3,16 +3,12 @@ headless browser, what to watch out for, the API and tested recipes,
 from the three.js r186 documentation in ~/Projects/zzz/docs/three,
 tested with three 0.186.1 in Node 26. The typesetting keeps what fits
 into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "three.js",
     "version": "r186",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

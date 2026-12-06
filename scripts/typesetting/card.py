@@ -2,12 +2,11 @@
 typesetter of the cards.
 
 A card is the SOFTWARE of content.py (its name, version, author, the
-repository of its scripts and the folder of the scripts of the card) and
+author's GitHub username and, for some, the repository of its scripts) and
 the DOCUMENT: a title and four quarters. A header puts the program and its
-version on the line of the title, and under it the author and the day the
-card was made, with a link to the folder of the card's scripts between
-them. Below it the
-page is cut in quarters, once across and once down, and every quarter is a
+version on the line of the title, and under it the author's GitHub
+username, a link to their profile, and the day the card was made. Below it
+the page is cut in quarters, once across and once down, and every quarter is a
 reference of its own, in two or three columns, as the DESIGN says.
 
 The page is one table of twelve narrow columns, so the quarters can have
@@ -350,13 +349,10 @@ def stylesheet(styles, design):
     paragraph("meta", META_SIZE, META_LINE, color=muted,
               fo__padding_bottom=pt(META_PAD),
               fo__border_bottom=f"{pt(META_BORDER)} solid {accent}")
-    # the link in the middle of the author's line, the date at its end
+    # the date at the end of the author's line
     meta = styles[-1].find(qualified("style:paragraph-properties"))
-    stops = element(meta, "style:tab-stops")
-    element(stops, "style:tab-stop", style__type="center",
-            style__position=pt(TEXT_WIDTH / 2))
-    element(stops, "style:tab-stop", style__type="right",
-            style__position=pt(TEXT_WIDTH))
+    element(element(meta, "style:tab-stops"), "style:tab-stop",
+            style__type="right", style__position=pt(TEXT_WIDTH))
 
     paragraph("quarter", QUARTER_SIZE, QUARTER_LINE, bold=True,
               color="#ffffff", fo__background_color=accent,
@@ -552,13 +548,13 @@ def typeset(software, document, design, pages=1):
     element(title, "text:span", text__style_name="software").text = \
         f"{software['name']} {software['version']}"
     meta = element(body, "text:p", text__style_name="meta")
-    write_runs(meta, [("Author: ", "label"), (software["author"], None)])
-    element(meta, "text:tab")
-    # the folder of the scripts that make the card
+    write_runs(meta, [("Author: ", "label")])
+    # the author's GitHub username, a link to their profile
     link = element(meta, "text:a")
     link.set(f"{{{XLINK}}}type", "simple")
-    link.set(f"{{{XLINK}}}href", software["source"])
-    element(link, "text:span", text__style_name="link").text = "Link"
+    link.set(f"{{{XLINK}}}href", f"https://github.com/{software['github']}")
+    element(link, "text:span", text__style_name="link").text = \
+        software["github"]
     element(meta, "text:tab")
     write_runs(meta, [("Created: ", "label"), (created(), None)])
     write_grid(body, document, design, layout)

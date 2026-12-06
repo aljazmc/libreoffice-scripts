@@ -3,17 +3,13 @@ out for, the inkex API and the inkscape-scripts repository, from the
 Inkscape 1.4 documentation in ~/Projects/zzz/docs/inkscape and the README
 of github.com/aljazmc/inkscape-scripts. The typesetting keeps what fits
 into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Inkscape",
     "version": "1.4",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/inkscape-scripts",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 RUNNING = {"title": "Running Inkscape headless", "chapters": [

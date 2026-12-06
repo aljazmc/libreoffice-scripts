@@ -3,16 +3,12 @@ awk language and tested recipes, from the awk documentation in
 ~/Projects/zzz/docs/awk, tested in gawk 5.2.1, gawk --posix, mawk 1.3.4
 and BusyBox 1.37.0 awk. The typesetting keeps what fits into one page,
 the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "AWK",
     "version": "POSIX · gawk 5.2.1 · mawk 1.3.4",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

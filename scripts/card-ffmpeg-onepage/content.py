@@ -2,16 +2,12 @@
 out for, filter graphs and ffprobe, and tested recipes, from the FFmpeg
 7.1.5 documentation in ~/Projects/zzz/docs/ffmpeg. The typesetting keeps
 what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "FFmpeg",
     "version": "7.1.5",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

@@ -3,16 +3,12 @@ watch out for, the server and hooks API and tested recipes, from the
 React 19.3.1 documentation in ~/Projects/zzz/docs/react, tested with
 react 19.3.1, jsdom and esbuild in Node 26. The typesetting keeps what
 fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "React",
     "version": "19.3.1",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

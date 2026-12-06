@@ -2,16 +2,12 @@
 the Vim script API and tested recipes, from the Vim 9.1 documentation in
 ~/Projects/zzz/docs/vim. The typesetting keeps what fits into one page,
 the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Vim",
     "version": "9.1",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

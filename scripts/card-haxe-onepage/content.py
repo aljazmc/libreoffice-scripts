@@ -3,16 +3,12 @@ wrong between targets, the language in short, and tested recipes, from the
 Haxe 4.3.6 documentation in ~/Projects/zzz/docs/haxe, tested in the
 aljazmc/heaps-buildforlinux image. The typesetting keeps what fits into one
 page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Haxe",
     "version": "4.3.6",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

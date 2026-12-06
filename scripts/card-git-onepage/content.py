@@ -2,16 +2,12 @@
 for, the plumbing that scripts should use and tested recipes, from the
 Git 2.47.3 documentation in ~/Projects/zzz/docs/git. The typesetting
 keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Git",
     "version": "2.47.3",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

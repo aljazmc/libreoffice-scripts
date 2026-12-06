@@ -3,16 +3,12 @@ wrong, the GDScript and C# API, and tested recipes, from the Godot 4.7.2
 documentation in ~/Projects/zzz/docs/godot, tested with Godot 4.7.2 in the
 aljazmc/godot-buildforlinux image. The typesetting keeps what fits into one
 page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Godot",
     "version": "4.7.2",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

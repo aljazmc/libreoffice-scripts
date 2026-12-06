@@ -3,17 +3,13 @@ API and the gimp-scripts repository, from the GIMP 3.0.4 documentation in
 ~/Projects/zzz/docs/gimp and the README of github.com/aljazmc/gimp-scripts.
 The typesetting keeps what fits into one page, the most important
 first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "GIMP",
     "version": "3.0.4",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/gimp-scripts",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 RUNNING = {"title": "Running GIMP headless", "chapters": [

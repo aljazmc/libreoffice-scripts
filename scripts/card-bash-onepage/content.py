@@ -2,16 +2,12 @@
 watch out for, the language and tested recipes, from the GNU Bash 5.2.37
 documentation in ~/Projects/zzz/docs/bash. The typesetting keeps what
 fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "GNU Bash",
     "version": "5.2.37",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

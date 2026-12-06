@@ -3,16 +3,12 @@ watch out for, Dockerfile and Compose and tested recipes, from the Docker
 29.9.2 documentation in ~/Projects/zzz/docs/docker, tested with Docker
 29.10.1. The typesetting keeps what fits into one page, the most
 important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Docker",
     "version": "29.9.2",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

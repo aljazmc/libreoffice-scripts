@@ -361,8 +361,8 @@ docker, ffmpeg, firefox, fluidsynth, gimp, git, godot, haxe, heaps,
 inkscape, javascript, libreoffice, libvirt_qemu, node, python3, react,
 sed, three, typescript and vim. They describe real programs, so they
 carry no "Fictional example" notice. The header puts the program and its
-version on the line of the title, and under it the author, a link to the
-card's folder on GitHub and the day the card was made.
+version on the line of the title, and under it the author's GitHub
+username, which links to their profile, and the day the card was made.
 The page is cut in quarters: running the program headless, its pitfalls
 and good practices, its headless API, and a fourth quarter that is either
 how to use the program's `<program>-scripts` repository (blender,
@@ -371,7 +371,8 @@ with the program (the others). Each quarter has two or three columns, as
 the `columns` of the `DESIGN` say.
 
 `content.py` defines the `SOFTWARE` (name, version, author, the
-repository where there is one, and the link to the card's folder) and the
+repository where there is one, and `github`, the author's GitHub
+username) and the
 `DOCUMENT`: a title and four quarters of
 chapters, each a `title`, a `weight` and `blocks`: `text`, `code`, `terms`
 (pairs of a term and its meaning) and `bullets`, where `` `code` `` and

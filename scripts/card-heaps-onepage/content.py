@@ -3,16 +3,12 @@ what goes wrong, the engine's API in short, and tested recipes, from the
 Heaps 2.1.0 documentation in ~/Projects/zzz/docs/heaps, tested in the
 aljazmc/heaps-buildforlinux image. The typesetting keeps what fits into
 one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Heaps",
     "version": "2.1.0",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

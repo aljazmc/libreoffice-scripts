@@ -3,17 +3,13 @@ Python API and the blender-scripts repository, from the Blender 5.2.3 LTS
 documentation in ~/Projects/zzz/docs/blender and the README of
 github.com/aljazmc/blender-scripts. The typesetting keeps what fits into
 one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Blender",
     "version": "5.2.3 LTS",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/blender-scripts",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 RUNNING = {"title": "Running Blender headless", "chapters": [

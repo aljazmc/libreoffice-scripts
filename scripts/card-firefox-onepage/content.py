@@ -3,16 +3,12 @@ fails silently, the Marionette protocol and tested recipes, from the
 Firefox 153.7.0esr documentation in ~/Projects/zzz/docs/firefox, tested
 with firefox-esr 153.8.0esr and the Python standard library. The
 typesetting keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Firefox",
     "version": "153.7.0esr",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

@@ -3,16 +3,12 @@ watch out for, its built-in API and tested recipes, from the Node.js
 v26.12.1 documentation in ~/Projects/zzz/docs/node, tested in Node
 26.13.1. The typesetting keeps what fits into one page, the most
 important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Node.js",
     "version": "26.12.1",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

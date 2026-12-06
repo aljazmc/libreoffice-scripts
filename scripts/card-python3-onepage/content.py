@@ -2,16 +2,12 @@
 the standard library for headless work and tested recipes, from the
 Python 3.13.5 documentation in ~/Projects/zzz/docs/python3. The
 typesetting keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "Python",
     "version": "3.13.5",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

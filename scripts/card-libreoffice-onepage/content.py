@@ -3,17 +3,13 @@ watch out for, the PyUNO API and the libreoffice-scripts repository, from
 the LibreOffice 25.2.3.2 documentation in ~/Projects/zzz/docs/libreoffice
 and the README of github.com/aljazmc/libreoffice-scripts. The typesetting
 keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "LibreOffice",
     "version": "25.2.3.2",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/libreoffice-scripts",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 RUNNING = {"title": "Running LibreOffice headless", "chapters": [

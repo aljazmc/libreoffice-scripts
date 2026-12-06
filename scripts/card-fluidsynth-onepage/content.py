@@ -4,17 +4,13 @@ fluidsynth-scripts repository, from the FluidSynth 2.5.4 documentation in
 ~/Projects/zzz/docs/fluidsynth and the README of
 github.com/aljazmc/fluidsynth-scripts. The typesetting keeps what fits into
 one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "FluidSynth",
     "version": "2.5.4",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/fluidsynth-scripts",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 RUNNING = {"title": "Running FluidSynth headless", "chapters": [

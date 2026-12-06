@@ -3,16 +3,12 @@ what to watch out for, the type system and tested recipes, from the
 TypeScript 7.0.2 documentation in ~/Projects/zzz/docs/typescript, tested
 with tsc 7.0.2 and Node 26. The typesetting keeps what fits into one
 page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "TypeScript",
     "version": "7.0.2",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

@@ -2,16 +2,12 @@
 language and tested recipes, from the GNU sed 4.9 documentation in
 ~/Projects/zzz/docs/sed (checked against BusyBox 1.37.0 sed). The
 typesetting keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "GNU sed",
     "version": "4.9",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 

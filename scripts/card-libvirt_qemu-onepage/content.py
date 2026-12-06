@@ -2,16 +2,12 @@
 window, what goes wrong, the domain XML and the Python API, and tested
 recipes, from the documentation in ~/Projects/zzz/docs/libvirt_qemu. The
 typesetting keeps what fits into one page, the most important first."""
-from pathlib import Path
 
 SOFTWARE = {
     "name": "libvirt",
     "version": "11.3.0 · QEMU 10.0.13",
     "author": "Aljaž Mlinarič",
-    # the folder of the scripts that make this card: this content and the
-    # design in onepage.py
-    "source": "https://github.com/aljazmc/libreoffice-scripts/tree/main/"
-              f"scripts/{Path(__file__).parent.name}",
+    "github": "aljazmc",
 }
 
 
