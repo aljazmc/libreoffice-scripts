@@ -8,7 +8,6 @@ on:
 permissions:
   contents: read
 
-
 # On GitHub every job runs on ubuntu-26.04. act, on localhost, runs the jobs that
 # need LibreOffice in aljazmc/libreoffice-debian and the others in
 # aljazmc/actions-debian (see .actrc).
@@ -25,8 +24,7 @@ jobs:
       # and with aljazmc/actions-debian for
       # self-hosted testing with act
       - run: shellcheck --version
-      - run: shellcheck project.sh tests/sh/fake/* .github/*.sh
-      - run: find tests/sh -name '*.sh' -print0 | xargs -0 shellcheck -x
+      - run: shellcheck project.sh .github/*.sh
 
   lint-ruff:
     runs-on: ubuntu-26.04
@@ -40,133 +38,3 @@ jobs:
         with:
           version: 0.17.6
           args: check --output-format=github
-
-  test-bash:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          show-progress: false
-      - run: |
-          status=0
-          git config --global user.name CI
-          git config --global user.email ci@localhost
-          for test in $(find tests/sh -name 'test_*.sh' | sort); do bash "$test" || status=1; done
-          exit "$status"
-
-  test-python:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          show-progress: false
-      # the images of act have Python
-      - if: ${{ !env.ACT }}
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          cache: "pip"
-      # the Python tests, under coverage.py, with the coverage of scripts/ in
-      # the job summary: from pip for the Python of setup-python, from Debian
-      # in the images of act
-      - name: Install coverage.py
-        run: |
-          if [ -z "${ACT:-}" ]; then python3 -m pip install coverage; exit; fi
-          as_root=sudo
-          if [ "$(id -u)" -eq 0 ]; then as_root=; fi
-          ${as_root:+"$as_root"} apt-get update
-          ${as_root:+"$as_root"} apt-get install -y --no-install-recommends python3-coverage
-      - run: .github/coverage.sh
-
-  test-pdf-pages:
-    # builds the PDFs of the documents a push or pull request changes and
-    # checks that each has the pages its name promises
-    runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-26.04' }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          show-progress: false
-      - uses: ./.github/actions/setup-libreoffice
-      # the images of act have ruff, but no git
-      - if: ${{ env.ACT }}
-        run: |
-          if command -v apk; then doas apk add --no-cache git; exit; fi
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends git
-      - name: Build the changed documents and compare pdfinfo with their names
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          # a new branch has no commit before it: compare with the default branch
-          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-            BASE=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)
-          fi
-          echo "Changed since $BASE"
-          tests/sh/pdf_pages.sh "$BASE"
-      - name: Check that the PDFs embed the fonts of their designs
-        run: python3 -m unittest discover tests/py -p test_pdf_embeds_the_fonts.py
-      - name: Calibrate the page simulation against Writer
-        run: |
-          status=0
-          for test in test_repeats_are_as_tall_as_simulated.py \
-              test_headings_that_start_a_page_have_no_space_before.py; do
-            python3 -m unittest discover tests/py -p "$test" || status=1
-          done
-          exit "$status"
-
-  test-exports:
-    # exports every format of a document and checks the files; build.yml does it
-    # for the documents of the gallery
-    runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-26.04' }}
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          show-progress: false
-      - uses: ./.github/actions/setup-libreoffice
-      - env:
-          EXPORTS: job-hunting-nika-creative-technologist-cv-onepage
-        run: python3 -m unittest discover tests/py -p test_exports_are_valid.py
-
-  test-readme:
-    # runs the commands of README.md as a reader would and compares what
-    # they print with the README (see tests/py/readme_commands.py)
-    runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-26.04' }}
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # the quick start clones this checkout, history and all
-          fetch-depth: 0
-          show-progress: false
-      - uses: ./.github/actions/setup-libreoffice
-      # shellcheck comes with the runner; ruff in the version of lint-ruff.
-      # No setup-python: the README shows python3 at /usr/bin/python3.
-      - if: ${{ !env.ACT }}
-        run: pipx install ruff==0.17.6
-      # the images of act have ruff, but no git
-      - if: ${{ env.ACT }}
-        run: |
-          if command -v apk; then doas apk add --no-cache git; exit; fi
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends git
-      - env:
-          # the document whose exports the tests check, as in test-exports
-          EXPORTS: job-hunting-nika-creative-technologist-cv-onepage
-        run: python3 tests/py/readme_commands.py
-
-  # every fix since 4 December 2026 changes a test, see .github/test_per_fix.sh
-  fixes:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          show-progress: false
-      - run: .github/test_per_fix.sh

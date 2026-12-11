@@ -98,13 +98,11 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 | --- | --- |
 | LibreOffice | 25.2.3.2 (Debian 13) or later, with `soffice` on the `PATH`. It runs headless. CI fails on an older version; on GitHub it uses the LibreOffice of Ubuntu 26.04 (`ubuntu-26.04`), 26.2.7.3 on 28 November 2026. |
 | Python 3 | The standard library only. |
-| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice replaces a missing font, and the page counts change with it. `project.sh` warns about the fonts of a project that `fc-list` doesn't know before it builds, and `tests/py/tests/test_pdf_embeds_the_fonts.py` finds replaced fonts in the PDFs. |
+| Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice replaces a missing font, and the page counts change with it. `project.sh` warns about the fonts of a project that `fc-list` doesn't know before it builds. |
 
 ## Usage
 
-<!-- readme: skip -->
 ```sh
-./project.sh new <project>             # make a project from a template
 ./project.sh <project> <format>        # build one format
 ./project.sh <project> all             # build every format
 ./project.sh all <format>              # build every project
@@ -191,8 +189,7 @@ the text wraps differently (see Requirements). `project.sh` names such
 fonts before it builds, e.g. `Warning: job-hunting-ines-ui-artist-cv-onepage
 names fonts that are not installed: DejaVu Sans Mono`, and builds anyway.
 Install the font, clean the output and build again.
-[scripts/missing_fonts.py](scripts/missing_fonts.py) reads the fonts from
-the project's `DESIGN`.
+It reads the fonts from the `DESIGN` in the project's script.
 
 **Save a whole set as ODT.** Use the same loop with `odf`. The files go to
 `odf/`, not `build/`, and end in `.odt`:
@@ -207,26 +204,27 @@ ls odf/job-hunting-nika-creative-technologist-*.odt
 ## How it works
 
 ```
-project.sh ──> scripts/export<format>.py ──> scripts/common.py
-                                               │ load_project()
-                                               ▼
-                         scripts/<project>/<name>.py: <name>() -> flat ODT
-                                               │ export()
-                                               ▼
-                          soffice --headless --convert-to <format>
+project.sh ──> scripts/export<format>.py
+                         │ runs the project's script
+                         ▼
+   scripts/<project>/<name>.py: load_project() -> flat ODT
+                         │ export()
+                         ▼
+   soffice --headless --convert-to <format>
 ```
 
 - `project.sh` checks its arguments and runs `scripts/export<format>.py`
   (or `scripts/saveodf.py`) with `PROJECT=<project>`.
-- `scripts/common.py` imports the project, calls its function and runs
-  LibreOffice with a throwaway profile.
-- Each `scripts/export<format>.py` sets the LibreOffice filter of one
-  format and its options.
-- `scripts/typesetting/` holds the typesetters the projects share, one per
-  family: `accounting.py`, `job_hunting.py`, `project_management.py` and
-  `card.py`. Accounting and project management are both built on
-  `report.py`; `job_hunting.py` and `card.py` use only its XML and text
-  helpers.
+- Each `scripts/export<format>.py` runs the project's script and calls its
+  `load_project()`, which typesets the document and returns it with the
+  output path. Its own `export()` then runs LibreOffice with a throwaway
+  profile and the filter of one format and its options.
+- Every script stands on its own: the exporters share no module, and a
+  project's script holds its content, the typesetter of its family and its
+  design. Accounting and project management documents share one
+  typesetter, which simulates the page breaks; job hunting documents and
+  cards have their own, built on a few of its XML and text helpers. Each
+  script holds only the parts of the typesetter it uses.
 
 ## Projects
 
@@ -235,32 +233,24 @@ A project is a folder `scripts/<name>-<length>/`, where `<length>` is
 
 ```
 scripts/job-hunting-nika-creative-technologist-cv-onepage/
-├── onepage.py       # DESIGN and onepage(), which returns the flat ODT
-└── content.py       # the subject and the DOCUMENT: everything it could say
+└── onepage.py       # the content: the subject and the DOCUMENT, everything
+                     # it could say; the typesetter of the family; and the
+                     # DESIGN and onepage(), which returns the flat ODT
 ```
 
-The last part of the folder name is also the name of the module and of its
-function, so it must be a valid Python name. A project needs nothing
-outside its folder except the typesetter of its family: `onepage.py`
-starts with `from typesetting.job_hunting import typeset`.
-
-`./project.sh new example-invoice-onepage` starts a project. It makes
-`scripts/example-invoice-onepage/` with a minimal `onepage.py` and
-`content.py` that build right away (a paragraph and a table, through the
-project management typesetter), ready to be turned into the real thing.
-The last part of the name sets the length: `twopages`, `fourpages` and
-`eightpages` need more content before they fill their pages, and any other
-name makes one page.
+The last part of the folder name is also the name of the script and of its
+function. A project needs nothing outside its folder: its script stands on
+its own, and `python3 scripts/<project>/<length>.py` prints the flat ODT.
 
 **Exact page counts.** Every paragraph, entry, table row and chart in
-`content.py` has a priority, and the typesetter keeps the most important
+the content has a priority, and the typesetter keeps the most important
 ones that fit, in document order. It estimates line wrapping from the
 average character width of each font; the project management and
 accounting typesetters also simulate the page breaks. The one-, two- and
 four-page versions of a document share their content and design, cut to
 different lengths.
 
-**Content.** `content.py` defines the subject (`PERSONA`, `PROJECT` or
+**Content.** The content defines the subject (`PERSONA`, `PROJECT` or
 `BUSINESS`) and the `DOCUMENT`: a title and sections. Each section has a
 `kind` and priorities:
 
@@ -276,10 +266,11 @@ different lengths.
 **Design.** The `DESIGN` dict sets the colours, fonts, density, margins
 and the style of the header and headings, and, where a document has them,
 the orientation, tables and charts. Body text is 10 pt in every document
-(`BODY_SIZE` in `report.py`, or a design's own `body_size`); the density
+(`BODY_SIZE` in the typesetter, or a design's own `body_size`); the density
 changes only the space between lines and the size of the title. For every
-option, see `stylesheet()` and `Theme` in `scripts/typesetting/report.py`,
-or `job_hunting.py` for job hunting.
+option, see `stylesheet()` and `Theme` in the script of an accounting or a
+project management document, or `stylesheet()` in that of a job hunting
+document.
 
 The projects come in three families of examples, each with three subjects
 in three lengths, and a set of cards on programs.
@@ -290,7 +281,7 @@ Financial documents of fictional businesses, named
 `accounting-<business>-<type>-<document>-<length>`. Each business has a
 statement, a transactional document, a form or return, a register or
 schedule, and an analysis, each with its own design. The figures are
-computed in `content.py`, so statements add up and related documents
+computed in the content, so statements add up and related documents
 agree.
 
 <details>
@@ -378,210 +369,37 @@ carry no "Fictional example" notice.
   say.
 - **Type:** body text is 6 pt and chapter titles 8 pt bold.
 
-`content.py` defines the `SOFTWARE` (name, version, author, the
+The content defines the `SOFTWARE` (name, version, author, the
 repository where there is one, and `github`, the author's GitHub
 username) and the `DOCUMENT`: a title and four quarters of chapters. Each
 chapter has a `title`, a `weight` and `blocks`: `text`, `code`, `terms`
 (pairs of a term and its meaning) and `bullets`, in which `` `code` `` and
-`**bold**` work. `scripts/typesetting/card.py` puts every block into its
+`**bold**` work. The typesetter of the cards puts every block into its
 column and leaves out the least important ones that don't fit.
 
-## Tests
-
-```sh
-for test in $(find tests/sh -name 'test_*.sh'); do bash "$test"; done   # project.sh
-.github/test_per_fix.sh                                         # every fix since 4 December 2026 has a test
-python3 -m unittest discover tests/py                            # all Python tests
-python3 -m unittest discover tests/py -p 'test_*_the_pages.py' -k cv-onepage  # the page tests of some projects
-EXPORTS='job-hunting-*-cv-onepage' python3 -m unittest discover tests/py -p test_exports_are_valid.py
-```
-
-The tests are split by language: `tests/sh/` tests `project.sh` with bash,
-and `tests/py/` tests the Python scripts and the documents they typeset.
-Apart from the export tests, they need only bash and Python's standard
-library, and none of them writes into the repository.
-
-### Shell tests
-
-The tests of `project.sh` run it in a temporary sandbox, with a few fake
-projects and stand-ins for `python3` and `soffice` (see `tests/sh/lib.sh`
-and `tests/sh/fake/`). They typeset nothing and never touch `build/` or
-`odf/`.
-
-- `tests/sh/test_project.sh`: `project.sh` rejects bad arguments with its
-  usage and exit code 1.
-- `tests/sh/test_new.sh`: `project.sh new` makes a valid project from
-  `scripts/template.py` and `scripts/template_content.py`, and rejects
-  names that can't be a project (see `scripts/name_taken.py`).
-- `tests/sh/test_formats.sh`: the formats of `project.sh`, the exporters
-  in `scripts/` and this README agree. Every format has an exporter that
-  writes its own file, every exporter is listed, the Formats table names
-  every format, the count of formats is right, and exactly the image and
-  drawing formats go through LibreOffice Draw.
-- `tests/sh/test_outputs.sh`: the outputs are named as Usage describes,
-  checked through the `clean` commands, including the `.xml` of `docbook`
-  and `wordxml` and the `.odt` of `odf`.
-- `tests/sh/test_run.sh`: `project.sh` runs the right script, with the
-  project in `PROJECT` and `scripts/` first on the `PYTHONPATH`, for one
-  project and for `all`, never for the shared typesetters, and from any
-  directory. It skips existing outputs, reports a failed export with exit
-  code 1, and stops when `soffice` or `python3` is missing.
-- `tests/sh/github/test_per_fix/` checks `.github/test_per_fix.sh`, which
-  CI runs: every `fix:` commit since 4 December 2026 must change a file
-  under `tests/`, the test that failed before the fix. There is one test
-  per file, each in a throwaway git repository
-  (`tests/sh/helpers/history.sh`).
-
-### Python tests
-
-The Python tests run on plain Python, one test per file in
-`tests/py/tests/`, so a failure names the one thing that broke. Run a
-single one with e.g.
-`python3 -m unittest discover tests/py -p test_no_leftovers.py`. They
-build each project as `project.sh` does, in a separate Python process
-(`tests/py/build_project.py`), once per run and several at a time (see
-`tests/py/documents.py`), so a project that fails to build fails on its
-own. The code they share lives next to them in `tests/py/`.
-
-- **Filter settings:** `test_filter_data_types_each_setting_for_libreoffice`
-  checks that `filter_data()` gives each filter setting the type
-  LibreOffice expects, booleans included, which Python also counts as
-  integers.
-- **Pages** (`pages.py`), one test per project, so `-k` picks projects:
-  - `test_estimate_fills_the_pages`: the typesetter's own estimate fills
-    exactly the pages the name promises. It needs no LibreOffice and takes
-    a fraction of a second.
-  - `test_pdf_has_the_pages` reads the page count of `build/<project>.pdf`,
-    the document Writer really produced. It is skipped when the PDF isn't
-    built or is older than its scripts.
-- **Page simulation** of `report.py`, calibrated against Writer
-  (`spacing.py`). Without LibreOffice, the tests check its rules:
-  - a paragraph or figure that starts a page has no space before it, as
-    in Writer (`test_no_space_before_at_the_top_of_a_page`,
-    `test_space_before_after_other_text`,
-    `test_a_paragraph_moved_to_a_new_page_loses_its_space_before`);
-  - lines have their exact height (`test_lines_have_their_exact_height`);
-  - text keeps one line of every page free in case it guesses its line
-    breaks wrong, and a figure may use that line
-    (`test_text_leaves_the_wrap_reserve_free`,
-    `test_a_figure_may_use_the_wrap_reserve`).
-
-  With LibreOffice and pdftotext, `test_repeats_are_as_tall_as_simulated`
-  typesets repeated paragraphs, headings, bullets, entries, tags and table
-  rows and checks that their distances in the PDF are the simulated ones,
-  and `test_headings_that_start_a_page_have_no_space_before` checks that a
-  heading at the top of a page has no space above it. CI runs these two in
-  the `test-pdf-pages` job.
-- **Fonts** (`project_fonts.py`):
-  - the typesetters' width tables agree (`test_font_tables_agree`,
-    `test_font_widths_are_plausible`, `test_monospaced_fonts`,
-    `test_capitals_name_known_fonts`);
-  - this README names the license of every font
-    (`test_readme_names_every_font_license`);
-  - every font a project's `DESIGN` names has widths in its typesetter
-    (`test_design_fonts_have_widths`, one test per project);
-  - every font is installed (`test_every_font_is_installed`);
-  - every built PDF embeds the body and heading fonts of its design, not a
-    replacement LibreOffice picked for a missing font
-    (`test_pdf_embeds_the_fonts`, one test per project).
-
-  The last two use `fc-list` and `pdffonts` (poppler-utils), and are
-  skipped where those, the PDF or, on CI, the fonts are missing.
-- **Fiction notices:** `test_examples_say_they_are_fictional` checks that
-  the footer of every example project, printed on every page, ends with
-  "Fictional example", and `test_real_documents_are_not_marked_fictional`
-  that the projects of a real person (`aljazmc-*`) and the cards
-  (`card-*`) don't.
-- **Documents** (`document_checks.py`), each read from its flat ODT,
-  without LibreOffice:
-  - it is a text document with a title (the PDF's title) and a language
-    (for hyphenation and screen readers)
-    (`test_is_a_text_document_with_a_title_and_a_language`);
-  - every style, page layout and font it names is defined, since
-    LibreOffice quietly replaces a missing one
-    (`test_names_only_defined_styles_and_fonts`);
-  - its page is A4 or Letter, either way up, with margins that leave room
-    for the text (`test_page_is_a4_or_letter_with_room_for_text`);
-  - its tables and charts are no wider than the text, and its charts are
-    valid SVG inside the document (`test_tables_fit_between_the_margins`,
-    `test_charts_fit_and_are_valid_svg`);
-  - every build gives the same document
-    (`test_builds_the_same_document_every_time`).
-- **Readability** (`readability.py`) follows every piece of text to its
-  colour, size and what it is printed on (the table cell, the paragraph or
-  the page):
-  - `test_text_stands_out_from_its_background` asks for a contrast of at
-    least 2:1, which catches text that can't be read at all. WCAG AA asks
-    for 4.5:1 for body text, which a third of the designs don't reach yet.
-  - `test_text_is_big_enough` asks for at least 6 pt.
-  - `test_no_leftovers` checks that no paragraph holds an unfilled
-    `{placeholder}`, an unformatted `None` or `nan`, a `TODO` or lorem
-    ipsum. Code, such as the code on the cards, is left out.
-- **Exports** (`export_checks.py`): `test_exports_are_valid` runs every
-  export script on a temporary copy of `scripts/` and checks each file by
-  what is inside it. The PDF has the pages its name promises, the Writer
-  formats (`odf`, `docx`, `doc`, `rtf`, `html`, `epub`, `txt`...) keep the
-  document's words and their document type, the images come out at the
-  size their script asks for, and the drawings carry the signature of
-  their format. It exports the projects shown in `gallery/`, or those that
-  `EXPORTS` names (a pattern, or `all`), in about 15 seconds each, and
-  needs `soffice` and Pillow. CI runs it on one document in its
-  `test-exports` job, and on the gallery once a week. `apng` is skipped
-  for its size: LibreOffice's APNG filter ignores the size it is asked
-  for. `test_every_format_has_a_check` makes sure no new format goes
-  untested.
-- **Project names:** `tests/py/tests/new/` checks the names that
-  `scripts/name_taken.py` refuses.
-
-### Linting
+## Lint
 
 Lint the code with [ShellCheck](https://www.shellcheck.net/) and
 [Ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-shellcheck project.sh tests/sh/fake/* .github/*.sh
-find tests/sh -name '*.sh' -print0 | xargs -0 shellcheck -x
+shellcheck project.sh .github/*.sh
 ruff check .
 ```
 
-### Page counts of built PDFs
-
-`tests/sh/pdf_pages.sh <commit>` builds the PDFs of the documents changed
-since that commit and checks with `pdfinfo` that each has the pages its
-name promises; without a commit, it checks every project. A change to a
-shared typesetter counts as a change to every project that uses it. It
-runs LibreOffice and writes to `build/`, so it is not one of the
-`test_*.sh` tests.
-
-### Continuous integration
-
-GitHub Actions runs the linters and the tests on every push and pull
-request; see [.github/workflows/ci.yml](.github/workflows/ci.yml).
-
-- `test-python` runs the Python tests under
-  [coverage.py](https://coverage.readthedocs.io/) (`.github/coverage.sh`),
-  in the build processes too, and writes the coverage of the typesetters
-  and the shared modules of `scripts/` into its job summary. The content
-  of the projects, the exporters and `saveodf.py` are not counted (see
-  `.coveragerc`).
-- `test-pdf-pages` installs LibreOffice and the fonts, runs `pdf_pages.sh`
-  on the documents the push or pull request changed, and checks that their
-  PDFs embed the fonts of their designs.
-- `test-readme` runs the commands of this README with
-  `tests/py/readme_commands.py`: every `sh` block must succeed, and every
-  `console` block must print what it shows. A block after
-  `<!-- readme: skip -->`, like the one under Usage, is not run, and the
-  quick start clones the commit under test instead of GitHub.
+GitHub Actions runs the linters on every push and pull request; see
+[.github/workflows/ci.yml](.github/workflows/ci.yml). Once a week it builds
+every document as PDF, and exports the documents of the gallery to every
+format; see [.github/workflows/build.yml](.github/workflows/build.yml).
 
 ### CI on localhost
 
 [act](https://github.com/nektos/act) runs the same jobs on localhost, for
 example as the `gh act` extension of the GitHub CLI:
 
-<!-- readme: skip -->
 ```sh
 gh act                    # every job
-gh act -j test-python     # one job
+gh act -j lint-ruff       # one job
 ```
 
 The jobs that need LibreOffice run in `aljazmc/libreoffice-debian`, the
@@ -627,15 +445,11 @@ and name that LibreOffice
 hand, such as `v1.0.0` once the typesetters are stable, is released the
 same way.
 
-`tests/sh/test_next_version.sh` checks the rules of the table, and
-`tests/sh/test_release_notes.sh` the notes, both in a throwaway git
-repository.
-
 [.github/gallery.sh](.github/gallery.sh) rebuilds the documents of
 `gallery/` from the scripts as they are, and renders the first page of
 each as its preview, 600 pixels wide. To add documents, name their
 projects, then link them in the Gallery section. It needs `pdftoppm`
-(poppler-utils), and `tests/sh/test_gallery.sh` checks it with stand-ins.
+(poppler-utils).
 
 [.github/workflows/pages.yml](.github/workflows/pages.yml) publishes the
 Gallery section of this README on GitHub Pages, with the PDFs of

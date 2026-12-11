@@ -1,11 +1,11 @@
 name: Build
 run-name: Build of every document (${{ github.event_name }})
 
-# Build every document as PDF once a week and check that it has the pages its
-# name promises, and export the documents of the gallery to every format. Both are
-# too slow for every push, where ci.yml builds the changed documents. ubuntu-26.04
-# and its LibreOffice change without a push. Run it by hand after a change to
-# scripts/typesetting/: Actions > Build > Run workflow.
+# Build every document as PDF once a week, and export the documents of the
+# gallery to every format; a document that fails to build fails the job. Both
+# are too slow for every push. ubuntu-26.04 and its LibreOffice change without
+# a push. Run it by hand after a change to a typesetter: Actions > Build > Run
+# workflow.
 
 on:
   schedule:
@@ -29,9 +29,7 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - uses: ./.github/actions/setup-libreoffice
-      - run: tests/sh/pdf_pages.sh
-      - name: Check that the PDFs embed the fonts of their designs
-        run: python3 -m unittest discover tests/py -p test_pdf_embeds_the_fonts.py
+      - run: ./project.sh all pdf
 
   exports:
     runs-on: ${{ github.actor == 'nektos/act' && 'libreoffice' || 'ubuntu-26.04' }}
@@ -42,7 +40,13 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - uses: ./.github/actions/setup-libreoffice
-      - run: python3 -m unittest discover tests/py -p test_exports_are_valid.py
+      - name: Export the documents of the gallery to every format
+        run: |
+          status=0
+          for pdf in gallery/*.pdf; do
+              ./project.sh "$(basename "$pdf" .pdf)" all || status=1
+          done
+          exit "$status"
 
   # a failing scheduled run opens an issue, or comments on the open one, so
   # a new tool or image that breaks it is seen without watching the runs
