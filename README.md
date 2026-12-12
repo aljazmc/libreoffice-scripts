@@ -1,6 +1,5 @@
 # libreoffice-scripts
 
-[![CI](https://github.com/aljazmc/libreoffice-scripts/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/libreoffice-scripts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![LibreOffice](https://img.shields.io/badge/LibreOffice-headless-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/)
@@ -96,7 +95,7 @@ The PDF is written to `build/job-hunting-nika-creative-technologist-cv-onepage.p
 
 | Requirement | Notes |
 | --- | --- |
-| LibreOffice | 25.2.3.2 (Debian 13) or later, with `soffice` on the `PATH`. It runs headless. CI fails on an older version; on GitHub it uses the LibreOffice of Ubuntu 26.04 (`ubuntu-26.04`), 26.2.7.3 on 28 November 2026. |
+| LibreOffice | 25.2.3.2 (Debian 13) or later, with `soffice` on the `PATH`. It runs headless. |
 | Python 3 | The standard library only. |
 | Fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. LibreOffice replaces a missing font, and the page counts change with it. `project.sh` warns about the fonts of a project that `fc-list` doesn't know before it builds. |
 
@@ -383,80 +382,9 @@ Lint the code with [ShellCheck](https://www.shellcheck.net/) and
 [Ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-shellcheck project.sh .github/*.sh
+shellcheck project.sh
 ruff check .
 ```
-
-GitHub Actions runs the linters on every push and pull request; see
-[.github/workflows/ci.yml](.github/workflows/ci.yml). Once a week it builds
-every document as PDF, and exports the documents of the gallery to every
-format; see [.github/workflows/build.yml](.github/workflows/build.yml).
-
-### CI on localhost
-
-[act](https://github.com/nektos/act) runs the same jobs on localhost, for
-example as the `gh act` extension of the GitHub CLI:
-
-```sh
-gh act                    # every job
-gh act -j lint-ruff       # one job
-```
-
-The jobs that need LibreOffice run in `aljazmc/libreoffice-debian`, the
-others in `aljazmc/actions-debian`. Both are pinned by tag and digest in
-`.actrc` (`aljazmc/libreoffice-debian:25.2.3.2-20261130` and
-`aljazmc/actions-debian:13.8-20261130`); update them there by hand, to a
-tag and digest on Docker Hub. On GitHub every job runs on `ubuntu-26.04`,
-and the actions are pinned by commit.
-
-## Releases
-
-Every release is a tag `v<major>.<minor>.<patch>`, and CI makes the tags.
-Once CI passes on a push to `main`,
-[.github/workflows/tag.yml](.github/workflows/tag.yml) asks
-[.github/next_version.sh](.github/next_version.sh) for the next version,
-based on the [Conventional Commits](https://www.conventionalcommits.org/)
-since the last tag:
-
-| Commits since the last tag | Next version |
-| --- | --- |
-| none, there is no tag yet | `v0.1.0` |
-| a `BREAKING CHANGE:` footer or a `type!:` | next major, or next minor before `v1.0.0` |
-| a `feat:` | next minor |
-| a `fix:` or `perf:` | next patch |
-| only `chore:`, `docs:`, `ci:`, `refactor:`, `test:`... | no release |
-
-It then tags the commit and runs
-[.github/workflows/release.yml](.github/workflows/release.yml), which:
-
-1. builds the documents of `gallery/` from the tagged commit, in
-   [aljazmc/libreoffice-debian](https://hub.docker.com/r/aljazmc/libreoffice-debian),
-   pinned by tag and digest, with the LibreOffice 25.2.3.2 of Debian 13
-   that the documents are calibrated against;
-2. checks that each PDF has the pages its name promises;
-3. publishes a GitHub release with those PDFs attached, and with
-   `gallery-<tag>.zip` holding them and their previews.
-
-A PDF from a release therefore tells you which version of the typesetters
-and of LibreOffice made it. The release notes list the commits since the
-last tag by kind (breaking changes, features, fixes and other changes),
-and name that LibreOffice
-([.github/release_notes.sh](.github/release_notes.sh)). A tag pushed by
-hand, such as `v1.0.0` once the typesetters are stable, is released the
-same way.
-
-[.github/gallery.sh](.github/gallery.sh) rebuilds the documents of
-`gallery/` from the scripts as they are, and renders the first page of
-each as its preview, 600 pixels wide. To add documents, name their
-projects, then link them in the Gallery section. It needs `pdftoppm`
-(poppler-utils).
-
-[.github/workflows/pages.yml](.github/workflows/pages.yml) publishes the
-Gallery section of this README on GitHub Pages, with the PDFs of
-`gallery/`, on every push to `main`
-([.github/gallery_page.py](.github/gallery_page.py)). It is skipped until
-Pages is turned on in the settings of the repository (Settings > Pages >
-Source: GitHub Actions).
 
 ## License
 
