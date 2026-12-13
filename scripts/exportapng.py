@@ -1,20 +1,23 @@
-import io
 import json
 import os
 import pathlib
 import runpy
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+import zlib
 
 OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
-STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0"
-TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
-DRAW = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
 
 GRAPHICS = "application/vnd.oasis.opendocument.graphics"
+STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+FO = "urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+
+PIXELS_PER_INCH = 150
+POINTS_PER_INCH = 72
 
 
 def project_script():
@@ -31,34 +34,13 @@ def project_script():
     return script
 
 
-def drawing(document):
-    """Move the page-anchored shapes of the flat ODT document onto the page
-    of a flat ODG document, so LibreOffice Draw converts it instead of
-    Writer. The styles and the page layout stay as they are.
-    """
-    for _, (prefix, uri) in ET.iterparse(io.BytesIO(document.encode()),
-                                         events=["start-ns"]):
-        ET.register_namespace(prefix, uri)
-
-    root = ET.fromstring(document)
-    root.set(f"{{{OFFICE}}}mimetype", GRAPHICS)
-    master = root.find(f"{{{OFFICE}}}master-styles/{{{STYLE}}}master-page")
-    body = root.find(f"{{{OFFICE}}}body")
-    text = body.find(f"{{{OFFICE}}}text")
-    body.remove(text)
-
-    page = ET.SubElement(ET.SubElement(body, f"{{{OFFICE}}}drawing"),
-                         f"{{{DRAW}}}page",
-                         {f"{{{DRAW}}}name": "page1",
-                          f"{{{DRAW}}}master-page-name":
-                              master.get(f"{{{STYLE}}}name")})
-    for shape in text:
-        if shape.tag.startswith(f"{{{DRAW}}}"):
-            shape.attrib.pop(f"{{{TEXT}}}anchor-type", None)
-            shape.attrib.pop(f"{{{TEXT}}}anchor-page-number", None)
-            page.append(shape)
-
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
+def page_pixels(document):
+    """The width and height of the page in pixels, so that the picture has
+    its proportions, upright or landscape. The documents give them in pt."""
+    page = ET.fromstring(document).find(f".//{{{STYLE}}}page-layout-properties")
+    return [round(float(page.get(f"{{{FO}}}page-{side}").removesuffix("pt"))
+                  * PIXELS_PER_INCH / POINTS_PER_INCH)
+            for side in ("width", "height")]
 
 
 def filter_data(settings):
@@ -122,8 +104,29 @@ def export(document, filepath, filter_name, options=None, **settings):
         shutil.move(converted, filepath)
 
 
+def animated(png):
+    """A PNG as an APNG with one frame. The filter of Draw cuts the edges off
+    the page and leaves out the animation, so this adds its two chunks."""
+    def chunk(kind, *numbers):
+        body = kind + struct.pack(*numbers)
+        return (struct.pack(">I", len(body) - len(kind)) + body
+                + struct.pack(">I", zlib.crc32(body)))
+
+    # the signature (8 bytes) and the chunk IHDR (25) come first, and IHDR
+    # begins with the size
+    start = 8 + 25
+    width, height = struct.unpack(">II", png[16:24])
+    control = chunk(b"acTL", ">II", 1, 0)  # one frame, repeated forever
+    # number, size, position, one second long, no disposal and no blending
+    frame = chunk(b"fcTL", ">IIIIIHHBB", 0, width, height, 0, 0, 1, 1, 0, 0)
+    return png[:start] + control + frame + png[start:]
+
+
 document, output = runpy.run_path(project_script())["load_project"]("build")
 
-export(drawing(document), output + ".apng", "draw_apng_Export",
-       PixelWidth=1920,
-       PixelHeight=1080)
+width, height = page_pixels(document)
+with tempfile.TemporaryDirectory() as tmp:
+    picture = pathlib.Path(tmp, "page.png")
+    export(document, str(picture), "writer_png_Export",
+           PixelWidth=width, PixelHeight=height)
+    pathlib.Path(output + ".apng").write_bytes(animated(picture.read_bytes()))
