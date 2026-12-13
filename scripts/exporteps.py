@@ -1,7 +1,7 @@
-import io
 import json
 import os
 import pathlib
+import re
 import runpy
 import shutil
 import subprocess
@@ -10,9 +10,6 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
-STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0"
-TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
-DRAW = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
 
 GRAPHICS = "application/vnd.oasis.opendocument.graphics"
 
@@ -29,36 +26,6 @@ def project_script():
     if not os.path.isfile(script):
         sys.exit(f"project not found: {project_dir}")
     return script
-
-
-def drawing(document):
-    """Move the page-anchored shapes of the flat ODT document onto the page
-    of a flat ODG document, so LibreOffice Draw converts it instead of
-    Writer. The styles and the page layout stay as they are.
-    """
-    for _, (prefix, uri) in ET.iterparse(io.BytesIO(document.encode()),
-                                         events=["start-ns"]):
-        ET.register_namespace(prefix, uri)
-
-    root = ET.fromstring(document)
-    root.set(f"{{{OFFICE}}}mimetype", GRAPHICS)
-    master = root.find(f"{{{OFFICE}}}master-styles/{{{STYLE}}}master-page")
-    body = root.find(f"{{{OFFICE}}}body")
-    text = body.find(f"{{{OFFICE}}}text")
-    body.remove(text)
-
-    page = ET.SubElement(ET.SubElement(body, f"{{{OFFICE}}}drawing"),
-                         f"{{{DRAW}}}page",
-                         {f"{{{DRAW}}}name": "page1",
-                          f"{{{DRAW}}}master-page-name":
-                              master.get(f"{{{STYLE}}}name")})
-    for shape in text:
-        if shape.tag.startswith(f"{{{DRAW}}}"):
-            shape.attrib.pop(f"{{{TEXT}}}anchor-type", None)
-            shape.attrib.pop(f"{{{TEXT}}}anchor-page-number", None)
-            page.append(shape)
-
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
 
 
 def filter_data(settings):
@@ -122,6 +89,33 @@ def export(document, filepath, filter_name, options=None, **settings):
         shutil.move(converted, filepath)
 
 
+def drawing(document, pages=""):
+    """The document as a flat ODG document for Draw, with its pages, or only
+    some of them, e.g. "1". Draw leaves out flowing text, so Writer makes a
+    PDF, where everything has its place, and Draw imports that as shapes."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf = os.path.join(tmp, "document.pdf")
+        export(document, pdf, "writer_pdf_Export", PageRange=pages)
+
+        profile = pathlib.Path(tmp, "profile").as_uri()
+        args = ["soffice", f"-env:UserInstallation={profile}", "--headless",
+                "--norestore", "--infilter=draw_pdf_import", "--convert-to",
+                "fodg:OpenDocument Drawing Flat XML", "--outdir", tmp, pdf]
+        result = subprocess.run(args, capture_output=True, check=False)
+        converted = pathlib.Path(tmp, "document.fodg")
+        if result.returncode != 0 or not converted.is_file():
+            sys.exit("libreoffice could not import the pdf of the document:\n"
+                     + result.stdout.decode(errors="replace")
+                     + result.stderr.decode(errors="replace"))
+        shapes = converted.read_text(encoding="utf-8")
+
+    # the import makes margins up from the place of the shapes, and some
+    # filters cut the page to them, through the text
+    return re.sub(r"<style:page-layout-properties [^>]*>",
+                  lambda tag: re.sub(r'(fo:margin-\w+)="[^"]*"', r'\1="0cm"',
+                                     tag[0]), shapes)
+
+
 document, output = runpy.run_path(project_script())["load_project"]("build")
 
-export(drawing(document), output + ".eps", "draw_eps_Export")
+export(drawing(document, pages="1"), output + ".eps", "draw_eps_Export")
