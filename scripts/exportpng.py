@@ -1,4 +1,3 @@
-import io
 import json
 import os
 import pathlib
@@ -10,11 +9,13 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
-STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0"
-TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
-DRAW = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
 
 GRAPHICS = "application/vnd.oasis.opendocument.graphics"
+STYLE = "urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+FO = "urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+
+PIXELS_PER_INCH = 150
+POINTS_PER_INCH = 72
 
 
 def project_script():
@@ -31,34 +32,13 @@ def project_script():
     return script
 
 
-def drawing(document):
-    """Move the page-anchored shapes of the flat ODT document onto the page
-    of a flat ODG document, so LibreOffice Draw converts it instead of
-    Writer. The styles and the page layout stay as they are.
-    """
-    for _, (prefix, uri) in ET.iterparse(io.BytesIO(document.encode()),
-                                         events=["start-ns"]):
-        ET.register_namespace(prefix, uri)
-
-    root = ET.fromstring(document)
-    root.set(f"{{{OFFICE}}}mimetype", GRAPHICS)
-    master = root.find(f"{{{OFFICE}}}master-styles/{{{STYLE}}}master-page")
-    body = root.find(f"{{{OFFICE}}}body")
-    text = body.find(f"{{{OFFICE}}}text")
-    body.remove(text)
-
-    page = ET.SubElement(ET.SubElement(body, f"{{{OFFICE}}}drawing"),
-                         f"{{{DRAW}}}page",
-                         {f"{{{DRAW}}}name": "page1",
-                          f"{{{DRAW}}}master-page-name":
-                              master.get(f"{{{STYLE}}}name")})
-    for shape in text:
-        if shape.tag.startswith(f"{{{DRAW}}}"):
-            shape.attrib.pop(f"{{{TEXT}}}anchor-type", None)
-            shape.attrib.pop(f"{{{TEXT}}}anchor-page-number", None)
-            page.append(shape)
-
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
+def page_pixels(document):
+    """The width and height of the page in pixels, so that the picture has
+    its proportions, upright or landscape. The documents give them in pt."""
+    page = ET.fromstring(document).find(f".//{{{STYLE}}}page-layout-properties")
+    return [round(float(page.get(f"{{{FO}}}page-{side}").removesuffix("pt"))
+                  * PIXELS_PER_INCH / POINTS_PER_INCH)
+            for side in ("width", "height")]
 
 
 def filter_data(settings):
@@ -124,6 +104,9 @@ def export(document, filepath, filter_name, options=None, **settings):
 
 document, output = runpy.run_path(project_script())["load_project"]("build")
 
-export(drawing(document), output + ".png", "draw_png_Export",
-       PixelWidth=1920,
-       PixelHeight=1080)
+# Writer makes the picture, not Draw, which would leave out the flowing text;
+# it is the first page, as a PNG holds one
+width, height = page_pixels(document)
+export(document, output + ".png", "writer_png_Export",
+       PixelWidth=width,
+       PixelHeight=height)

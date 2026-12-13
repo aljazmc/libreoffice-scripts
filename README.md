@@ -86,9 +86,9 @@ done
 | Images | `png` `apng` `jpg` `gif` `bmp` `tif` `webp` |
 | Drawings | `svg` `svgz` `odg` `otg` `fodg` `eps` `emf` `emz` `wmf` `wmz` |
 
-- **Prefer the document formats.** Images and drawings go through LibreOffice
-  Draw, which keeps only the shapes placed on the page: flowing text comes out
-  blank.
+- **Prefer the document formats.** `png` is a picture of the first page. The
+  other images and the drawings go through LibreOffice Draw, which keeps only
+  the shapes placed on the page: flowing text comes out blank.
 - `odf` is saved as `odf/<project>.odt`, and `docbook` and `wordxml` as
   `build/<project>.<format>.xml`.
 
@@ -130,7 +130,7 @@ document of your own, see [Adding a project](CONTRIBUTING.md#adding-a-project).
 | `Skipping build/… (already exists)` | Clean the output first: `./project.sh <project> <format> clean`. |
 | `Warning: … names fonts that are not installed` | Install them, clean the output and build again. |
 | Too many or too few pages | A font is missing, see above. `pdfinfo <file>` tells the number of pages. |
-| A blank image or drawing | The text of the document flows, and Draw leaves it out. Use a document format. |
+| A blank image or drawing | The text of the document flows, and Draw leaves it out. Use `png` or a document format. |
 | The usage, instead of a build | Give the whole name of one folder in `scripts/`; a part of it is not enough. |
 
 ## License
