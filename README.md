@@ -1,9 +1,19 @@
 # libreoffice-scripts
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![LibreOffice](https://img.shields.io/badge/LibreOffice-headless-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/)
-[![Outputs](https://img.shields.io/badge/outputs-34-0a7bbb)](#formats)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](CONTRIBUTING.md#commits)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![LibreOffice: 26.8 or later](https://img.shields.io/badge/LibreOffice-26.8%20or%20later-18a303?logo=libreoffice&logoColor=white)](#requirements)
+[![conversion: soffice --headless --convert-to](https://img.shields.io/badge/conversion-soffice%20----headless%20----convert--to-18a303)](#how-it-works)
+[![Python: 3 stdlib only](https://img.shields.io/badge/Python-3%20stdlib%20only-3776ab?logo=python&logoColor=white)](#requirements)
+[![documents: invoices · reports · CVs · project plans](https://img.shields.io/badge/documents-invoices%20%C2%B7%20reports%20%C2%B7%20CVs%20%C2%B7%20project%20plans-8a5a00)](#the-documents)
+[![pages: exactly 1 · 2 · 4 per document](https://img.shields.io/badge/pages-exactly%201%20%C2%B7%202%20%C2%B7%204%20per%20document-8a5a00)](#the-documents)
+[![formats: PDF · DOCX · ODT · EPUB · HTML · PNG](https://img.shields.io/badge/formats-PDF%20%C2%B7%20DOCX%20%C2%B7%20ODT%20%C2%B7%20EPUB%20%C2%B7%20HTML%20%C2%B7%20PNG-0a7bbb)](#formats)
+[![fonts: free, embeddable; missing ones warned](https://img.shields.io/badge/fonts-free%2C%20embeddable%3B%20missing%20ones%20warned-d97706)](#requirements)
+[![run: ./project.sh <document> <format>](https://img.shields.io/badge/run-.%2Fproject.sh%20%3Cdocument%3E%20%3Cformat%3E-333333?logo=gnubash&logoColor=white)](#usage)
+[![platform: GNU/Linux](https://img.shields.io/badge/platform-GNU%2FLinux-fcc624?logo=linux&logoColor=white)](#requirements)
+[![gallery: GitHub Pages](https://img.shields.io/badge/gallery-GitHub%20Pages-222222?logo=github&logoColor=white)](https://aljazmc.github.io/libreoffice-scripts/)
+[![lint: Ruff · ShellCheck](https://img.shields.io/badge/lint-Ruff%20%C2%B7%20ShellCheck-4b5563)](CONTRIBUTING.md)
+[![Conventional Commits: 1.0.0](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](CONTRIBUTING.md#commits)
+[![Last commit](https://img.shields.io/github/last-commit/aljazmc/libreoffice-scripts?logo=github&logoColor=white)](https://github.com/aljazmc/libreoffice-scripts/commits/main)
 
 **Documents, written as code.** Python typesets invoices, dashboards, CVs and
 project plans, and one command has LibreOffice save them as PDF, Word, EPUB or
