@@ -85,7 +85,7 @@ RUNNING = {"title": "Running containers headless", "chapters": [
                  "for several platforms."),
     ]},
     {"title": "Versions here", "weight": 0.35, "blocks": [
-        ("text", "Docker 29.10.1, Compose 5.8.1, Buildx 0.39.1; "
+        ("text", "Docker 29.10.2, Compose 5.8.1, Buildx 0.39.1; "
                  "`docker version`, `docker compose version`."),
     ]},
     {"title": "Networks", "weight": 0.2, "blocks": [

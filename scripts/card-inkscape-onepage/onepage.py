@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 
 # Inkscape without a window: its command line and actions, what to watch
 # out for, the inkex API and the inkscape-scripts repository, from the
-# Inkscape 1.4 documentation in ~/Projects/zzz/docs/inkscape and the README
+# Inkscape 1.4.2 documentation in ~/Projects/zzz/docs/inkscape and the README
 # of github.com/aljazmc/inkscape-scripts. The typesetting keeps what fits
 # into one page, the most important first.
 
 SOFTWARE = {
     "name": "Inkscape",
-    "version": "1.4",
+    "version": "1.4.2",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/inkscape-scripts",
     "github": "aljazmc",
@@ -73,12 +73,16 @@ RUNNING = {"title": "Running Inkscape headless", "chapters": [
                  "export-filename:out.svg;\\\n"
                  "export-do\""),
         ("terms", [
-            ("--action-list", "all 1000 actions with a line each"),
+            ("--action-list", "all 1070 actions with a line each; "
+             "178 without a display"),
             ("--actions-file=F", "read the actions from a file"),
             ("--shell", "type actions at a prompt"),
             ("ID.noprefs", "run the extension ID with its last values, "
                            "without a dialog"),
         ]),
+        ("text", "Extensions are actions only with a display. Without "
+                 "one the file is written unchanged, with exit 0: use "
+                 "`xvfb-run -a`, in Docker with `docker run --init`."),
     ]},
     {"title": "Many exports, one process", "weight": 0.4, "blocks": [
         ("text", "Inkscape takes a second or two to start: export several "
@@ -98,7 +102,7 @@ RUNNING = {"title": "Running Inkscape headless", "chapters": [
         ("code", "docker run --rm \\\n"
                  "  --user \"$(id -u):$(id -g)\" \\\n"
                  "  -v \"$PWD:/repo\" -w /repo \\\n"
-                 "  aljazmc/inkscape-debian:1.4 \\\n"
+                 "  aljazmc/inkscape-alpine:1.4.2 \\\n"
                  "  inkscape in.svg -o out.png"),
     ]},
 ]}
@@ -300,7 +304,6 @@ REPOSITORY = {"title": "The inkscape-scripts repository", "chapters": [
     ]},
     {"title": "Usage", "weight": 0.2, "blocks": [
         ("terms", [
-            ("new P", "make a project from the template"),
             ("P FMT", "build one format of a project"),
             ("P all", "build every format"),
             ("all FMT", "build every project"),
@@ -329,18 +332,17 @@ REPOSITORY = {"title": "The inkscape-scripts repository", "chapters": [
     {"title": "How it works", "weight": 0.3, "blocks": [
         ("code", "project.sh\n"
                  " └ python3 scripts/exportFMT.py\n"
-                 "    └ common.py load_project()\n"
+                 "    └ load_project()\n"
                  "       └ P/name.py: name() -> SVG\n"
                  "          └ inkscape --pipe\n"
                  "            --export-filename=…"),
-        ("text", "`common.py` checks that the file was written, as "
+        ("text", "The exporters check that the file was written, as "
                  "Inkscape's exit code does not."),
     ]},
     {"title": "A project", "weight": 0.5, "blocks": [
         ("text", "A folder `scripts/<theme>-<name>/` with `<name>.py`, "
                  "whose `<name>()` returns the SVG as a string. "
-                 "`./project.sh new example-shape00` starts one that builds "
-                 "right away. The butterfly is also in gimp-scripts and "
+                 "To write one, start from a copy. The butterfly is also in gimp-scripts and "
                  "blender-scripts, with the same coordinates."),
     ]},
     {"title": "Troubleshooting", "weight": 0.7, "blocks": [
@@ -351,19 +353,6 @@ REPOSITORY = {"title": "The inkscape-scripts repository", "chapters": [
                                  "packages"),
             ("tiny DXF, HPGL", "they have no page, open them scaled"),
         ]),
-    ]},
-    {"title": "Tests", "weight": 0.8, "blocks": [
-        ("code", "python3 -m unittest discover \\\n"
-                 "  tests/py\n"
-                 "for t in $(find tests/sh \\\n"
-                 "    -name 'test_*.sh'); do\n"
-                 "  bash \"$t\"\n"
-                 "done"),
-    ]},
-    {"title": "Also used by", "weight": 0.9, "blocks": [
-        ("text", "threejs-landscapes draws a neon map of Ptuj from "
-                 "OpenStreetMap with the same layout, in "
-                 "`packages/ptuj/inkscape-scripts`."),
     ]},
 ]}
 

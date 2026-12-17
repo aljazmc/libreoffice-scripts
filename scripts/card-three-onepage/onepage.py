@@ -9,12 +9,12 @@ import xml.etree.ElementTree as ET
 # three.js without a screen: what runs in Node and what needs a
 # headless browser, what to watch out for, the API and tested recipes,
 # from the three.js r186 documentation in ~/Projects/zzz/docs/three,
-# tested with three 0.186.1 in Node 26. The typesetting keeps what fits
+# tested with three 0.187.0 in Node 26. The typesetting keeps what fits
 # into one page, the most important first.
 
 SOFTWARE = {
     "name": "three.js",
-    "version": "r186",
+    "version": "r187",
     "author": "Aljaž Mlinarič",
     "github": "aljazmc",
 }
@@ -48,20 +48,21 @@ RUNNING = {"title": "Running three.js headless", "chapters": [
     ]},
     {"title": "Pixels in a headless browser", "weight": 0.1, "blocks": [
         ("text", "Render in headless Firefox or Chromium (WebGL "
-                 "works), then read the canvas. Screenshots of a WebGL "
-                 "canvas need `preserveDrawingBuffer: true`, or reading "
-                 "the pixels in the frame that drew them:"),
-        code("new THREE.WebGLRenderer({",
-             "  antialias: true,",
-             "  preserveDrawingBuffer: true })",
-             "canvas.toDataURL('image/png')"),
+                 "works). `firefox --screenshot` leaves a WebGL canvas "
+                 "blank, even with `preserveDrawingBuffer`: draw, then "
+                 "put an image in its place."),
+        code("r.render(scene, camera);",
+             "const img = new Image();",
+             "img.src =",
+             "  r.domElement.toDataURL();",
+             "r.domElement.replaceWith(img);"),
     ]},
     {"title": "Bundle for Node", "weight": 0.15, "blocks": [
         code("npx esbuild scene.ts --bundle \\",
              "  --platform=node --format=esm \\",
              "  --packages=external \\",
-             "  --outdir=build",
-             "node build/scene.js"),
+             "  --outfile=build/scene.mjs",
+             "node build/scene.mjs"),
         ("text", "or run `.ts` with Node 26 directly."),
     ]},
     {"title": "glTF in Node", "weight": 0.2, "blocks": [
@@ -70,7 +71,7 @@ RUNNING = {"title": "Running three.js headless", "chapters": [
                  "Small shims of a few lines fix it; OBJ and STL need "
                  "none."),
     ]},
-    {"title": "r186 in short", "weight": 0.25, "blocks": [
+    {"title": "r187 in short", "weight": 0.25, "blocks": [
         ("bullets", [
             "`THREE.Clock` is deprecated: `THREE.Timer`, with "
             "`timer.update()` every frame.",
@@ -181,7 +182,7 @@ PRACTICES = {"title": "Pitfalls and good practices", "chapters": [
     {"title": "Node Buffers into loaders", "weight": 0.2, "blocks": [
         ("text", "`readFileSync(f).buffer` may be a shared pool: a "
                  "684-byte STL came in a 65 600-byte ArrayBuffer and "
-                 "`STLLoader` threw \"Offset is outside the bounds\". "
+                 "`STLLoader` read past it and threw. "
                  "Copy it: `new Uint8Array(buf).buffer`."),
     ]},
     {"title": "Good habits", "weight": 0.35, "blocks": [

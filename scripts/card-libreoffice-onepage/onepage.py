@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 
 # LibreOffice without a window: soffice on the command line, what to
 # watch out for, the PyUNO API and the libreoffice-scripts repository, from
-# the LibreOffice 25.2.3.2 documentation in ~/Projects/zzz/docs/libreoffice
+# the LibreOffice 26.8.3.1 documentation in ~/Projects/zzz/docs/libreoffice
 # and the README of github.com/aljazmc/libreoffice-scripts. The typesetting
 # keeps what fits into one page, the most important first.
 
 SOFTWARE = {
     "name": "LibreOffice",
-    "version": "25.2.3.2",
+    "version": "26.8.3.1",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/libreoffice-scripts",
     "github": "aljazmc",
@@ -46,9 +46,11 @@ RUNNING = {"title": "Running LibreOffice headless", "chapters": [
                  "  --headless --norestore \\\n"
                  "  --convert-to pdf a.odt"),
     ]},
-    {"title": "Exit codes lie", "weight": 0.15, "blocks": [
-        ("text", "soffice exits with 0 even when a conversion fails: "
-                 "check that the output file exists."),
+    {"title": "Exit 0 is no proof", "weight": 0.15, "blocks": [
+        ("text", "soffice 26.8 exits with 1 when it cannot find the input, "
+                 "knows no filter or cannot write the output. But a "
+                 "damaged `.docx` became a PDF with exit 0: check the "
+                 "output, not only the status."),
     ]},
     {"title": "Filter options", "weight": 0.2, "blocks": [
         ("text", "A filter's settings can follow as JSON, each with its "
@@ -301,7 +303,7 @@ REPOSITORY = {"title": "The libreoffice-scripts repository", "chapters": [
     ]},
     {"title": "Requirements", "weight": 0.3, "blocks": [
         ("bullets", [
-            "LibreOffice 25.2.3.2 or later, `soffice` on the `PATH`.",
+            "LibreOffice 26.8 or later, `soffice` on the `PATH`.",
             "Python 3, the standard library only.",
             "The fonts the designs name: Lato, Liberation, DejaVu, TeX "
             "Gyre, URW base 35, Quicksand, Noto Sans Mono, Tuffy. "
@@ -311,7 +313,6 @@ REPOSITORY = {"title": "The libreoffice-scripts repository", "chapters": [
     ]},
     {"title": "Usage", "weight": 0.2, "blocks": [
         ("terms", [
-            ("new P", "make a project from the template"),
             ("P FMT", "build one format of a project"),
             ("P all", "build every format"),
             ("all FMT", "build every project"),
@@ -334,14 +335,14 @@ REPOSITORY = {"title": "The libreoffice-scripts repository", "chapters": [
             ("Drawings", "`svg` `svgz` `odg` `otg` `fodg` `eps` `emf` "
                          "`emz` `wmf` `wmz`"),
         ]),
-        ("text", "Images and drawings go through Draw, which keeps only "
-                 "shapes placed on the page: flowing text comes out "
-                 "blank."),
+        ("text", "Images and most drawings hold the first page; `odg`, "
+                 "`otg` and `fodg` hold them all, every line of text a "
+                 "shape of its own."),
     ]},
     {"title": "How it works", "weight": 0.3, "blocks": [
         ("code", "project.sh\n"
                  " └ scripts/exportFMT.py\n"
-                 "    └ common.py load_project()\n"
+                 "    └ load_project()\n"
                  "       └ P/length.py: length()\n"
                  "          -> flat ODT\n"
                  "    └ soffice --headless\n"
@@ -351,12 +352,11 @@ REPOSITORY = {"title": "The libreoffice-scripts repository", "chapters": [
                  "touches a running LibreOffice."),
     ]},
     {"title": "A project", "weight": 0.5, "blocks": [
-        ("text", "A folder `scripts/<name>-<length>/` with `<length>.py`, "
-                 "the `DESIGN` and the function, and `content.py`, the "
-                 "subject and the `DOCUMENT`. Every paragraph, row and "
-                 "chart has a priority, and a typesetter of "
-                 "`scripts/typesetting/` keeps the most important that "
-                 "fit; fonts are never shrunk."),
+        ("text", "A folder `scripts/<name>-<length>/` with one script, "
+                 "`<length>.py`: the subject, the `DOCUMENT`, the `DESIGN` "
+                 "and the typesetter. Every paragraph, row and chart has a "
+                 "priority, and the most important that fit are kept; "
+                 "text is never shrunk."),
     ]},
     {"title": "Families", "weight": 0.6, "blocks": [
         ("terms", [
@@ -364,12 +364,12 @@ REPOSITORY = {"title": "The libreoffice-scripts repository", "chapters": [
             ("job-hunting", "CVs, cover letters, portfolio pieces"),
             ("project-management", "plans, reports, registers, with "
                                    "charts drawn as SVG"),
-            ("reference", "one-page cards like this one"),
+            ("card", "one-page references like this one"),
         ]),
     ]},
     {"title": "Gallery", "weight": 0.9, "blocks": [
         ("text", "`gallery/` holds twelve one-page documents with their "
-                 "previews; `.github/gallery.sh` builds them again."),
+                 "previews."),
     ]},
 ]}
 

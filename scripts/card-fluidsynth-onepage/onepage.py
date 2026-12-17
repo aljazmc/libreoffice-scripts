@@ -8,14 +8,14 @@ import xml.etree.ElementTree as ET
 
 # FluidSynth without a sound card: offline rendering on the command line,
 # what to watch out for, the libfluidsynth API from Python and the
-# fluidsynth-scripts repository, from the FluidSynth 2.5.4 documentation in
+# fluidsynth-scripts repository, from the FluidSynth 2.6.3 documentation in
 # ~/Projects/zzz/docs/fluidsynth and the README of
 # github.com/aljazmc/fluidsynth-scripts. The typesetting keeps what fits into
 # one page, the most important first.
 
 SOFTWARE = {
     "name": "FluidSynth",
-    "version": "2.5.4",
+    "version": "2.6.3",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/fluidsynth-scripts",
     "github": "aljazmc",
@@ -103,7 +103,7 @@ RUNNING = {"title": "Running FluidSynth headless", "chapters": [
                  "and a General MIDI font in `$SOUNDFONT`."),
     ]},
     {"title": "Every setting", "weight": 0.8, "blocks": [
-        ("text", "`fluidsynth -o help` lists all 74 settings."),
+        ("text", "`fluidsynth -o help` lists all 77 settings."),
     ]},
 ]}
 
@@ -292,11 +292,11 @@ API = {"title": "Headless API: libfluidsynth from Python", "chapters": [
 
 REPOSITORY = {"title": "The fluidsynth-scripts repository", "chapters": [
     {"title": "What it is", "weight": 0, "blocks": [
-        ("text", "Music written as code: Für Elise and Holst's The "
-                 "Planets in simplified arrangements, written bar by bar "
-                 "in a text notation, played through FluidSynth, mastered "
-                 "with NumPy to -16 LUFS and encoded by FFmpeg to 22 "
-                 "formats. github.com/aljazmc/fluidsynth-scripts"),
+        ("text", "Music written as code: Beethoven's Für Elise in a "
+                 "simplified arrangement, written bar by bar in a text "
+                 "notation, played through FluidSynth, mastered with "
+                 "NumPy to -16 LUFS and encoded by FFmpeg to 22 formats. "
+                 "github.com/aljazmc/fluidsynth-scripts"),
     ]},
     {"title": "Quick start", "weight": 0.1, "blocks": [
         ("code", "git clone --depth 1 \\\n"
@@ -304,7 +304,7 @@ REPOSITORY = {"title": "The fluidsynth-scripts repository", "chapters": [
                  "fluidsynth-scripts.git\n"
                  "cd fluidsynth-scripts\n"
                  "./project.sh \\\n"
-                 "  simplified/beethoven-fur-elise \\\n"
+                 "  beethoven-fur-elise \\\n"
                  "  mp3"),
         ("text", "The audio is written to "
                  "`build/beethoven-fur-elise.mp3`."),
@@ -321,20 +321,16 @@ REPOSITORY = {"title": "The fluidsynth-scripts repository", "chapters": [
     ]},
     {"title": "Usage", "weight": 0.2, "blocks": [
         ("terms", [
-            ("new P", "make a project from the template"),
             ("P FMT", "build one format of a project"),
             ("P all", "build every format"),
             ("all FMT", "build every project"),
-            ("G all FMT", "build every project of a group"),
             ("P FMT clean", "remove one output"),
             ("P clean", "remove all outputs of a project"),
             ("clean", "remove `build/` and `npy/`"),
         ]),
-        ("text", "Each is an argument list of `./project.sh`. A project "
-                 "is named with its group, e.g. "
-                 "`simplified/beethoven-fur-elise`; outputs stay flat, in "
-                 "`build/beethoven-fur-elise.mp3`. Existing outputs are "
-                 "skipped: clean them to rebuild."),
+        ("text", "Each is an argument list of `./project.sh`. Outputs go "
+                 "to `build/P.FMT`, `npy` to `npy/P.npy`. Existing "
+                 "outputs are skipped: clean them to rebuild."),
     ]},
     {"title": "Formats", "weight": 0.4, "blocks": [
         ("terms", [
@@ -350,19 +346,19 @@ REPOSITORY = {"title": "The fluidsynth-scripts repository", "chapters": [
     {"title": "How it works", "weight": 0.3, "blocks": [
         ("code", "project.sh\n"
                  " └ python3 scripts/exportFMT.py P\n"
-                 "    └ common.py load_project()\n"
+                 "    └ load_project()\n"
                  "       └ P/name.py: name()\n"
                  "         Score: MIDI -> fluidsynth\n"
                  "         -F raw -> NumPy\n"
-                 "    └ master(): -16 LUFS, -1 dBTP\n"
+                 "         master(): -16 LUFS\n"
                  "    └ ffmpeg -f f32le -i pipe:0"),
     ]},
     {"title": "A project", "weight": 0.5, "blocks": [
-        ("text", "A folder with `<name>.py`, whose `<name>()` returns a "
-                 "float array of shape `(frames, 2)` at 48 kHz. `Score` "
-                 "in `common.py` collects notes and controller changes in "
-                 "seconds and renders them. `./project.sh new "
-                 "example-tune00` starts one that plays a few notes."),
+        ("text", "A folder such as `beethoven-fur-elise` with a script named "
+                 "after its last part, `elise.py`, whose `elise()` returns a "
+                 "float array of shape `(frames, 2)` at 48 kHz. Its `Score` "
+                 "collects notes and controller changes in seconds and "
+                 "renders them. To write one, start from a copy."),
     ]},
     {"title": "Troubleshooting", "weight": 0.7, "blocks": [
         ("terms", [
@@ -375,11 +371,9 @@ REPOSITORY = {"title": "The fluidsynth-scripts repository", "chapters": [
         ]),
     ]},
     {"title": "The notation", "weight": 0.8, "blocks": [
-        ("text", "`piano.py` writes music as text, a bar at a time, e.g. "
-                 "`!mf c4 eb4:1/2 f#3+a3+d4:1.5 |`. `orchestra.py` gives "
-                 "every part an instrument, a channel and a pan; "
-                 "sustained instruments follow the dynamics through CC11, "
-                 "struck ones through velocity."),
+        ("text", "The script writes music as text, a bar at a time, e.g. "
+                 "`!mf c4 eb4:1/2 f#3+a3+d4:1.5 |`. `Piece.play()` plays "
+                 "voices together, with their dynamics, pedal and tempo."),
     ]},
 ]}
 

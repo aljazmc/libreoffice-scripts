@@ -7,14 +7,14 @@ import xml.etree.ElementTree as ET
 # --- content ------------------------------------------------------------------
 
 # Godot without a window: headless runs, scripts and exports, what goes
-# wrong, the GDScript and C# API, and tested recipes, from the Godot 4.7.2
-# documentation in ~/Projects/zzz/docs/godot, tested with Godot 4.7.2 in the
+# wrong, the GDScript and C# API, and tested recipes, from the Godot 4.8
+# documentation in ~/Projects/zzz/docs/godot, tested with Godot 4.8 in the
 # aljazmc/godot-buildforlinux image. The typesetting keeps what fits into one
 # page, the most important first.
 
 SOFTWARE = {
     "name": "Godot",
-    "version": "4.7.2",
+    "version": "4.8",
     "author": "Aljaž Mlinarič",
     "github": "aljazmc",
 }
@@ -107,7 +107,8 @@ RUNNING = {"title": "Running Godot headless", "chapters": [
                  "teal, the window was 1152×648, and `--write-movie` "
                  "gave MJPEG video with PCM sound. Without "
                  "`--audio-driver Dummy` every log carries "
-                 "`ERR_CANT_OPEN` from ALSA."),
+                 "`ERR_CANT_OPEN` from ALSA. As the only command of a "
+                 "container `xvfb-run` hangs: `docker run --init`."),
     ]},
 ]}
 
@@ -137,8 +138,8 @@ PRACTICES = {"title": "Pitfalls and good practices", "chapters": [
                  "version. The preset name is matched exactly."),
     ]},
     {"title": "C# scripts", "weight": 0.1, "blocks": [
-        ("text", "Only the mono build runs C#, and only after "
-                 "`dotnet build`. Classes must be `partial`, in a file "
+        ("text", "Only the mono build runs C#, with .NET 10 or "
+                 "later and after `dotnet build`. Classes must be `partial`, in a file "
                  "named like the class."),
     ]},
     {"title": "Floats and delta", "weight": 0.15, "blocks": [
@@ -235,7 +236,7 @@ API = {"title": "GDScript and C#", "chapters": [
             ("JSON.stringify", "and `JSON.parse_string`"),
             ("ConfigFile", "INI-like settings files"),
             ("OS.get_environment", "environment variables"),
-            ("Engine.get_version_info()", "`.string`: 4.7.2-stable"),
+            ("Engine.get_version_info()", "`.string`: 4.8-stable"),
         ]),
     ]},
     {"title": "Typed GDScript", "weight": 0.15, "blocks": [
@@ -329,9 +330,11 @@ RECIPES = {"title": "Recipes", "chapters": [
              "name=\"Linux\"",
              "platform=\"Linux\"",
              "export_filter=\"all_resources\"",
+             "include_filter=\"\"",
+             "exclude_filter=\"\"",
              "[preset.0.options]",
              "binary_format/embed_pck=true"),
-        ("text", "One 73 MB file that runs with `--headless` too."),
+        ("text", "One 76 MB file that runs with `--headless` too."),
     ]},
     {"title": "A test in CI", "weight": 0.2, "blocks": [
         code("godot --headless --import",

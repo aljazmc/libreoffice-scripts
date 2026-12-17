@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 
 # Node.js without a window: running it in scripts and containers, what to
 # watch out for, its built-in API and tested recipes, from the Node.js
-# v26.12.1 documentation in ~/Projects/zzz/docs/node, tested in Node
-# 26.13.1. The typesetting keeps what fits into one page, the most
+# v26.15.0 documentation in ~/Projects/zzz/docs/node, tested in Node
+# 26.15.0. The typesetting keeps what fits into one page, the most
 # important first.
 
 SOFTWARE = {
     "name": "Node.js",
-    "version": "26.12.1",
+    "version": "26.15.0",
     "author": "Aljaž Mlinarič",
     "github": "aljazmc",
 }
@@ -160,7 +160,7 @@ PRACTICES = {"title": "Pitfalls and good practices", "chapters": [
                  "it, or `.unref()` it."),
     ]},
     {"title": "Install scripts wait", "weight": 0.3, "blocks": [
-        ("text", "npm 11.20 runs no `postinstall` until it is allowed: "
+        ("text", "npm 11.21 runs no `postinstall` until it is allowed: "
                  "`npm install-scripts ls` lists them, "
                  "`npm install-scripts approve esbuild` allows one."),
     ]},

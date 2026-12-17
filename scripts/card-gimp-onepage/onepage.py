@@ -7,14 +7,14 @@ import xml.etree.ElementTree as ET
 # --- content ------------------------------------------------------------------
 
 # GIMP without a window: batch mode, what to watch out for, its Python
-# API and the gimp-scripts repository, from the GIMP 3.0.4 documentation in
+# API and the gimp-scripts repository, from the GIMP 3.2.4 documentation in
 # ~/Projects/zzz/docs/gimp and the README of github.com/aljazmc/gimp-scripts.
 # The typesetting keeps what fits into one page, the most important
 # first.
 
 SOFTWARE = {
     "name": "GIMP",
-    "version": "3.0.4",
+    "version": "3.2.4",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/gimp-scripts",
     "github": "aljazmc",
@@ -22,17 +22,17 @@ SOFTWARE = {
 
 RUNNING = {"title": "Running GIMP headless", "chapters": [
     {"title": "Batch mode", "weight": 0, "blocks": [
-        ("text", "`gimp-console-3.0` is GIMP without its user interface. "
+        ("text", "`gimp-console` is GIMP without its user interface. "
                  "`-b` gives it code to run and `--batch-interpreter` the "
                  "language; `--quit` exits when the code is done."),
-        ("code", "gimp-console-3.0 -i --quit \\\n"
+        ("code", "gimp-console -i --quit \\\n"
                  "  --batch-interpreter=\\\n"
                  "    python-fu-eval \\\n"
                  "  -b 'from gi.repository import \\\n"
                  "    Gimp; print(Gimp.version())'"),
         ("text", "`-b -` reads the code from stdin, so a whole script can "
                  "be piped in:"),
-        ("code", "gimp-console-3.0 -i -n -c \\\n"
+        ("code", "gimp-console -i -n -c \\\n"
                  "  --batch-interpreter=\\\n"
                  "    python-fu-eval \\\n"
                  "  -b - --quit < script.py"),
@@ -54,7 +54,7 @@ RUNNING = {"title": "Running GIMP headless", "chapters": [
         ]),
     ]},
     {"title": "Run a file", "weight": 0.25, "blocks": [
-        ("code", "gimp-console-3.0 -i --quit \\\n"
+        ("code", "gimp-console -i --quit \\\n"
                  "  --batch-interpreter=\\\n"
                  "    python-fu-eval -b \\\n"
                  "  \"exec(open('x.py').read())\""),
@@ -64,7 +64,7 @@ RUNNING = {"title": "Running GIMP headless", "chapters": [
                  "`(gimp-image-new 100 100 RGB)`. Start with "
                  "`(script-fu-use-v3)`, which returns values instead of "
                  "lists and uses `#t`/`#f`."),
-        ("code", "gimp-console-3.0 -i --quit -b \\\n"
+        ("code", "gimp-console -i --quit -b \\\n"
                  "  '(load \"/path/script.scm\")'"),
     ]},
     {"title": "A script for batch mode", "weight": 0.2, "blocks": [
@@ -75,7 +75,7 @@ RUNNING = {"title": "Running GIMP headless", "chapters": [
                  "    Gimp, Gegl, Gio)\n"
                  "src = os.environ['SRC']"),
         ("text", "Batch code gets no arguments: pass them in the "
-                 "environment, as `SRC=in.png gimp-console-3.0 …`."),
+                 "environment, as `SRC=in.png gimp-console …`."),
     ]},
     {"title": "Exit status", "weight": 0.15, "blocks": [
         ("text", "An exception in `-b` code makes GIMP exit with 64, so "
@@ -90,7 +90,7 @@ RUNNING = {"title": "Running GIMP headless", "chapters": [
     ]},
     {"title": "Plug-ins", "weight": 0.5, "blocks": [
         ("text", "A plug-in is an executable `.py` in a folder of the same "
-                 "name, e.g. `~/.config/GIMP/3.0/plug-ins/my-fx/my-fx.py`. "
+                 "name, e.g. `~/.config/GIMP/3.2/plug-ins/my-fx/my-fx.py`. "
                  "It registers a procedure in the PDB, so batch code can "
                  "call it like any other."),
     ]},
@@ -98,8 +98,8 @@ RUNNING = {"title": "Running GIMP headless", "chapters": [
         ("code", "docker run --rm \\\n"
                  "  --user \"$(id -u):$(id -g)\" \\\n"
                  "  -v \"$PWD:/repo\" -w /repo \\\n"
-                 "  aljazmc/gimp-debian:3.0.4 \\\n"
-                 "  gimp-console-3.0 -i …"),
+                 "  aljazmc/gimp-alpine:3.2.4 \\\n"
+                 "  gimp-console -i …"),
     ]},
     {"title": "Only inside GIMP", "weight": 0.7, "blocks": [
         ("text", "A plain `python3 script.py` cannot reach GIMP: the code "
@@ -245,9 +245,9 @@ API = {"title": "Headless API: Gimp 3.0 (Python)", "chapters": [
                  "cfg.set_property('std-dev-y', 8.0)\n"
                  "f.update()\n"
                  "layer.merge_filter(f)"),
-        ("text", "205 operations, with their properties, are in the GEGL "
-                 "reference. Colour tools are methods, e.g. "
-                 "`layer.brightness_contrast(0.1, 0.2)`."),
+        ("text", "203 operations, with their properties, are in the GEGL "
+                 "reference. Colour tools are filters too, e.g. "
+                 "`gimp:brightness-contrast`."),
     ]},
     {"title": "Any PDB procedure", "weight": 0.15, "blocks": [
         ("code", "pdb = Gimp.get_pdb()\n"
@@ -311,7 +311,6 @@ REPOSITORY = {"title": "The gimp-scripts repository", "chapters": [
     ]},
     {"title": "Usage", "weight": 0.2, "blocks": [
         ("terms", [
-            ("new P", "make a project from the template"),
             ("P FMT", "build one format of a project"),
             ("P all", "build every format"),
             ("all FMT", "build every project"),
@@ -343,17 +342,16 @@ REPOSITORY = {"title": "The gimp-scripts repository", "chapters": [
                  "   -c --batch-interpreter=\n"
                  "   python-fu-eval -b - --quit\n"
                  "   < scripts/exportFMT.py\n"
-                 "    └ common.py load_project()\n"
+                 "    └ load_project()\n"
                  "       └ P/name.py: name()\n"
                  "          └ file-FMT-export"),
-        ("text", "`PROJECT` and `PYTHONPATH=scripts` reach the batch code "
+        ("text", "`PROJECT` reaches the batch code "
                  "through the environment."),
     ]},
     {"title": "A project", "weight": 0.5, "blocks": [
         ("text", "A folder `scripts/<theme>-<name>/` with `<name>.py`, "
-                 "whose `<name>()` returns a `Gimp.Image`. "
-                 "`./project.sh new example-shape00` starts one that "
-                 "builds right away."),
+                 "whose `<name>()` returns a `Gimp.Image`. To write "
+                 "one, start from a copy."),
     ]},
     {"title": "Troubleshooting", "weight": 0.7, "blocks": [
         ("terms", [
@@ -363,14 +361,6 @@ REPOSITORY = {"title": "The gimp-scripts repository", "chapters": [
             ("all takes minutes", "every format starts GIMP anew, about "
                                   "four seconds"),
         ]),
-    ]},
-    {"title": "Tests", "weight": 0.8, "blocks": [
-        ("code", "python3 -m unittest discover \\\n"
-                 "  tests/py\n"
-                 "for t in $(find tests/sh \\\n"
-                 "    -name 'test_*.sh'); do\n"
-                 "  bash \"$t\"\n"
-                 "done"),
     ]},
     {"title": "One subject, three tools", "weight": 0.9, "blocks": [
         ("text", "The butterfly is also an SVG drawing in inkscape-scripts "

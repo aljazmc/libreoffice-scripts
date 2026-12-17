@@ -7,14 +7,14 @@ import xml.etree.ElementTree as ET
 # --- content ------------------------------------------------------------------
 
 # Blender without a window: how to run it, what to watch out for, its
-# Python API and the blender-scripts repository, from the Blender 5.2.3 LTS
+# Python API and the blender-scripts repository, from the Blender 5.2.4 LTS
 # documentation in ~/Projects/zzz/docs/blender and the README of
 # github.com/aljazmc/blender-scripts. The typesetting keeps what fits into
 # one page, the most important first.
 
 SOFTWARE = {
     "name": "Blender",
-    "version": "5.2.3 LTS",
+    "version": "5.2.4 LTS",
     "author": "Aljaž Mlinarič",
     "repository": "https://github.com/aljazmc/blender-scripts",
     "github": "aljazmc",
@@ -84,14 +84,14 @@ RUNNING = {"title": "Running Blender headless", "chapters": [
         ("code", "docker run --rm \\\n"
                  "  --user \"$(id -u):$(id -g)\" \\\n"
                  "  -v \"$PWD:/repo\" -w /repo \\\n"
-                 "  aljazmc/blender-debian \\\n"
+                 "  aljazmc/blender-alpine \\\n"
                  "  blender -b -P build.py"),
     ]},
     {"title": "Modules for Blender's Python", "weight": 0.8, "blocks": [
         ("code", "/opt/blender/5.2/python/bin/\\\n"
                  "python3.13 -m pip install --user X"),
         ("text", "Blender from blender.org brings NumPy; a distribution's "
-                 "Blender takes it from the system Python."),
+                 "Blender uses the system Python, 3.14 on Alpine."),
     ]},
     {"title": "More options", "weight": 0.9, "blocks": [
         ("terms", [
@@ -103,7 +103,7 @@ RUNNING = {"title": "Running Blender headless", "chapters": [
     ]},
     {"title": "Which Blender", "weight": 0.95, "blocks": [
         ("text", "`blender --version` prints the version and the build; "
-                 "a script reads `bpy.app.version`, e.g. `(5, 2, 3)`."),
+                 "a script reads `bpy.app.version`, e.g. `(5, 2, 4)`."),
     ]},
 ]}
 
@@ -113,8 +113,8 @@ PRACTICES = {"title": "Headless pitfalls and good practices", "chapters": [
                  "no 3D view and no selection. Use the data API, or give "
                  "the operator its context:"),
         ("code", "with bpy.context.temp_override(\n"
-                 "        active_object=ob,\n"
-                 "        selected_objects=[ob]):\n"
+                 "  active_object=ob,\n"
+                 "  selected_editable_objects=[ob]):\n"
                  "    bpy.ops.object.shade_smooth()"),
     ]},
     {"title": "bpy.data, not bpy.ops", "weight": 0.1, "blocks": [
@@ -315,7 +315,6 @@ REPOSITORY = {"title": "The blender-scripts repository", "chapters": [
     ]},
     {"title": "Usage", "weight": 0.2, "blocks": [
         ("terms", [
-            ("new P", "make a project from the template"),
             ("P FMT", "build one format of a project"),
             ("P all", "build every format"),
             ("all FMT", "build every project"),
@@ -349,16 +348,15 @@ REPOSITORY = {"title": "The blender-scripts repository", "chapters": [
         ("code", "project.sh\n"
                  " └ blender -b --python-exit-code 1\n"
                  "     -P scripts/exportFMT.py -- P\n"
-                 "    └ common.py load_project()\n"
+                 "    └ load_project()\n"
                  "       └ P/name.py: name()\n"
                  "          └ render or exporter"),
     ]},
     {"title": "A project", "weight": 0.5, "blocks": [
         ("text", "A folder `scripts/<theme>-<name>/` with `<name>.py`, "
                  "whose `<name>()` builds the whole scene in the empty "
-                 "startup file. `./project.sh new example-shape00` starts "
-                 "one that builds right away; an optional "
-                 "`gltf_ready(scene)` prepares it for glTF."),
+                 "startup file. To write one, start from a copy; an "
+                 "optional `gltf_ready(scene)` prepares it for glTF."),
     ]},
     {"title": "Troubleshooting", "weight": 0.7, "blocks": [
         ("terms", [
@@ -368,14 +366,6 @@ REPOSITORY = {"title": "The blender-scripts repository", "chapters": [
                                   "blender.org's Blender"),
             ("enum not found", "Blender older than 5.2"),
         ]),
-    ]},
-    {"title": "Tests", "weight": 0.8, "blocks": [
-        ("code", "python3 -m unittest discover \\\n"
-                 "  tests/py\n"
-                 "for t in $(find tests/sh \\\n"
-                 "    -name 'test_*.sh'); do\n"
-                 "  bash \"$t\"\n"
-                 "done"),
     ]},
     {"title": "Gallery", "weight": 0.9, "blocks": [
         ("text", "`cyberpunk-butterfly01` to `09` fly the same flight, "
