@@ -97,7 +97,7 @@ RUNNING = {"title": "Running Python headless", "chapters": [
     {"title": "Another Python in Docker", "weight": 0.15, "blocks": [
         code("docker run --rm \\",
              "  -v \"$PWD:/w\" -w /w \\",
-             "  python:3.14.10-slim-trixie \\",
+             "  python:3.14.11-slim-trixie \\",
              "  python s.py"),
         ("text", "Python 3.14 without touching the system one."),
     ]},

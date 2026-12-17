@@ -29,7 +29,7 @@ RUNNING = {"title": "Running three.js headless", "chapters": [
         ("text", "In Node three.js does maths, scene graphs, geometry, "
                  "raycasting, curves, animation and model import and "
                  "export. Drawing needs WebGL or WebGPU: a browser."),
-        code("npm install three@0.186.1",
+        code("npm install three@0.187.0",
              "npm install -D @types/three",
              "node scene.mjs"),
     ]},
