@@ -16,9 +16,9 @@
 [![Last commit](https://img.shields.io/github/last-commit/aljazmc/libreoffice-scripts?logo=github&logoColor=white)](https://github.com/aljazmc/libreoffice-scripts/commits/main)
 
 **Documents, written as code.** Python typesets invoices, dashboards, CVs and
-project plans, and one command has LibreOffice save them as PDF, Word, EPUB or
-any of 34 formats. Each document fills exactly the one, two or four pages its
-name promises.
+project plans, and a single command has LibreOffice save them as PDF, Word, EPUB
+or any of 34 formats. Each document fills exactly the one, two or four pages its
+name specifies.
 
 <p align="center">
   <a href="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.pdf"><img src="gallery/project-management-summer-music-festival-event-production-ticket-sales-dashboard-onepage.png" width="24%" alt="Ticket sales dashboard of a music festival"></a>
@@ -39,7 +39,7 @@ name promises.
   <a href="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-vat-return-onepage.pdf"><img src="gallery/accounting-tidewear-outdoor-apparel-ecommerce-brand-vat-return-onepage.png" width="24%" alt="VAT return of an outdoor clothing brand"></a>
 </p>
 
-Click a page to open its PDF, or see them all in the
+Select a page to open its PDF, or browse all of them in the
 [gallery](https://aljazmc.github.io/libreoffice-scripts/).
 
 ## Quick start
@@ -50,37 +50,37 @@ cd libreoffice-scripts
 ./project.sh job-hunting-nika-creative-technologist-cv-onepage pdf
 ```
 
-The CV is now in `build/job-hunting-nika-creative-technologist-cv-onepage.pdf`.
+The CV is written to `build/job-hunting-nika-creative-technologist-cv-onepage.pdf`.
 
 ## Requirements
 
-| You need | Notes |
+| Requirement | Notes |
 | --- | --- |
-| LibreOffice 26.8 or later | `soffice` on the `PATH`. One you have open is left alone. |
-| Python 3 | The standard library is enough. |
-| The fonts of the documents | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. |
+| LibreOffice 26.8 or later | `soffice` on the `PATH`. A running LibreOffice session is not affected. |
+| Python 3 | The standard library is sufficient. |
+| The documents' fonts | Lato, Liberation, DejaVu, TeX Gyre, URW base 35, Quicksand, Noto Sans Mono and Tuffy. |
 
-Don't skip the fonts: LibreOffice replaces a missing one, the text wraps
-differently and the page count is off. `project.sh` warns about those a document
-lacks.
+The fonts are essential: LibreOffice substitutes a missing font, which changes
+the line wrapping and therefore the page count. `project.sh` warns about any
+fonts a document needs that are not installed.
 
 ## Usage
 
-| Command | What it does |
+| Command | Description |
 | --- | --- |
-| `./project.sh <project> <format>` | builds one format |
-| `./project.sh <project> all` | builds every format |
-| `./project.sh all <format>` | builds every project |
-| `./project.sh <project> [<format>] clean` | removes the outputs of a project, or one of them |
-| `./project.sh clean [-n]` | removes `build/`, `odf/`, the caches and Python's bytecode; `-n` lists them only |
+| `./project.sh <project> <format>` | Builds one format of a project. |
+| `./project.sh <project> all` | Builds every format of a project. |
+| `./project.sh all <format>` | Builds one format of every project. |
+| `./project.sh <project> [<format>] clean` | Removes all outputs of a project, or only the given format. |
+| `./project.sh clean [-n]` | Removes `build/`, `odf/`, the caches and Python's bytecode; `-n` only lists them. |
 
-`clean` without a project removes only what git ignores and does not track, so
-never a committed file or a secret, works from whichever directory it is run,
-and prints nothing unless something fails. Your scripts in `scripts/` that git
-ignores stay.
+Without a project, `clean` removes only files that git ignores and does not
+track, so it never touches a committed file or a secret. It works from any
+directory and prints nothing unless something fails. Your own scripts in
+`scripts/` that git ignores are kept.
 
-A project is a folder in `scripts/`; `ls scripts` lists them all. To build a set
-of them, loop over the folders:
+Each project is a folder in `scripts/`; `ls scripts` lists them all. To build a
+group of projects, loop over their folders:
 
 ```sh
 for project in scripts/job-hunting-nika-*/; do
@@ -89,8 +89,8 @@ done
 ```
 
 > [!IMPORTANT]
-> Existing outputs are skipped. After you change a script, clean its output
-> before you build it again.
+> Existing outputs are skipped. After changing a script, clean its output before
+> building it again.
 
 ### Formats
 
@@ -101,27 +101,28 @@ done
 | Images | `png` `apng` `jpg` `gif` `bmp` `tif` `webp` |
 | Drawings | `svg` `svgz` `odg` `otg` `fodg` `eps` `emf` `emz` `wmf` `wmz` |
 
-- **Prefer the document formats.** The images and most drawings hold the first
-  page; `odg`, `otg` and `fodg` hold them all. In a drawing every line of text
-  is a shape of its own, so it is for looking at, not for rewriting.
-- `odf` is saved as `odf/<project>.odt`, and `docbook` and `wordxml` as
+- **Prefer the document formats.** The image formats and most drawing formats
+  contain only the first page; `odg`, `otg` and `fodg` contain all pages. In a
+  drawing, every line of text is a separate shape, so drawings are suited to
+  viewing rather than editing.
+- `odf` is saved as `odf/<project>.odt`, and `docbook` and `wordxml` are saved as
   `build/<project>.<format>.xml`.
 
 ## The documents
 
-117 documents of fictional businesses, people and projects, each with a design of
-its own, and 24 reference cards.
+The repository contains 117 documents about fictional businesses, people and
+projects, each with its own design, and 24 reference cards.
 
-| Family | Subjects | Documents of each subject | Lengths |
+| Family | Subjects | Documents per subject | Lengths |
 | --- | --- | --- | --- |
 | `accounting-…` | a bicycle maker, a software company, an outdoor clothing brand | 5 | 1, 2 and 4 pages |
 | `job-hunting-…` | a pixel artist, a 3D visualisation artist, a creative technologist | 3 | 1, 2 and 4 pages |
 | `project-management-…` | a game launch, a banking app, a music festival | 5 | 1, 2 and 4 pages |
 | `card-…` | 24 programs, from awk to vim | 1 | 1 page |
 
-A name reads from the general to the particular, and ends with the length:
-`job-hunting-nika-creative-technologist-cv-onepage`. The cards sum up how to run
-a program without a window: its commands, pitfalls and API.
+Names progress from the general to the specific and end with the length, as in
+`job-hunting-nika-creative-technologist-cv-onepage`. The cards summarize how to
+run a program without a window: its commands, common pitfalls and API.
 
 ## How it works
 
@@ -131,25 +132,26 @@ project.sh ──> scripts/export<format>.py ──> scripts/<project>/<length>.
 ```
 
 **Text is never shrunk to fit.** Every paragraph, entry, table row and chart has
-a priority, and the typesetter keeps the most important ones that fill the pages.
-The one, two and four page versions share their content, cut to different lengths.
-Charts are drawn as SVG, so they stay sharp.
+a priority, and the typesetter keeps the most important elements that fit on the
+pages. The one-, two- and four-page versions share their content, trimmed to
+different lengths. Charts are drawn as SVG, so they remain sharp at any size.
 
-Every script stands on its own and imports nothing from another one. To write a
+Every script is self-contained and imports nothing from another script. To create a
 document of your own, see [Adding a project](CONTRIBUTING.md#adding-a-project).
 
 ## Troubleshooting
 
-| What you see | What to do |
+| Symptom | Solution |
 | --- | --- |
-| `Skipping build/… (already exists)` | Clean the output first: `./project.sh <project> <format> clean`. |
-| `Warning: … names fonts that are not installed` | Install them, clean the output and build again. |
-| Too many or too few pages | A font is missing, see above. `pdfinfo <file>` tells the number of pages. |
-| The usage, instead of a build | Give the whole name of one folder in `scripts/`; a part of it is not enough. |
+| `Skipping build/… (already exists)` | Clean the output first with `./project.sh <project> <format> clean`. |
+| `Warning: … names fonts that are not installed` | Install the fonts, clean the output and build again. |
+| Too many or too few pages | A font is missing; see above. `pdfinfo <file>` reports the number of pages. |
+| The usage message instead of a build | Give the full name of a folder in `scripts/`; a partial name is not accepted. |
 
 ## License
 
-The scripts and the files in `gallery/` are under the [MIT License](LICENSE).
+The scripts and the files in `gallery/` are released under the [MIT License](LICENSE).
 [LibreOffice](https://www.libreoffice.org/about-us/licenses/) (MPL 2.0) is not
-part of this repository, and what you convert with it is yours. The fonts are
-free ones, and their licenses allow embedding them in documents.
+part of this repository, and documents you convert with it belong to you. The
+fonts are freely licensed, and their licenses permit embedding them in
+documents.
