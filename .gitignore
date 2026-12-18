@@ -5,3 +5,8 @@ __pycache__/
 
 ## work in progress
 scripts/aljazmc*
+
+# caches and settings the tools write, and the cache of Ruff
+.cache/
+.config/
+.ruff_cache/

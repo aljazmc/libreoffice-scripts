@@ -72,7 +72,12 @@ lacks.
 | `./project.sh <project> all` | builds every format |
 | `./project.sh all <format>` | builds every project |
 | `./project.sh <project> [<format>] clean` | removes the outputs of a project, or one of them |
-| `./project.sh clean` | removes `build/` and `odf/` |
+| `./project.sh clean [-n]` | removes `build/`, `odf/`, the caches and Python's bytecode; `-n` lists them only |
+
+`clean` without a project removes only what git ignores and does not track, so
+never a committed file or a secret, works from whichever directory it is run,
+and prints nothing unless something fails. Your scripts in `scripts/` that git
+ignores stay.
 
 A project is a folder in `scripts/`; `ls scripts` lists them all. To build a set
 of them, loop over the folders:
