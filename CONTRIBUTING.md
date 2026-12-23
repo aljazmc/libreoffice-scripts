@@ -25,6 +25,7 @@ about something, and say what it is: we will sort it out together.
    ./project.sh job-hunting-nika-creative-technologist-cv-onepage pdf clean
    ./project.sh job-hunting-nika-creative-technologist-cv-onepage pdf
 
+   ./project.sh job-hunting-ines-ui-artist-cv-onepage test
    shellcheck project.sh
    ruff check .
    ```

@@ -72,6 +72,7 @@ fonts a document needs that are not installed.
 | `./project.sh <project> all` | Builds every format of a project. |
 | `./project.sh all <format>` | Builds one format of every project. |
 | `./project.sh <project> [<format>] clean` | Removes all outputs of a project, or only the given format. |
+| `./project.sh <project> test` | Tests a project: the universal tests and its own tests. `all` tests every project. |
 | `./project.sh clean [-n]` | Removes `build/`, `odf/`, the caches and Python's bytecode; `-n` only lists them. |
 
 Without a project, `clean` removes only files that git ignores and does not
@@ -123,6 +124,19 @@ projects, each with its own design, and 24 reference cards.
 Names progress from the general to the specific and end with the length, as in
 `job-hunting-nika-creative-technologist-cv-onepage`. The cards summarize how to
 run a program without a window: its commands, common pitfalls and API.
+
+## Tests
+
+`scripts/test.py` builds a project, its flat ODF document typeset, without
+LibreOffice, and runs two levels of tests on it: the universal tests of
+`tests/`, which every project passes, and the project's own tests of
+`scripts/<project>/tests/`. A test is a function `test_<what>(odt, project)` in
+a file `test_<what>.py`. `tests/` is not a project.
+
+```sh
+./project.sh job-hunting-ines-ui-artist-cv-onepage test
+./project.sh all test
+```
 
 ## How it works
 

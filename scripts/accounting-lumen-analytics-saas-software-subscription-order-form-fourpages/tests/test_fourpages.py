@@ -1,0 +1,49 @@
+"""The tests of accounting-lumen-analytics-saas-software-subscription-order-form-fourpages."""
+
+import re
+
+OFFICE = "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}"
+DC = "{http://purl.org/dc/elements/1.1/}"
+TITLE = 'Lumen Analytics – Enterprise Order Form'
+CREATOR = 'Lumen Analytics Inc., sales operations'
+# what the four pages keep
+KEEPS = [
+    'Subscription',
+    'Billing schedule',
+    'Signatures',
+    'What is included',
+    'Payment terms',
+    'Seat ramp',
+    'Service levels',
+    'Data and security',
+    'Terms',
+    'Value to the customer',
+    'Onboarding plan',
+    'Contacts',
+    'Price comparison',
+    'Order checklist',
+    'Definitions',
+    'Renewal and changes',
+    'Before you sign',
+    'Support',
+]
+
+
+def text(odt):
+    """The text of the document, its spaces collapsed, in lower case,
+    without the data of its pictures."""
+    words = []
+    for element in odt.find(OFFICE + "body").iter():
+        if element.tag != OFFICE + "binary-data":
+            words.append(element.text or "")
+        words.append(element.tail or "")
+    return re.sub(r"\s+", " ", " ".join(words)).casefold()
+
+
+def test_fourpages(odt, project):
+    """The document and who made it, and what its four pages keep."""
+    assert odt.find(f"{OFFICE}meta/{DC}title").text == TITLE
+    assert odt.find(f"{OFFICE}meta/{DC}creator").text == CREATOR
+    found = text(odt)
+    for item in KEEPS:
+        assert re.sub(r"\s+", " ", item).casefold() in found, item
